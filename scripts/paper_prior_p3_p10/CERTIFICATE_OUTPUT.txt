@@ -1,0 +1,16 @@
+AST zero-float guard: PASS
+Uniform lower-bound ceilings (3<=n<=10): [4, 8, 13, 31, 50, 115, 193, 440]
+Multiplicity profiles (2<=n<=12): 270; coefficientwise derivative comparisons: 1210
+Rank-two Gale types in order 7: 31 (all >= 30)
+Order-9 Gale weight bounds: min c(D=5)=84, min c(D=4)=99; P_6(1..12)=[18, 30, 39, 46, 52, 56, 68, 76, 79, 79, 85, 89]
+Order-9 global excess: 1/4 - 1 + 9/84 = -9/14 (PASS)
+Order-10 seven Ferrers shadows (direct union enumeration):
+  (2): layers=[1, 980, 7350, 1372, 2], total=9705
+  (2,1^{10}): layers=[1, 1428, 14770, 3948, 12], total=20159
+  (4^2,1^5): layers=[1, 1288, 14595, 4606, 13], total=20503
+  (19,1^{18}): layers=[1, 1736, 23380, 8456, 37], total=33610
+  (10^3,1^{11}): layers=[1, 1772, 23660, 8820, 41], total=34294
+  (4^{12},1^2): layers=[1, 1584, 22695, 9872, 50], total=34202
+  (4,2^{21}): layers=[1, 1603, 22715, 9275, 46], total=33640
+Order-10 terminal arithmetic margins: 257/30, floor=93, 7565, min_low=98/3, min_high=46/3 (PASS)
+ALL_CHECKS_PASSED

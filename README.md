@@ -10,7 +10,7 @@ Every Lean 4 repository in `lean4/` compiles with `0` `sorry`, `0` custom axioms
 
 | Series Paper | Title | Hexagon Preprint | Lean 4 Libraries (`lean4/`) | Exact Python Verifier (`scripts/`) |
 |---|---|---|---|---|
-| **Prior** | *The ordinary Chow rank of the permanent in orders three through ten* | [`hexagon:2611.01338v1`](https://hexagonmath.org/pdf/2611.01338v1) | — | — |
+| **Prior** | *The ordinary Chow rank of the permanent in orders three through ten* | [`hexagon:2611.01338`](https://hexagonmath.org/2611.01338) (`v2` staged for 00:06 UTC Dec 18) | None (self-contained proofs) | `scripts/paper_prior_p3_p10/verify_prior_p3_p10.py` |
 | **Paper 1** | *The Chow Rank of the Permanent and Rigidity of First-Derivative Covers in Large Orders* | [`hexagon:2612.02828`](https://hexagonmath.org/2612.02828v3) (`v4` submitted: `2612.02828v4`) | `lean4/paper1_large_n_flagship/` (`664` files; end-to-end for Theorems 1–3, `15,345/15,345` replay) | — |
 | **Paper 2** | *Local multipliers and sums of products: Signed cancellation on every open set* | `hexagon:2612.03551v1` (submitted) | `lean4/paper2_local_multipliers/` (`43` files; core theorems, `257` handwritten theorems) | `scripts/paper2_local_multipliers/verify_paper2_tables.py` |
 | **Paper 3** | *The Border Chow and Tensor Ranks of the 4×4 and 5×5 Permanents* | `hexagon:2612.03549v1` (submitted) | `lean4/paper3_border_p4/` (`29` files, `420/420` replay) & `lean4/paper3_border_p5/` (`54` files, `2,924/2,924` replay) — **100% unconditional end-to-end ($n=3,4,5$)** | `scripts/paper3_border_p4_p5/verify_border_p4_p5.py` |
@@ -22,9 +22,10 @@ Every Lean 4 repository in `lean4/` compiles with `0` `sorry`, `0` custom axioms
 
 ## 2. Reproducing the Standalone Zero-Float Python Certificates
 
-All five scripts run completely offline using Python 3.9+ standard library only (`int`, `fractions.Fraction`, `math.comb`/`isqrt`/`lcm`/`prod`, `ast`, `hashlib`, `itertools`). From the repository root:
+All six scripts run completely offline using Python 3.9+ standard library only (`int`, `fractions.Fraction`, `math.comb`/`isqrt`/`lcm`/`prod`, `ast`, `hashlib`, `itertools`). From the repository root:
 
 ```bash
+python -I -B -S scripts/paper_prior_p3_p10/verify_prior_p3_p10.py
 python -I -B -S scripts/paper2_local_multipliers/verify_paper2_tables.py
 python -I -B -S scripts/paper3_border_p4_p5/verify_border_p4_p5.py
 python -I -B -S scripts/paper4_global_barriers/verify_paper4_matrices.py
@@ -36,6 +37,7 @@ Expected raw LF stdout checksums (matching each directory's `CERTIFICATE_OUTPUT.
 
 | Script | Script SHA-256 | `CERTIFICATE_OUTPUT.txt` Size & SHA-256 |
 |---|---|---|
+| `verify_prior_p3_p10.py` | `ecc5b589c541731e869f224b42a59e032e5a150b514e7d2bc510d5e72da29358` | `999` B · `6abbef141e141569f3a50e22cc34cd01be5833cedb605fed1aeff6361889607b` |
 | `verify_paper2_tables.py` | `bf923858301e5b5b60e4687c0dc7acfbee860955f3856d4e1e6466b7de1f7676` | `903` B · `efa1e79e6e949490ac69e3091afaad3d0851ce65cc8909682ff943d56cc00783` |
 | `verify_border_p4_p5.py` | `eb0c8c94953a7c050b41f11d7abef8e818c810f4c014baddd54e760e7fa57f16` | `1,151` B · `8d6a06af850c6227256ece89d4d988ada3ef59079cdedf6c1b29906c2befe731` |
 | `verify_paper4_matrices.py` | `ccd5f6dd1bfd401d33e66d736eb29b79f72020661c883413826bd8024387a2bf` | `381` B · `faf53746713444a8895adf7beb74a668f9d5e9fa389aade7d1bbd8eadadda44b` |
