@@ -61,4 +61,4 @@ Where an `AxiomAudit.lean` file is provided (e.g., `PermExit1/AxiomAudit.lean`, 
 ## 4. License & Disclosure
 
 - **License**: Creative Commons Attribution 4.0 International (**CC BY 4.0**). See [`LICENSE`](LICENSE).
-- **AI Assistance Disclosure**: Large language models (OpenAI Codex and Google Gemini) assisted with proof exploration, Lean 4 formalization engineering, independent adversarial auditing, exact-rational script engineering, and English exposition. All mathematical statements, formal proofs, and companion scripts are released for open inspection and independent verification.
+- **Provenance Statement**: This artifact repository was conceived, directed, and organized by the author, with OpenAI Codex and Google Gemini serving as research assistants for technical exploration, Lean 4 formalization, verification scripting, and copy-editing. All Lean 4 source libraries and standalone exact verification scripts are released for open inspection and independent verification.
