@@ -1,0 +1,5 @@
+✔ [6036/6044] Built PermR107Core.JacobiSpectral (6.0s)
+✔ [6038/6044] Built PermR107Core.Jacobi (6.4s)
+✔ [6040/6044] Built PermR107Core.SafeTruncation (6.9s)
+✔ [6042/6044] Built PermR107Core (6.0s)
+Build completed successfully (6044 jobs).

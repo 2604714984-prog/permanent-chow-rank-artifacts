@@ -1,0 +1,11 @@
+name = "perm_alln"
+version = "0.1.0"
+defaultTargets = ["PermAllN"]
+
+# mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
+[[require]]
+name = "mathlib"
+path = ".lake/packages/mathlib"
+
+[[lean_lib]]
+name = "PermAllN"

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "Permanent Chow Rank Series: Lean 4 Formalizations and Exact Verification Scripts"
+message: "If you use these Lean 4 formalizations or standalone exact verification scripts, please cite this artifact repository."
+type: software
+authors:
+  - family-names: Xu
+    given-names: Rongyu
+    orcid: "https://orcid.org/0009-0000-1463-0386"
+    affiliation: "Johns Hopkins University"
+    email: "rxu37@jh.edu"
+license: CC-BY-4.0
+version: "1.0.0"
+date-released: "2026-12-18"
+keywords:
+  - permanent
+  - Chow rank
+  - border rank
+  - algebraic complexity
+  - algebraic geometry
+  - Lean 4
+  - formal verification

@@ -1,0 +1,90 @@
+{
+  "version": "1.3.0",
+  "packagesDir": ".lake/packages",
+  "packages": [
+    {
+      "type": "path",
+      "dir": ".lake/packages/plausible",
+      "scope": "",
+      "name": "plausible",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "dir": ".lake/packages/LeanSearchClient",
+      "scope": "",
+      "name": "LeanSearchClient",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "dir": ".lake/packages/importGraph",
+      "scope": "",
+      "name": "importGraph",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "dir": ".lake/packages/proofwidgets",
+      "scope": "",
+      "name": "proofwidgets",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.lean"
+    },
+    {
+      "type": "path",
+      "dir": ".lake/packages/aesop",
+      "scope": "",
+      "name": "aesop",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "dir": ".lake/packages/Qq",
+      "scope": "",
+      "name": "Qq",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "dir": ".lake/packages/batteries",
+      "scope": "",
+      "name": "batteries",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "dir": ".lake/packages/Cli",
+      "scope": "",
+      "name": "Cli",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "dir": ".lake/packages/mathlib",
+      "scope": "",
+      "name": "mathlib",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "configFile": "lakefile.lean"
+    }
+  ],
+  "name": "perm_r107_core",
+  "lakeDir": ".lake",
+  "fixedToolchain": true
+}

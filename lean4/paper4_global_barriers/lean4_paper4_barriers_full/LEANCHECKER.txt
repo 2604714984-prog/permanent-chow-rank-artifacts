@@ -1,0 +1,207 @@
+LEAN_NUM_THREADS=1
+
+lake env leanchecker --verbose PermPaper4Barriers.AxiomAudit
+replaying PermPaper4Barriers.AxiomAudit
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.BandBlend
+replaying PermPaper4Barriers.BandBlend
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.BandCoeff
+replaying PermPaper4Barriers.BandCoeff
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.BandCut
+replaying PermPaper4Barriers.BandCut
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.BandEndpoint
+replaying PermPaper4Barriers.BandEndpoint
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.BandFourier
+replaying PermPaper4Barriers.BandFourier
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.BandGeneric
+replaying PermPaper4Barriers.BandGeneric
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.BandGlynn
+replaying PermPaper4Barriers.BandGlynn
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.BandLimit
+replaying PermPaper4Barriers.BandLimit
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.BandLinear
+replaying PermPaper4Barriers.BandLinear
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.BandModes
+replaying PermPaper4Barriers.BandModes
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.BandPhysical
+replaying PermPaper4Barriers.BandPhysical
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.BandPolar
+replaying PermPaper4Barriers.BandPolar
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.BandRank
+replaying PermPaper4Barriers.BandRank
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.BandTheorem
+replaying PermPaper4Barriers.BandTheorem
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.BandWindow
+replaying PermPaper4Barriers.BandWindow
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.CubicFaithfulness
+replaying PermPaper4Barriers.CubicFaithfulness
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.CubicInduction
+replaying PermPaper4Barriers.CubicInduction
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.CubicPolar
+replaying PermPaper4Barriers.CubicPolar
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.CurveB
+replaying PermPaper4Barriers.CurveB
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.CurveBatch
+replaying PermPaper4Barriers.CurveBatch
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.CurveCompletion
+replaying PermPaper4Barriers.CurveCompletion
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.CurveCore
+replaying PermPaper4Barriers.CurveCore
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.CurveDerivative
+replaying PermPaper4Barriers.CurveDerivative
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.CurveJets
+replaying PermPaper4Barriers.CurveJets
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.CurveLift
+replaying PermPaper4Barriers.CurveLift
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.CurveMinor
+replaying PermPaper4Barriers.CurveMinor
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.CurveQuotient
+replaying PermPaper4Barriers.CurveQuotient
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.Deep
+replaying PermPaper4Barriers.Deep
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.DeepAmplification
+replaying PermPaper4Barriers.DeepAmplification
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.DeepOrbit
+replaying PermPaper4Barriers.DeepOrbit
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.DeepPieri
+replaying PermPaper4Barriers.DeepPieri
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.GradDivide
+replaying PermPaper4Barriers.GradDivide
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.GradExample
+replaying PermPaper4Barriers.GradExample
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.GradHessian
+replaying PermPaper4Barriers.GradHessian
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.GradModel
+replaying PermPaper4Barriers.GradModel
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.GradPhysical
+replaying PermPaper4Barriers.GradPhysical
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.GradQuadratic
+replaying PermPaper4Barriers.GradQuadratic
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.GradSecant
+replaying PermPaper4Barriers.GradSecant
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.SlotBatch
+replaying PermPaper4Barriers.SlotBatch
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.SlotIdentity
+replaying PermPaper4Barriers.SlotIdentity
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.SlotMoment
+replaying PermPaper4Barriers.SlotMoment
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.SmithJump
+replaying PermPaper4Barriers.SmithJump
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.SmithLattice
+replaying PermPaper4Barriers.SmithLattice
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.SmithMatching
+replaying PermPaper4Barriers.SmithMatching
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.SmithPartials
+replaying PermPaper4Barriers.SmithPartials
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.SmithPhysical
+replaying PermPaper4Barriers.SmithPhysical
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.SmithProjection
+replaying PermPaper4Barriers.SmithProjection
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.Young
+replaying PermPaper4Barriers.Young
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.YoungLimit
+replaying PermPaper4Barriers.YoungLimit
+exit=0
+
+lake env leanchecker --verbose PermPaper4Barriers.YoungPhysical
+replaying PermPaper4Barriers.YoungPhysical
+exit=0
+
+modules=51 passed=51 failed=0

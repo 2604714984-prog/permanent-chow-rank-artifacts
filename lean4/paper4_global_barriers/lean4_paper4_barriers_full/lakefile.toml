@@ -1,0 +1,10 @@
+name = "PermPaper4Barriers"
+version = "0.1.0"
+defaultTargets = ["PermPaper4Barriers"]
+
+[[require]]
+name = "mathlib"
+path = ".lake/packages/mathlib"
+
+[[lean_lib]]
+name = "PermPaper4Barriers"

@@ -1,0 +1,62 @@
+lake env leanchecker --verbose  (LEAN_NUM_THREADS=3)  exit=-1073741819
+lake env leanchecker --verbose  (LEAN_NUM_THREADS=1)  exit=-1073741819
+Both all-at-once attempts returned no diagnostic output.
+Per-module checks follow. The entry point PermP4Grassmann.lean only imports Main.
+lake env leanchecker --verbose PermP4Grassmann.Basic
+replaying PermP4Grassmann.Basic
+exit=0
+lake env leanchecker --verbose PermP4Grassmann.ChartTransfer
+replaying PermP4Grassmann.ChartTransfer
+exit=0
+lake env leanchecker --verbose PermP4Grassmann.Descent
+replaying PermP4Grassmann.Descent
+exit=0
+lake env leanchecker --verbose PermP4Grassmann.Echelon
+replaying PermP4Grassmann.Echelon
+exit=0
+lake env leanchecker --verbose PermP4Grassmann.Family
+replaying PermP4Grassmann.Family
+exit=0
+lake env leanchecker --verbose PermP4Grassmann.FamilyRank
+replaying PermP4Grassmann.FamilyRank
+exit=0
+lake env leanchecker --verbose PermP4Grassmann.Glynn
+replaying PermP4Grassmann.Glynn
+exit=0
+lake env leanchecker --verbose PermP4Grassmann.GrassmannClosed
+replaying PermP4Grassmann.GrassmannClosed
+exit=0
+lake env leanchecker --verbose PermP4Grassmann.Incidence
+replaying PermP4Grassmann.Incidence
+exit=0
+lake env leanchecker --verbose PermP4Grassmann.IncidenceClosed
+replaying PermP4Grassmann.IncidenceClosed
+exit=0
+lake env leanchecker --verbose PermP4Grassmann.Loci
+replaying PermP4Grassmann.Loci
+exit=0
+lake env leanchecker --verbose PermP4Grassmann.Main
+replaying PermP4Grassmann.Main
+exit=0
+lake env leanchecker --verbose PermP4Grassmann.Polarization
+replaying PermP4Grassmann.Polarization
+exit=0
+lake env leanchecker --verbose PermP4Grassmann.ProjectedRank
+replaying PermP4Grassmann.ProjectedRank
+exit=0
+lake env leanchecker --verbose PermP4Grassmann.SubpermPlane
+replaying PermP4Grassmann.SubpermPlane
+exit=0
+lake env leanchecker --verbose PermP4Grassmann.SymmetricSquare
+replaying PermP4Grassmann.SymmetricSquare
+exit=0
+lake env leanchecker --verbose PermP4Grassmann.Target
+replaying PermP4Grassmann.Target
+exit=0
+lake env leanchecker --verbose PermP4Grassmann.Tensor
+replaying PermP4Grassmann.Tensor
+exit=0
+lake env leanchecker --verbose PermP4Grassmann.Valuation
+replaying PermP4Grassmann.Valuation
+exit=0
+individual modules passed=19/19

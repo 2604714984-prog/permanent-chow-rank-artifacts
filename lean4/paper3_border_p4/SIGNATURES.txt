@@ -1,0 +1,47 @@
+@p3_border_eq_4 : ∀ {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L] [CharZero K] [CharZero L]
+  (φ : K →+* L),
+  AtRank (Border L 3) 4 ∧ AtRank (Ordinary K 3) 4 ∧ AtRank (ColumnBorder L 3) 4 ∧ AtRank (ColumnOrdinary K 3) 4
+@p4_border_eq_8 : ∀ {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L] [CharZero K] [CharZero L]
+  (φ : K →+* L),
+  AtRank (Border L 4) 8 ∧ AtRank (Ordinary K 4) 8 ∧ AtRank (ColumnBorder L 4) 8 ∧ AtRank (ColumnOrdinary K 4) 8
+@waring_chow_ineq : ∀ {K : Type u_1} [inst : Field K] {n m : ℕ} [CharZero K],
+  2 ≤ n → Border K n m → WaringBorder K n (m * 2 ^ (n - 1))
+@Glynn.polarization : ∀ {K : Type u_1} [inst : Field K] {n : ℕ} [CharZero K] (a : Fin n) (p : Parent K n),
+  ∑ s, MvPolynomial.C (Glynn.powerWeight K s) * linear (Glynn.signedLinear p s) ^ n = term p
+@rank_hierarchy : ∀ {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L] {n : ℕ} [CharZero K] [CharZero L]
+  (φ : K →+* L),
+  2 ≤ n →
+    leastRank (WaringBorder L n) ⌈/⌉ 2 ^ (n - 1) ≤ leastRank (Border L n) ∧
+      leastRank (Border L n) ≤ min (leastRank (Ordinary K n)) (leastRank (TensorBorder L n)) ∧
+        min (leastRank (Ordinary K n)) (leastRank (TensorBorder L n)) ≤ leastRank (TensorOrdinary K n) ∧
+          leastRank (TensorOrdinary K n) ≤ 2 ^ (n - 1)
+@tensor_ranks : ∀ {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L] [CharZero K] [CharZero L]
+  (φ : K →+* L),
+  (AtRank (TensorBorder L 3) 4 ∧ AtRank (TensorOrdinary K 3) 4) ∧
+    AtRank (TensorBorder L 4) 8 ∧ AtRank (TensorOrdinary K 4) 8
+@Quadratic.polynomial_plane_three : ∀ {K : Type u_1} [inst : Field K] {n : ℕ} [CharZero K]
+  {U : Submodule K (Cell n → K)}, Module.finrank K ↥U ≤ 3 → Quadratic.subperms K n ⊓ Quadratic.products U = ⊥
+@Quadratic.polynomial_plane_four : ∀ {K : Type u_1} [inst : Field K] {n : ℕ} [CharZero K]
+  {U : Submodule K (Cell n → K)},
+  Module.finrank K ↥U = 4 → Module.finrank K ↥(Quadratic.subperms K n ⊓ Quadratic.products U) ≤ 1
+Loci.single_closed : ∀ (K : Type u_1) [inst : Field K] [IsAlgClosed K] (a d r : ℕ),
+  zcl K (Loci.X₁ K a d r) = Loci.X₁ K a d r
+Loci.bilateral_closed : ∀ (K : Type u_1) [inst : Field K] [IsAlgClosed K] (d r : ℕ),
+  zcl K (Loci.X₂ K d r) = Loci.X₂ K d r
+@grassmann_three_plane : ∀ {L : Type u_1} [inst : Field L] [CharZero L] {F : Poly L 3},
+  F ∈ zcl L (exactLocus L 3 3 false) →
+    ∃ k x,
+      ∃ (_ : CharZero k), ∃ φ U, Module.finrank k ↥U = 3 ∧ (cat3 ((MvPolynomial.map φ) F) * (pi₂ U).transpose).rank ≤ 6
+@grassmann_four_planes : ∀ {L : Type u_1} [inst : Field L] [CharZero L] {F : Poly L 4},
+  F ∈ zcl L (exactLocus L 4 7 false) →
+    ∃ k x,
+      ∃ (_ : CharZero k),
+        ∃ φ U V,
+          Module.finrank k ↥U = 4 ∧
+            Module.finrank k ↥V = 4 ∧ (pi₂ U * cat4 ((MvPolynomial.map φ) F) * (pi₂ V).transpose).rank ≤ 30
+'PermP4Grassmann.p3_border_eq_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PermP4Grassmann.p4_border_eq_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PermP4Grassmann.rank_hierarchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PermP4Grassmann.waring_chow_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PermP4Grassmann.Loci.single_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PermP4Grassmann.Loci.bilateral_closed' depends on axioms: [propext, Classical.choice, Quot.sound]

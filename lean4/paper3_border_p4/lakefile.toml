@@ -1,0 +1,10 @@
+name = "PermP4Grassmann"
+version = "0.1.0"
+defaultTargets = ["PermP4Grassmann"]
+
+[[require]]
+name = "mathlib"
+path = ".lake/packages/mathlib"
+
+[[lean_lib]]
+name = "PermP4Grassmann"

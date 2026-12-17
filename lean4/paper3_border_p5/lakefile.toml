@@ -1,0 +1,10 @@
+name = "perm_r90_p5_border"
+version = "0.1.0"
+defaultTargets = ["PermR90P5Border"]
+
+[[require]]
+name = "mathlib"
+path = ".lake/packages/mathlib"
+
+[[lean_lib]]
+name = "PermR90P5Border"

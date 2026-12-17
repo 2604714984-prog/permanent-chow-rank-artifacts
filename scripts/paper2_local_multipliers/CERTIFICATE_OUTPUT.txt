@@ -1,0 +1,9 @@
+Small examples: Ex 1-3, zero-mass obstruction, A^2 separate-basis rank 9, and m=1,2 moment identities OK
+Koszul: all 9 table entries, 6 Grigoriev designs, 3 moved pools, empty and single blocks OK
+Torus: 3 vanishing rules (n=3,4,5), exact corners 1/720, -223/705600, 1227199/28449792000 OK
+Affine negative control: 18/18; order 10: 512 signs, 512 masks, 92378 row-count vectors
+Rational pool: 28 products, C rank 7, correction ranks 7/147, 3276 triples, 1183 unit weights, 19656 orders, 6336 negative, mass 1
+Weight rows (ASCII LF) SHA-256 1e2dcb9ed841eebdd5c242214dbceac4188fc6f4bc5fe78eb8fed49d5feec660
+Independent integers: D/d digits 146/86, 378 pairs x 27 = 10206, max abs 0; 2268 ordered fibers x (27+138) = 374220 coordinates by symmetry
+Tests: 0,0,0,0,1; floor 0 (19 levels); all six nonzero at every ordered triple
+PASS (Paper 2 exact-rational tables and independent 3,276-triple verification)

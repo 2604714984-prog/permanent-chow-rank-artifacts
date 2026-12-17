@@ -1,0 +1,10 @@
+name = "perm_r107_core"
+version = "0.1.0"
+defaultTargets = ["PermR107Core"]
+
+[[require]]
+name = "mathlib"
+path = ".lake/packages/mathlib"
+
+[[lean_lib]]
+name = "PermR107Core"

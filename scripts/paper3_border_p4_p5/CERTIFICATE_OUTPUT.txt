@@ -1,0 +1,10 @@
+BORDER_P4_P5_ALL_EXACT_CHECKS_PASSED
+TABLE1_STAR_ARC: {5: ((50, 40), (50, 10), (5, 0)), 10: ((100, 90), (100, 50), (10, 0)), 15: ((110, 100), (150, 100), (15, 0)), 16: ((110, 100), (150, 100), (16, 1))}
+PROP2_SHADOW: a=(0, 3, 5, 6, 6, 8, 9, 9, 10, 10, 10) g=(0, 0, 0, 1, 1, 2, 4, 4, 5, 7, 10) tuples=184756 b(32)=59 b(49)=78 b_sha256=d8d6f0ac89a5d6707405d5f5811fe64d6e4370423ec4f8ce615f62d9c74d5c70
+TABLE3_SIEVE: total_ten_sets=3268760 good_ge8_rects=3420 orbits=4
+  ORBIT_1: size=20 rects=10 row_shape=(5, 5, 0, 0, 0) distinct_pairs=31626 distinct_pass=0 max_distinct=7 same_pass=2
+  ORBIT_2: size=1800 rects=8 row_shape=(4, 4, 2, 0, 0) distinct_pairs=31626 distinct_pass=0 max_distinct=7 same_pass=0
+  ORBIT_3: size=1200 rects=9 row_shape=(4, 3, 3, 0, 0) distinct_pairs=31626 distinct_pass=0 max_distinct=7 same_pass=9
+  ORBIT_4: size=400 rects=9 row_shape=(3, 3, 3, 1, 0) distinct_pairs=31626 distinct_pass=0 max_distinct=7 same_pass=9
+LEMMA7_RANKS: cross_rank=100/100 axis_edge_sets=56 axis_rank_range=[99,99]/100 nullspace=column_uniform_shift
+SEC4_DOWNSETS: size4=26 split=(4, 12, 6, 4) size10=18 hists={(1, 4, 4, 1, 0): 12, (1, 4, 5, 0, 0): 6}
