@@ -261,7 +261,8 @@ To verify that no hidden restriction (such as row-separation, factor distinctnes
 ```bash
 git clone https://github.com/2604714984-prog/permanent-chow-rank-artifacts.git
 cd permanent-chow-rank-artifacts
-# Optionally check out the exact audited commit tag/SHA recorded in the repository release history
+# Check out the exact verified commit audited here (immutable 40-char SHA):
+git checkout bc48670b00c01858416754284bba330295bef7a1
 cd lean4/paper1_large_n_flagship/lean4_exit1
 lake exe cache get
 ```
