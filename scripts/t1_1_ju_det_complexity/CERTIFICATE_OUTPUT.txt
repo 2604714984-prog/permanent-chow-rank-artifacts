@@ -1,0 +1,28 @@
+AST_ZERO_FLOAT_GUARD: PASS
+PATH_MATRIX M_{3,2} size=4 (full_poly_det+schur): PASS
+PATH_MATRIX M_{3,3} size=7 (full_poly_det+schur): PASS
+PATH_MATRIX M_{3,4} size=10 (full_poly_det+schur): PASS
+PATH_MATRIX M_{3,5} size=13 (full_poly_det+schur): PASS
+PATH_MATRIX M_{4,2} size=5 (full_poly_det+schur): PASS
+PATH_MATRIX M_{4,3} size=9 (full_poly_det+schur): PASS
+CYCLIC_BIDIAG C_2 size=2 (full_poly_det): PASS
+CYCLIC_BIDIAG C_3 size=3 (full_poly_det): PASS
+CYCLIC_BIDIAG C_4 size=4 (full_poly_det): PASS
+CYCLIC_BIDIAG C_5 size=5 (full_poly_det): PASS
+SYMMETRIC_PATH S_{2,2} size=5 (full_poly_det+schur): PASS
+SYMMETRIC_PATH S_{2,3} size=9 (full_poly_det+schur): PASS
+SYMMETRIC_PATH S_{3,2} size=7 (full_poly_det+schur): PASS
+SYMMETRIC_PATH S_{3,3} size=13 (full_poly_det+schur): PASS
+PFAFFIAN_A6_PERM3 size=6x6 terms_pf=6 terms_det=21: PASS
+PFAFFIAN_A8P_F33 size=8x8 terms_pf=3 (105 matchings + full 64-entry Z[X] congruence): PASS
+SYMMETRIC_S13_PERM3 size=13x13 (full_poly_det+schur): PASS
+MULTIPLIER_MATRICES perm_3(M_6,M_5,Q_6,Glynn4) & F_{3,3}(M'_6,M'_5): PASS
+LOWER_HESSENBERG_SIGN H_2 terms=2: PASS
+LOWER_HESSENBERG_SIGN H_3 terms=4: PASS
+LOWER_HESSENBERG_SIGN H_4 terms=8: PASS
+LOWER_HESSENBERG_SIGN H_5 terms=16: PASS
+LOWER_HESSENBERG_SIGN H_6 terms=32: PASS
+PFAFFIAN_CONGRUENCE_SYMBOLIC_Z 6x6 terms=15: PASS
+PFAFFIAN_CONGRUENCE_Q_SPOTCHECK 8x8 (5pts, explicit P2^T A P2): PASS
+PFAFFIAN_CONGRUENCE_F2_SPOTCHECK 6x6 (16pts, a in {0,1}, sing+nonsing B): PASS
+ALL_CHECKS_PASSED: TRUE

@@ -1,0 +1,6 @@
+CHECK_1_TWO_REGIME_MARGINS (E_m identity m=1..10, exact delta_1/delta_2 n=4..10, n>=11 anchors): PASS
+CHECK_2_SYMBOLIC_HERMITIAN_SOS (n=2,3,4 free-var & matrix SOS, Frobenius n=2,3): PASS
+CHECK_3_N3_COMPACT_HERMITIAN_GRAM (Spec={15,5,5,3,0}, terms=51, residual=0): PASS
+CHECK_4_N4_REAL_SHARP_JOINT_SOS (29 params, exact LDL^T ranks 39 & 31, 490 monomials, residual=0): PASS
+CHECK_5_COUNTEREXAMPLES_AND_GAUSSIAN_STRESS (bridge_viol=5/9, orth_gap=12, exact_eq+stress=246 matrices, 0 violations): PASS
+ALL_CHECKS_PASSED: TRUE

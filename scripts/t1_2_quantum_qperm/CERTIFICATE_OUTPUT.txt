@@ -1,0 +1,6 @@
+CHECK_1_GROUPED_INTERLACING_Z_Q (configs=(3,1,9),(2,2,10),(2,2,11),(2,3,14),(1,4,9) + raw_sum): PASS
+CHECK_2_MICROBOX_AND_DESCENT_FAMILY (D^+/- k=1..4 up to 24x24 + (q,t_i) descent n=6,k=2): PASS
+CHECK_3_COLLAPSE_AND_K2_EXACT (q=0,+1,-1 raw derivs n=3..5; k=2 n=3..6 over Q,Q(zeta_3),F_4,F_5): PASS
+CHECK_4_N6_SYMBOLIC_400_BLOCKS (Z[q] certified: char!=2=660, char=2=656, 4 exact drop blocks, 7 fields): PASS
+CHECK_5_THRESHOLDS_AND_ANCHORS (n=3..560: B_n0=97(k=23), Ryser=100(k=24), S_first=420, dips=(421,422,425), S_perm=426): PASS
+ALL_CHECKS_PASSED: TRUE
