@@ -78,6 +78,8 @@ lake exe cache get
 lake build
 ```
 
+For Paper 1 (large-$n$ flagship), a line-by-line referee statement-audit guide mapping Theorems 1--3 directly to `Perm86.TopLevel.Main_M`, `Main_W`, and `Main_T` and documenting the trusted polynomial definitions is provided in [`lean4/paper1_large_n_flagship/STATEMENT_AUDIT.md`](lean4/paper1_large_n_flagship/STATEMENT_AUDIT.md).
+
 Where an `AxiomAudit.lean` file is provided (e.g., `PermExit1/AxiomAudit.lean`, `PermP4Grassmann/AxiomAudit.lean`, `PermR90P5Border/AxiomAudit.lean`, `PermPaper4Barriers/AxiomAudit.lean`, `PermR107Core/AxiomAudit.lean`), run `lake env lean <Module>/AxiomAudit.lean` to verify `0 sorry` and standard axioms `{propext, Classical.choice, Quot.sound}` via `Lean.Kernel.Environment.replay`.
 
 ---
