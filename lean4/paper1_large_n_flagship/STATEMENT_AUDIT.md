@@ -24,7 +24,7 @@ Its purpose is to let any mathematician or referee inspect the **complete truste
 
 ## 2. One-to-One Theorem Mapping (Paper $\leftrightarrow$ Lean 4)
 
-All three main theorems are formalized in `PermExit1/TopLevel.lean` inside `namespace Perm86.TopLevel` under universe-polymorphic characteristic-zero field hypotheses:
+All three main theorems are formalized in `PermExit1/TopLevel.lean` inside `namespace Perm86.TopLevel` (and re-exported under paper-aligned names `Paper1.Theorem1_ExactChowRank`, `Paper1.Theorem2_MinimalUniqueness`, and `Paper1.Theorem3_FirstDerivativeCover` in the read-only wrapper `../Paper1Theorems.lean`) under universe-polymorphic characteristic-zero field hypotheses:
 
 ```lean
 universe u v
@@ -262,7 +262,7 @@ To verify that no hidden restriction (such as row-separation, factor distinctnes
 git clone https://github.com/2604714984-prog/permanent-chow-rank-artifacts.git
 cd permanent-chow-rank-artifacts
 # Note: all 664 files inside lean4_exit1/ are byte-identical to commit bc48670b00c01858416754284bba330295bef7a1;
-# staying on main additionally provides ../Lemma30Check.lean for the v6 (22 Dec 2026) Lemma 30 window check.
+# staying on main additionally provides ../Paper1Theorems.lean and ../Lemma30Check.lean.
 cd lean4/paper1_large_n_flagship/lean4_exit1
 lake exe cache get
 ```
@@ -270,6 +270,9 @@ lake exe cache get
 ### Step B — Offline Build & Full Kernel-Replay Audit (No Network Required After Step A)
 ```bash
 lake build
+# Quick named theorem check & axiom printout for Theorems 1, 2, and 3:
+lake env lean ../Paper1Theorems.lean
+# Full 660-module kernel replay & axiom audit:
 lake env lean PermExit1/AxiomAudit.lean
 # Optional: check the tightened v6 (22 Dec 2026) Lemma 30 small-sample window hypotheses:
 lake env lean ../Lemma30Check.lean
