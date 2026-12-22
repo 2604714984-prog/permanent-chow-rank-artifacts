@@ -2,7 +2,7 @@
 
 This document provides a line-by-line referee audit guide for the Lean 4 formalization of
 
-> **Rongyu Xu**, *The Chow Rank of the Permanent and Rigidity of First-Derivative Covers in Large Orders* (`hexagon:2612.02828v5`).
+> **Rongyu Xu**, *The Chow Rank of the Permanent and Rigidity of First-Derivative Covers in Large Orders* (`hexagon:2612.02828v6`).
 
 Its purpose is to let any mathematician or referee inspect the **complete trusted specification boundary**—raw polynomial definitions, differential-operator action, threshold definitions, top-level theorem statements, axiom usage, and kernel replay scope—directly from the source files without reading the 660-module proof body.
 
@@ -261,8 +261,8 @@ To verify that no hidden restriction (such as row-separation, factor distinctnes
 ```bash
 git clone https://github.com/2604714984-prog/permanent-chow-rank-artifacts.git
 cd permanent-chow-rank-artifacts
-# Check out the exact verified commit audited here (immutable 40-char SHA):
-git checkout bc48670b00c01858416754284bba330295bef7a1
+# Note: all 664 files inside lean4_exit1/ are byte-identical to commit bc48670b00c01858416754284bba330295bef7a1;
+# staying on main additionally provides ../Lemma30Check.lean for the v6 (22 Dec 2026) Lemma 30 window check.
 cd lean4/paper1_large_n_flagship/lean4_exit1
 lake exe cache get
 ```
@@ -271,6 +271,8 @@ lake exe cache get
 ```bash
 lake build
 lake env lean PermExit1/AxiomAudit.lean
+# Optional: check the tightened v6 (22 Dec 2026) Lemma 30 small-sample window hypotheses:
+lake env lean ../Lemma30Check.lean
 ```
 
 Successful execution of `PermExit1/AxiomAudit.lean`:
