@@ -2,9 +2,11 @@
 
 This document provides a line-by-line referee audit guide for the Lean 4 formalization of
 
-> **Rongyu Xu**, *The Chow Rank of the Permanent and Rigidity of First-Derivative Covers in Large Orders* (`hexagon:2612.02828v6`).
+> **Rongyu Xu**, *The Chow Rank of the Permanent and Rigidity of First-Derivative Covers in Large Orders* ([`hexagon:2612.02828`](https://hexagonmath.org/2612.02828)).
 
 Its purpose is to let any mathematician or referee inspect the **complete trusted specification boundary**—raw polynomial definitions, differential-operator action, threshold definitions, top-level theorem statements, axiom usage, and kernel replay scope—directly from the source files without reading the 660-module proof body.
+
+> **Companion 100-module supplement (`paper1_supplement/`)**: For the 760-module combined kernel replay (`REPLAY|760|17134|40`, `17,094` replayed project declarations), the independent scalar-first proof order (`Paper1.independent_rank`, `Paper1.independent_weights`, `Paper1.aligned`), the exact $n=4$ second-derivative cover minimum of 7 (`Paper1.exact_seven_raw`), and the 97-item proof map, see [`paper1_supplement/README.md`](paper1_supplement/README.md).
 
 ---
 

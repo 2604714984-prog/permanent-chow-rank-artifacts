@@ -1,0 +1,91 @@
+{
+  "field": "Q",
+  "method": "integer row elimination",
+  "ordered_pairs": 256,
+  "diagonal_test": 12,
+  "permanent": 36,
+  "per_product": 6,
+  "all_eight": 42,
+  "seven": [
+    {
+      "omitted": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "rank": 42,
+      "rank_with_target": 42
+    },
+    {
+      "omitted": [
+        1,
+        1,
+        1,
+        -1
+      ],
+      "rank": 42,
+      "rank_with_target": 42
+    },
+    {
+      "omitted": [
+        1,
+        1,
+        -1,
+        1
+      ],
+      "rank": 42,
+      "rank_with_target": 42
+    },
+    {
+      "omitted": [
+        1,
+        1,
+        -1,
+        -1
+      ],
+      "rank": 42,
+      "rank_with_target": 42
+    },
+    {
+      "omitted": [
+        1,
+        -1,
+        1,
+        1
+      ],
+      "rank": 42,
+      "rank_with_target": 42
+    },
+    {
+      "omitted": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "rank": 42,
+      "rank_with_target": 42
+    },
+    {
+      "omitted": [
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "rank": 42,
+      "rank_with_target": 42
+    },
+    {
+      "omitted": [
+        1,
+        -1,
+        -1,
+        -1
+      ],
+      "rank": 42,
+      "rank_with_target": 42
+    }
+  ]
+}

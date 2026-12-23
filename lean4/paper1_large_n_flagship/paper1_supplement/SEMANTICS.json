@@ -1,0 +1,5955 @@
+[
+  {
+    "item": "Intro",
+    "title": "Deleting one sign",
+    "statement": "163-188",
+    "proof": "163-188",
+    "review": "分步推出",
+    "hypotheses": "特征零域，n≥2，任取一个固定删去的符号，列集大小 q 满足 q+2≤n。导数阶是 n−q。",
+    "derivation": "deletion_identity 对缺失的自由行翻号，deletion_span 与 deletion_polars 分别处理单个列集和全体子积。read_omission 用同一代入同时隔离符号与缺列。first_not_covered 证明每个第一行偏导都丢失。",
+    "library": [],
+    "supplement": [
+      "PDeletion.lean:41 deletion_identity",
+      "PDeletion.lean:62 deletion_span",
+      "PDeletion.lean:121 deletion_polars",
+      "PDeletion.lean:146 deletion_cover",
+      "PDeletionFirst.lean:65 omission_independent",
+      "PDeletionFirst.lean:89 first_not_covered",
+      "PDeletionFirst.lean:29 read_omission"
+    ],
+    "proof_paths": {
+      "PDeletion.lean:41 deletion_identity": [
+        "four"
+      ],
+      "PDeletion.lean:62 deletion_span": [
+        "four"
+      ],
+      "PDeletion.lean:121 deletion_polars": [
+        "four"
+      ],
+      "PDeletion.lean:146 deletion_cover": [
+        "four"
+      ],
+      "PDeletionFirst.lean:65 omission_independent": [
+        "auxiliary"
+      ],
+      "PDeletionFirst.lean:89 first_not_covered": [
+        "auxiliary"
+      ],
+      "PDeletionFirst.lean:29 read_omission": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Example 1",
+    "title": "Deleting one sign at $n=3$, $q=1$",
+    "statement": "190-217",
+    "proof": "190-217",
+    "review": "分步推出",
+    "hypotheses": "n=3 的四个符号和任意一列。二次子积取前两列，∂₁₃ 对应零起下标 (0,2)。",
+    "derivation": "relation 计算单列关系，second_preserved 给任删一个的二阶导总空间。four_reads、four_orthogonal 验四个字符。quad_independent 实际限制联合独立族，partial13 与 first_not_covered_three 验丢失的具体一阶导。",
+    "library": [],
+    "supplement": [
+      "PThree.lean:31 weights",
+      "PThree.lean:40 relation",
+      "PThree.lean:63 four_reads",
+      "PThree.lean:89 quad_independent",
+      "PThree.lean:93 second_preserved",
+      "PThree.lean:102 partial13",
+      "PDeletionFirst.lean:120 first_not_covered_three",
+      "PThree.lean:81 four_orthogonal"
+    ],
+    "proof_paths": {
+      "PThree.lean:31 weights": [
+        "auxiliary"
+      ],
+      "PThree.lean:40 relation": [
+        "auxiliary"
+      ],
+      "PThree.lean:63 four_reads": [
+        "auxiliary"
+      ],
+      "PThree.lean:89 quad_independent": [
+        "auxiliary"
+      ],
+      "PThree.lean:93 second_preserved": [
+        "auxiliary"
+      ],
+      "PThree.lean:102 partial13": [
+        "auxiliary"
+      ],
+      "PDeletionFirst.lean:120 first_not_covered_three": [
+        "auxiliary"
+      ],
+      "PThree.lean:81 four_orthogonal": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Theorem 1",
+    "title": "Exact rank",
+    "statement": "290-303",
+    "proof": "4867-4882",
+    "review": "已核对",
+    "hypotheses": "任意特征零域和任意全矩阵齐次线性因子，m 可以为零。下界仅对 n≥N_M，上界对所有 n≥2。",
+    "derivation": "ordinary_iff 用全一权把无权展开写成加权展开，反方向用第一槽吸收权重。scalar_lower 先 trim 再以同一前驱运行两端配对和费用估计，independent_rank 与 upper_all 合成 IsLeast。aligned 选 M=max(N_T, Passage.start)。",
+    "library": [],
+    "supplement": [
+      "PConclusions.lean:32 ordinary_iff",
+      "PConclusions.lean:42 upper_all",
+      "PScalarLower.lean:27 scalar_lower",
+      "PAligned.lean:15 independent_rank",
+      "PAligned.lean:33 aligned",
+      "PShort.lean:16 trim",
+      "PScalarLower.lean:15 run",
+      "RProduct.lean:112 statement"
+    ],
+    "proof_paths": {
+      "PConclusions.lean:32 ordinary_iff": [
+        "scalar"
+      ],
+      "PConclusions.lean:42 upper_all": [
+        "scalar"
+      ],
+      "PScalarLower.lean:27 scalar_lower": [
+        "scalar"
+      ],
+      "PAligned.lean:15 independent_rank": [
+        "scalar"
+      ],
+      "PAligned.lean:33 aligned": [
+        "joint"
+      ],
+      "PShort.lean:16 trim": [
+        "scalar"
+      ],
+      "PScalarLower.lean:15 run": [
+        "scalar"
+      ],
+      "RProduct.lean:112 statement": [
+        "joint"
+      ]
+    }
+  },
+  {
+    "item": "Theorem 2",
+    "title": "Uniqueness with coefficients",
+    "statement": "326-339",
+    "proof": "5513-5521",
+    "review": "已核对",
+    "hypotheses": "任意特征零域，n≥N_W=N_M。固定任意有限索引的 G 项标量恒等式，允许系数事前为零。结论的全称量词只要求方向、共同的行单位、双射符号和逐项乘积单位满足多项式等式。",
+    "derivation": "run_of_equality 通过最短性排除零贡献。complete_after 恢复整族，coordinates 重新按符号求和，equality 从线性无关得到固定原乘积的系数唯一性。用任一套坐标消因子亦得唯一性。products_iff 把坐标多项式与齐次子空间中的等式互换。recover_slots 在每个选中乘积内部推出槽非零、置换、单位和单位之积。weighted_iff 去除槽数据这一额外输入。statement 对每套乘积见证给系数公式。",
+    "library": [
+      "PermExit1/F4Core.lean:104 slot_match"
+    ],
+    "supplement": [
+      "PScalarLower.lean:42 run_of_equality",
+      "PDirectEquality.lean:90 equality",
+      "PAligned.lean:23 independent_weights",
+      "PAligned.lean:33 aligned",
+      "PDirectEquality.lean:22 complete_after",
+      "RProduct.lean:14 products",
+      "RProduct.lean:20 products_iff",
+      "RProduct.lean:29 recover_slots",
+      "RProduct.lean:52 complete_iff",
+      "RProduct.lean:72 weightedProducts",
+      "RProduct.lean:80 weighted_iff",
+      "RProduct.lean:112 statement"
+    ],
+    "proof_paths": {
+      "PermExit1/F4Core.lean:104 slot_match": [
+        "joint"
+      ],
+      "PScalarLower.lean:42 run_of_equality": [
+        "scalar"
+      ],
+      "PDirectEquality.lean:90 equality": [
+        "scalar"
+      ],
+      "PAligned.lean:23 independent_weights": [
+        "scalar"
+      ],
+      "PAligned.lean:33 aligned": [
+        "joint"
+      ],
+      "PDirectEquality.lean:22 complete_after": [
+        "scalar"
+      ],
+      "RProduct.lean:14 products": [
+        "joint"
+      ],
+      "RProduct.lean:20 products_iff": [
+        "joint"
+      ],
+      "RProduct.lean:29 recover_slots": [
+        "joint"
+      ],
+      "RProduct.lean:52 complete_iff": [
+        "joint"
+      ],
+      "RProduct.lean:72 weightedProducts": [
+        "joint"
+      ],
+      "RProduct.lean:80 weighted_iff": [
+        "joint"
+      ],
+      "RProduct.lean:112 statement": [
+        "joint"
+      ]
+    }
+  },
+  {
+    "item": "Theorem 3",
+    "title": "First-derivative covers",
+    "statement": "369-379",
+    "proof": "6677-6687",
+    "review": "已核对",
+    "hypotheses": "统一 N_T 之后对任意有限族，仅需一阶导像的包含。等长时全部非零。Δ、δ 是各个实际像作外直和后的相加核维数。",
+    "derivation": "first_bridge 和 cover_iff 把坐标偏导化为 T0。lowerT 先选提升再限制为非零子族，covered 用等号数据、共同二次核和全族传播。tangent 与 torus 给两个维数。没有给无权覆盖强加标量恒等式。complete_iff 给出只含乘积等式和符号双射的版本。all_relations 将 Y 到 T 的逐项包含限制在两个求和核上，先证单射，再由维数相等证满射。",
+    "library": [
+      "PermExit1/F4Images.lean:40 tangent_image",
+      "PermExit1/F4Images.lean:36 inclusion",
+      "PermExit1P3C/Assembly.lean:3003 lowerT",
+      "PermExit1/MergeUnweighted.lean:40 covered",
+      "PermExit1/F4_Chi.lean:142 tangent",
+      "PermExit1/F4_Chi.lean:123 torus",
+      "PermExit1/F4Images.lean:63 addImages",
+      "PermExit1/F4Images.lean:23 diagonal"
+    ],
+    "supplement": [
+      "PStatements.lean:44 cover_iff",
+      "PStatements.lean:72 cover_statement",
+      "PConclusions.lean:55 first_bridge",
+      "PAligned.lean:33 aligned",
+      "PStatements.lean:20 firsts",
+      "RProduct.lean:52 complete_iff",
+      "RProduct.lean:104 all_relations",
+      "RProduct.lean:112 statement"
+    ],
+    "proof_paths": {
+      "PermExit1/F4Images.lean:40 tangent_image": [
+        "cover"
+      ],
+      "PermExit1/F4Images.lean:36 inclusion": [
+        "cover"
+      ],
+      "PermExit1P3C/Assembly.lean:3003 lowerT": [
+        "cover"
+      ],
+      "PermExit1/MergeUnweighted.lean:40 covered": [
+        "cover"
+      ],
+      "PermExit1/F4_Chi.lean:142 tangent": [
+        "cover"
+      ],
+      "PermExit1/F4_Chi.lean:123 torus": [
+        "cover"
+      ],
+      "PermExit1/F4Images.lean:63 addImages": [
+        "cover"
+      ],
+      "PermExit1/F4Images.lean:23 diagonal": [
+        "cover"
+      ],
+      "PStatements.lean:44 cover_iff": [
+        "cover"
+      ],
+      "PStatements.lean:72 cover_statement": [
+        "cover"
+      ],
+      "PConclusions.lean:55 first_bridge": [
+        "cover"
+      ],
+      "PAligned.lean:33 aligned": [
+        "joint"
+      ],
+      "PStatements.lean:20 firsts": [
+        "cover"
+      ],
+      "RProduct.lean:52 complete_iff": [
+        "joint"
+      ],
+      "RProduct.lean:104 all_relations": [
+        "joint"
+      ],
+      "RProduct.lean:112 statement": [
+        "joint"
+      ]
+    }
+  },
+  {
+    "item": "Order 2",
+    "title": "Rank two and the exception for the diagonal kernel",
+    "statement": "397-409",
+    "proof": "397-409",
+    "review": "分步推出",
+    "hypotheses": "n=2 的普通精确秩用特征零。匹配展开的对角作用消失可在任意域计算。",
+    "derivation": "sum_first_cover、perm_first_finrank 和 first_cover_lower 比较 4 与 2m。ordinary_rank_two 用通用上界，Matching.two 另给两匹配的显式覆盖和零核维数，解释大阶刚性不能直接用于此例。",
+    "library": [],
+    "supplement": [
+      "PTwo.lean:50 ordinary_rank_two",
+      "PTwo.lean:83 vanishing",
+      "PTwo.lean:94 zero_delta",
+      "PTwo.lean:107 two",
+      "PTwo.lean:40 sum_first_cover",
+      "PTwo.lean:14 perm_first_finrank",
+      "PTwo.lean:22 first_cover_lower"
+    ],
+    "proof_paths": {
+      "PTwo.lean:50 ordinary_rank_two": [
+        "auxiliary"
+      ],
+      "PTwo.lean:83 vanishing": [
+        "auxiliary"
+      ],
+      "PTwo.lean:94 zero_delta": [
+        "auxiliary"
+      ],
+      "PTwo.lean:107 two": [
+        "auxiliary"
+      ],
+      "PTwo.lean:40 sum_first_cover": [
+        "auxiliary"
+      ],
+      "PTwo.lean:14 perm_first_finrank": [
+        "auxiliary"
+      ],
+      "PTwo.lean:22 first_cover_lower": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Example 2",
+    "title": "Ideal versus degenerate summands at \\(n=4\\)",
+    "statement": "635-693",
+    "proof": "635-693",
+    "review": "分步推出",
+    "hypotheses": "n=4，特征零域。s 为首符号固定的符号向量，d 的每个分量非零，取列取向。重因子的二阶上界不要求其余槽独立或非零。两臂起点的根为零仅用于 F≠0。角点例的四条线性形式按所列顺序取。",
+    "derivation": "sign_cell、sign_rectangle、sign_same_row 给出读数和全部六对，sign_full、sign_zero_drop 核实满秩和空前缀等号。repeated_bound 用四个二次字张成。corner_identity、corner_relation 定上界，corner_dim 以五个真实二次算子定下界，corner_coefficients 才推出唯一关系。中层损失按两臂计算。complementary 与 centers 在 n=4 时给两臂校正和 (6−H₂)/6。例末概述适用引理 42 的小入口分支，大入口单独用引理 29。",
+    "library": [],
+    "supplement": [
+      "PSlotExamplesA.lean:90 sign_full",
+      "PSlotLoss.lean:30 sign_zero_drop",
+      "PSlotExamplesA.lean:37 repeated_bound",
+      "PSlotExamples.lean:185 corner_ranks",
+      "PSlotExamplesUniqueness.lean:76 corner_intersection_dim",
+      "PSlotExamplesA.lean:61 sign_cell",
+      "PSlotExamplesA.lean:72 sign_rectangle",
+      "PSlotExamplesA.lean:81 sign_same_row",
+      "PSlotExamples.lean:34 corner_identity",
+      "PSlotExamples.lean:66 corner_relation",
+      "PSlotExamples.lean:173 corner_dim",
+      "PSlotExamplesUniqueness.lean:34 corner_coefficients",
+      "PSlotExamplesA.lean:31 second_rank",
+      "PPassagePosition.lean:48 complementary",
+      "PPassagePosition.lean:65 centers"
+    ],
+    "proof_paths": {
+      "PSlotExamplesA.lean:90 sign_full": [
+        "auxiliary"
+      ],
+      "PSlotLoss.lean:30 sign_zero_drop": [
+        "auxiliary"
+      ],
+      "PSlotExamplesA.lean:37 repeated_bound": [
+        "auxiliary"
+      ],
+      "PSlotExamples.lean:185 corner_ranks": [
+        "auxiliary"
+      ],
+      "PSlotExamplesUniqueness.lean:76 corner_intersection_dim": [
+        "auxiliary"
+      ],
+      "PSlotExamplesA.lean:61 sign_cell": [
+        "auxiliary"
+      ],
+      "PSlotExamplesA.lean:72 sign_rectangle": [
+        "auxiliary"
+      ],
+      "PSlotExamplesA.lean:81 sign_same_row": [
+        "auxiliary"
+      ],
+      "PSlotExamples.lean:34 corner_identity": [
+        "auxiliary"
+      ],
+      "PSlotExamples.lean:66 corner_relation": [
+        "auxiliary"
+      ],
+      "PSlotExamples.lean:173 corner_dim": [
+        "auxiliary"
+      ],
+      "PSlotExamplesUniqueness.lean:34 corner_coefficients": [
+        "auxiliary"
+      ],
+      "PSlotExamplesA.lean:31 second_rank": [
+        "auxiliary"
+      ],
+      "PPassagePosition.lean:48 complementary": [
+        "scalar"
+      ],
+      "PPassagePosition.lean:65 centers": [
+        "scalar"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 1",
+    "title": "Two presentations of the derivative space and quadrics on the board",
+    "statement": "888-907",
+    "proof": "909-956",
+    "review": "分步推出",
+    "hypotheses": "n≥2，0≤j≤n，特征零域，单个任意槽序列。变量表示可用任意 b 条线性形式，允许相关、重合，表达多项式无齐次性要求。",
+    "derivation": "phi_eval、slotMap_mul、act_diag 与 act_detect 给出阶乘对偶，read_surj、read_ker、roots_quot_mk、pair_true、Htrue_complement、root_stable 给出两商、互补秩和乘法。target_ann、board_basis、mem_board_iff 处理理想和共同核。Board.detect_cell、independent_cells、board_rank 用匹配检验给出导数下界。first_rank_of_expression 和 board_variable_count 给出变量数推论，symFirstBound 处理 n 条线性形式。",
+    "library": [
+      "PermExit1/Roots.lean:65 read_ker",
+      "PermExit1/Roots.lean:33 roots_quot_mk",
+      "PermExit1/Roots.lean:104 pair_true",
+      "PermExit1/Roots.lean:111 Htrue_complement",
+      "PermExit1/Roots.lean:136 root_stable",
+      "PermExit1/Ideal.lean:202 target_ann",
+      "PermExit1/BoardRank.lean:134 mem_board_iff",
+      "PermExit1/BoardRank.lean:149 board_rank",
+      "PermExit1/Target.lean:330 board_basis",
+      "PermExit1/Slots.lean:92 phi_eval",
+      "PermExit1/Slots.lean:75 slotMap_mul",
+      "PermExit1/Differential.lean:179 act_diag",
+      "PermExit1/Differential.lean:219 act_detect",
+      "PermExit1/Roots.lean:27 read_surj",
+      "PermExit1/BoardRank.lean:62 detect_cell",
+      "PermExit1/BoardRank.lean:78 independent_cells",
+      "PermExit1/F3Joint.lean:56 symFirstBound"
+    ],
+    "supplement": [
+      "SAInputs.lean:15 first_rank_of_expression",
+      "SAInputs.lean:49 board_variable_count"
+    ],
+    "proof_paths": {
+      "PermExit1/Roots.lean:65 read_ker": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/Roots.lean:33 roots_quot_mk": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/Roots.lean:104 pair_true": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/Roots.lean:111 Htrue_complement": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/Roots.lean:136 root_stable": [
+        "auxiliary"
+      ],
+      "PermExit1/Ideal.lean:202 target_ann": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/BoardRank.lean:134 mem_board_iff": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/BoardRank.lean:149 board_rank": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/Target.lean:330 board_basis": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/Slots.lean:92 phi_eval": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/Slots.lean:75 slotMap_mul": [
+        "scalar",
+        "cover",
+        "four"
+      ],
+      "PermExit1/Differential.lean:179 act_diag": [
+        "scalar",
+        "cover",
+        "four"
+      ],
+      "PermExit1/Differential.lean:219 act_detect": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/Roots.lean:27 read_surj": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/BoardRank.lean:62 detect_cell": [
+        "scalar",
+        "cover",
+        "four"
+      ],
+      "PermExit1/BoardRank.lean:78 independent_cells": [
+        "scalar",
+        "cover",
+        "four"
+      ],
+      "PermExit1/F3Joint.lean:56 symFirstBound": [
+        "auxiliary"
+      ],
+      "SAInputs.lean:15 first_rank_of_expression": [
+        "auxiliary"
+      ],
+      "SAInputs.lean:49 board_variable_count": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Example 3",
+    "title": "Inner and outer radicals for repeated slots",
+    "statement": "962-974",
+    "proof": "962-974",
+    "review": "吻合",
+    "hypotheses": "n=4，j=2，同一个非零线性形式重复四次。",
+    "derivation": "repeated_read、repeated_line 以一非零格的逆作方向，所得六个读数全为 2。repeated_top 的配对值 24 非零，repeated_radicals 依次推出内根 0、外根 5、两商各 1。",
+    "library": [],
+    "supplement": [
+      "PSlotExamplesA.lean:126 repeated_read",
+      "PSlotExamplesA.lean:136 repeated_top",
+      "PSlotExamplesA.lean:141 repeated_line",
+      "PSlotExamplesA.lean:165 repeated_radicals"
+    ],
+    "proof_paths": {
+      "PSlotExamplesA.lean:126 repeated_read": [
+        "auxiliary"
+      ],
+      "PSlotExamplesA.lean:136 repeated_top": [
+        "auxiliary"
+      ],
+      "PSlotExamplesA.lean:141 repeated_line": [
+        "auxiliary"
+      ],
+      "PSlotExamplesA.lean:165 repeated_radicals": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 2",
+    "title": "Common columns",
+    "statement": "999-1010",
+    "proof": "1012-1030",
+    "review": "分步推出",
+    "hypotheses": "0≤j≤n，E 是有限标签集且可以为空，i 是新位置。ordinary 的求值域为同一个 Op_j，目标映射取恒等输入。",
+    "derivation": "ordinary_ker、realize_read 将商读数还原成实际微分，polarIdentification 以同一阶乘对偶识别两组零化子。trueContact、contact_eq、readings_contact 给 joint rank 和两次核限制，increment 依次对全域、目标核取新增坐标，给出 v、b 与 c 的增量。multiplyLift_readings 保证先前零坐标与目标核不丢失。",
+    "library": [
+      "PermExit1/Polar.lean:62 polarIdentification",
+      "PermExit1/Readings.lean:66 readings_contact",
+      "PermExit1/Readings.lean:84 increment",
+      "PermExit1/CommonRank.lean:58 contact_eq",
+      "PermExit1/Readings.lean:58 ordinary_ker",
+      "PermExit1/Readings.lean:23 realize_read",
+      "PermExit1/Readings.lean:118 multiplyLift_readings"
+    ],
+    "supplement": [],
+    "proof_paths": {
+      "PermExit1/Polar.lean:62 polarIdentification": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/Readings.lean:66 readings_contact": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/Readings.lean:84 increment": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/CommonRank.lean:58 contact_eq": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/Readings.lean:58 ordinary_ker": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/Readings.lean:23 realize_read": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/Readings.lean:118 multiplyLift_readings": [
+        "scalar",
+        "cover"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 3",
+    "title": "Strict two-step shadow",
+    "statement": "1045-1054",
+    "proof": "1056-1072",
+    "review": "分步推出",
+    "hypotheses": "0≤j，j+2≤n。满父项使 J_i 等于完整二次层，V 和 N 任意，只要求全部二次乘积包含在 N。",
+    "derivation": "pivot_count 按最小共字典序主元计维，pivot_shadow 让无交扩张成为主元，doubleShadow 双计数并用 connected 处理等号。strict_two_step_shadow 直接合并为任意两子空间的清分母不等式与等号充要条件，包括 n=2 和非前驱情形。",
+    "library": [
+      "PermExit1/F3Shadow.lean:77 doubleShadow",
+      "PermExit1/F4Shadow.lean:27 pivot_count",
+      "PermExit1/F4Shadow.lean:71 pivot_shadow",
+      "PermExit1/F4Shadow.lean:104 strictArrow",
+      "PermExit1/F3Shadow.lean:38 connected"
+    ],
+    "supplement": [
+      "SAInputs.lean:59 strict_two_step_shadow"
+    ],
+    "proof_paths": {
+      "PermExit1/F3Shadow.lean:77 doubleShadow": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F4Shadow.lean:27 pivot_count": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F4Shadow.lean:71 pivot_shadow": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F4Shadow.lean:104 strictArrow": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Shadow.lean:38 connected": [
+        "scalar",
+        "cover"
+      ],
+      "SAInputs.lean:59 strict_two_step_shadow": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 4",
+    "title": "A coarse alternative",
+    "statement": "1165-1176",
+    "proof": "1178-1268",
+    "review": "分步推出",
+    "hypotheses": "充分大 n，固定实际槽序列。Test2 即速率 49/100 的负指数矩检验，窗口为 |j−n/2|≤4n^(3/4)+10。尾界另对任意正整数 t、任意 z≥0 成立。独立抽样用同一成功率 x∈[0,1]。不放回抽样用 0≤h≤M、t≤M 和 x=h/M。",
+    "derivation": "Ground.columns、ColumnSystem.hit/miss、enumClosed/enumFree 和 rankWeight 做坐标归纳，enumMoment、modalBound 得 n⁻¹²。exponentialStep、smallerRate、failedMean 采用 49/200，无熵微分。failedWidth、failedFixed、restrictedWidth 分别给出全宽、210 log n 和各子集宽度。coarse_alternative 合并两支，含 42 log n 子集误差。twoPoint 把 [0,1] 上的 Hoeffding 引理应用于一个 Bernoulli 变量。英文给出中心化对数矩母函数的二阶导解释，Lean 调用 Mathlib 中该引理。独立分支按二项分布展开，binomial_mgf 将单次矩界取 t 次幂，independent_tail 在 ±4z/t 逐点支配闭尾事件。不放回分支由 urn_mgf、hypergeomStrong 处理正阈值，without_replacement_tail 在 z=0 用零参数矩界。两分支均允许 x=0,1。",
+    "library": [
+      "PermExit1P2/SamplingLaw.lean:60 coarseSuccess",
+      "PermExit1P2/SamplingLaw.lean:92 part2_1",
+      "PermExit1P2/Thinning.lean:181 failedWidth",
+      "PermExit1P2/Thinning.lean:219 failedFixed",
+      "PermExit1/F3Contract.lean:95 fixedAverage",
+      "PermExit1P2/Enumerator.lean:59 enumClosed",
+      "PermExit1P2/Enumerator.lean:82 enumFree",
+      "PermExit1P2/RankWeight.lean:13 rankWeight",
+      "PermExit1P2/RankWeight.lean:62 enumMoment",
+      "PermExit1P2/Thinning.lean:67 exponentialStep",
+      "PermExit1P2/Thinning.lean:86 smallerRate",
+      "PermExit1P2/Thinning.lean:161 failedMean",
+      "PermExit1P2/RateBound.lean:71 restrictedWidth",
+      "PermExit1P2/Urn.lean:39 urn_mgf",
+      "PermExit1P2/Urn.lean:108 hypergeomStrong",
+      "PermExit1P2/Hoeffding.lean:20 twoPoint",
+      "PermExit1P2/Scales.lean:18 binEvent",
+      "PermExit1P2/Urn.lean:105 deviation"
+    ],
+    "supplement": [
+      "SASampling.lean:13 coarse_alternative",
+      "LSampling.lean:13 binomial_mgf",
+      "LSampling.lean:32 independent_tail",
+      "LSampling.lean:64 without_replacement_tail"
+    ],
+    "proof_paths": {
+      "PermExit1P2/SamplingLaw.lean:60 coarseSuccess": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/SamplingLaw.lean:92 part2_1": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Thinning.lean:181 failedWidth": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Thinning.lean:219 failedFixed": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Contract.lean:95 fixedAverage": [
+        "auxiliary"
+      ],
+      "PermExit1P2/Enumerator.lean:59 enumClosed": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Enumerator.lean:82 enumFree": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/RankWeight.lean:13 rankWeight": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/RankWeight.lean:62 enumMoment": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Thinning.lean:67 exponentialStep": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Thinning.lean:86 smallerRate": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Thinning.lean:161 failedMean": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/RateBound.lean:71 restrictedWidth": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Urn.lean:39 urn_mgf": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Urn.lean:108 hypergeomStrong": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Hoeffding.lean:20 twoPoint": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Scales.lean:18 binEvent": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Urn.lean:105 deviation": [
+        "scalar",
+        "cover"
+      ],
+      "SASampling.lean:13 coarse_alternative": [
+        "auxiliary"
+      ],
+      "LSampling.lean:13 binomial_mgf": [
+        "auxiliary"
+      ],
+      "LSampling.lean:32 independent_tail": [
+        "auxiliary"
+      ],
+      "LSampling.lean:64 without_replacement_tail": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 5",
+    "title": "Relative precision at a small band entrance",
+    "statement": "1274-1280",
+    "proof": "1282-1331",
+    "review": "分步推出",
+    "hypotheses": "两个入口按标签求和，即使相同也计两次。B<n^(-1/8)，a_sam=2^(-16001)，n 一致充分大，包含 B=0。",
+    "derivation": "fixedEncounter 的强形式是 (k/n)Pr_r(ν>0)≤δ_k，对 k+r≤n 有效。headEncounter、depDichotomy、firstAlternative 在 r=⌊n/4⌋ 给出固定样本全独立或 π(1/256)≤18B 的分支。thinningPower、bernHalf、sampledLoss、smallWidth、fixedFromHeads 合并成 relativePrecisionAtEntrance 的两个界及全子集宽度，零支没有把 Bernoulli 概率误判为零。",
+    "library": [
+      "PermExit1P2/HeadSample.lean:133 headEncounter",
+      "PermExit1P2/Variance.lean:128 smallFixedLoss",
+      "PermExit1P2/RateBound.lean:120 smallSampling",
+      "PermExit1P2/TreeBound.lean:81 fixedFromHeads",
+      "PermExit1P2/Encounter.lean:70 fixedEncounter",
+      "PermExit1P2/HeadSample.lean:94 depDichotomy",
+      "PermExit1P2/TreeBound.lean:63 firstAlternative",
+      "PermExit1P2/Thinning.lean:135 thinningPower",
+      "PermExit1P2/Variance.lean:30 bernHalf",
+      "PermExit1P2/RateBound.lean:103 smallWidth"
+    ],
+    "supplement": [
+      "PHeadBound.lean:63 relativePrecisionAtEntrance"
+    ],
+    "proof_paths": {
+      "PermExit1P2/HeadSample.lean:133 headEncounter": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Variance.lean:128 smallFixedLoss": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/RateBound.lean:120 smallSampling": [
+        "auxiliary"
+      ],
+      "PermExit1P2/TreeBound.lean:81 fixedFromHeads": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Encounter.lean:70 fixedEncounter": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/HeadSample.lean:94 depDichotomy": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/TreeBound.lean:63 firstAlternative": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Thinning.lean:135 thinningPower": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Variance.lean:30 bernHalf": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/RateBound.lean:103 smallWidth": [
+        "scalar",
+        "cover"
+      ],
+      "PHeadBound.lean:63 relativePrecisionAtEntrance": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 6",
+    "title": "Fixed rates below one half",
+    "statement": "1336-1343",
+    "proof": "1345-1367",
+    "review": "分步推出",
+    "hypotheses": "0<x<1/2 固定，k/n→1/2，槽损失一致趋零。允许域、父项、层数与强制集合随 n 变，只固定 |Q| 上界，无小 B 前提。",
+    "derivation": "fixedRateEncounter 用 fixedEncounter 和 binGap，fixedRateMean 用较大速率 y 上的零缺陷事件及 smallerRate，fixedRateForced 按真实 x 的条件概率计费。fixedRatesUniform 给统一消失上界，fixedRatesBelowOneHalf 给任意序列极限。随后的例子采用实际负和列，slot_powers 与 circuit_example 消去抽象 Powers 假设，保留 B=0 和 x^n。",
+    "library": [
+      "PermExit1P2/SamplePlan.lean:16 sampleUniform",
+      "PermExit1P2/RateBound.lean:13 fixedBelow",
+      "PermExit1P2/RateBound.lean:54 fixedAndForced",
+      "PermExit1P2/SamplingLaw.lean:92 part2_1",
+      "PermExit1P2/Encounter.lean:70 fixedEncounter",
+      "PermExit1P2/SampleTail.lean:39 binGap",
+      "PermExit1P2/Thinning.lean:86 smallerRate"
+    ],
+    "supplement": [
+      "PRates.lean:137 fixedRatesBelowOneHalf",
+      "PRates.lean:100 fixedRatesUniform",
+      "SASampling.lean:39 slot_powers",
+      "SASampling.lean:69 circuit_example",
+      "PRates.lean:28 fixedRateEncounter",
+      "PRates.lean:54 fixedRateMean",
+      "PRates.lean:87 fixedRateForced"
+    ],
+    "proof_paths": {
+      "PermExit1P2/SamplePlan.lean:16 sampleUniform": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/RateBound.lean:13 fixedBelow": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/RateBound.lean:54 fixedAndForced": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/SamplingLaw.lean:92 part2_1": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Encounter.lean:70 fixedEncounter": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/SampleTail.lean:39 binGap": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Thinning.lean:86 smallerRate": [
+        "scalar",
+        "cover"
+      ],
+      "PRates.lean:137 fixedRatesBelowOneHalf": [
+        "auxiliary"
+      ],
+      "PRates.lean:100 fixedRatesUniform": [
+        "auxiliary"
+      ],
+      "SASampling.lean:39 slot_powers": [
+        "auxiliary"
+      ],
+      "SASampling.lean:69 circuit_example": [
+        "auxiliary"
+      ],
+      "PRates.lean:28 fixedRateEncounter": [
+        "auxiliary"
+      ],
+      "PRates.lean:54 fixedRateMean": [
+        "auxiliary"
+      ],
+      "PRates.lean:87 fixedRateForced": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 7",
+    "title": "Adjacent multiplication",
+    "statement": "1390-1395",
+    "proof": "1397-1489",
+    "review": "已核对",
+    "hypotheses": "任意 m′ 个槽，0≤s<m′，任意 V≤B₁ 与 Y≤B_s，特征零。下侧令 q=m′−2s，其他情形取 q=2s+2−m′。",
+    "derivation": "simultaneous 同时达到每个 q 行子阵的秩。adjSize、evaluatedRows、downLower、downInvert、vanishedPoint、interpolation 给方阵及非奇异性，primeMinor、differentMinor、adj_mod_kernel、detPower、adj_factor 给 Catalan 重数。transverse 与 originBound 导出 adj_defect，actionBound 约束像，neighbor 用互补顶配对反射。清分母作用于可逆行变换 U（Lean 中记为 V），其提升 B 的行列式与素因子互素。零行出现在模该因子的 BA 中。",
+    "library": [
+      "PermExit1/F3Factor.lean:105 adj_factor",
+      "PermExit1/F3Defect.lean:61 adj_defect",
+      "PermExit1/F3Action.lean:176 neighbor",
+      "PermExit1P2/GNeighbor.lean:43 neighbor",
+      "PermExit1/F3Adj.lean:24 adjSize",
+      "PermExit1/F3Down.lean:161 evaluatedRows",
+      "PermExit1/F3Down.lean:16 downLower",
+      "PermExit1/F3Down.lean:44 downInvert",
+      "PermExit1/F3Down.lean:221 vanishedPoint",
+      "PermExit1/F3Generic.lean:45 interpolation",
+      "PermExit1/F3Prime.lean:141 primeMinor",
+      "PermExit1/F3Factor.lean:13 differentMinor",
+      "PermExit1/F3Prime.lean:198 adj_mod_kernel",
+      "PermExit1/F3Div.lean:19 detPower",
+      "PermExit1/F3Transverse.lean:128 transverse",
+      "PermExit1/F3Defect.lean:32 originBound",
+      "PermExit1/F3Action.lean:85 actionBound",
+      "PermExit1/F3Adj.lean:139 simultaneous"
+    ],
+    "supplement": [],
+    "proof_paths": {
+      "PermExit1/F3Factor.lean:105 adj_factor": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Defect.lean:61 adj_defect": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Action.lean:176 neighbor": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/GNeighbor.lean:43 neighbor": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Adj.lean:24 adjSize": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Down.lean:161 evaluatedRows": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Down.lean:16 downLower": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Down.lean:44 downInvert": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Down.lean:221 vanishedPoint": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Generic.lean:45 interpolation": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Prime.lean:141 primeMinor": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Factor.lean:13 differentMinor": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Prime.lean:198 adj_mod_kernel": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Div.lean:19 detPower": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Transverse.lean:128 transverse": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Defect.lean:32 originBound": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Action.lean:85 actionBound": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Adj.lean:139 simultaneous": [
+        "scalar",
+        "cover"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 8",
+    "title": "A simultaneous filtration",
+    "statement": "1491-1517",
+    "proof": "1519-1549",
+    "review": "分步推出",
+    "hypotheses": "s 在扩展窗口，固定整数 b≥3，R 含至多 3n^(19/20) 个已读槽，底层应答概率 u/m′，c∈{1/32,a_sam}。",
+    "derivation": "Cursor.weighted 归一正负子空间，supportPiece、multiplyPiece、CommonSlices.adjacent 跟踪同一路径。Ground.slotRanks、Ground.slices 给真实限制秩，repin 对 0<q、q+1≤M_s 证明再固定一个槽的亏损与零槽比例，totalOrder 给固定深度的均匀平均。逐节点可取 C(c)=32/c²，固定深度与均匀读集只用于平均断言。父层用 q=1+|m′−2u′−1|。在 |u′−m′/2|≤cn/8 内，充分大 n 给 q+2≤M_s。pinned_sizes 同时处理缺席和出席分支，子层 q′≤q+1。pinned_mean 以子层的 q′ 调用 repin，得到 m′U(R)/(M_s(M_s−1))。",
+    "library": [
+      "PermExit1P2/Branch.lean:47 Cursor.weighted",
+      "PermExit1P2/Slices.lean:71 multiplyPiece",
+      "PermExit1P2/Slices.lean:131 CommonSlices.adjacent",
+      "PermExit1P2/Repin.lean:117 repin",
+      "PermExit1P2/GNeighbor.lean:58 slices",
+      "PermExit1P2/Slices.lean:43 supportPiece",
+      "PermExit1P2/GNeighborRank.lean:77 slotRanks",
+      "PermExit1P2/OrderLaw.lean:114 totalOrder",
+      "PermExit1P2/Scales.lean:56 adjacentSize"
+    ],
+    "supplement": [
+      "LSampling.lean:75 pinned_sizes",
+      "LSampling.lean:82 pinned_mean"
+    ],
+    "proof_paths": {
+      "PermExit1P2/Branch.lean:47 Cursor.weighted": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Slices.lean:71 multiplyPiece": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Slices.lean:131 CommonSlices.adjacent": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Repin.lean:117 repin": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/GNeighbor.lean:58 slices": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Slices.lean:43 supportPiece": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/GNeighborRank.lean:77 slotRanks": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/OrderLaw.lean:114 totalOrder": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Scales.lean:56 adjacentSize": [
+        "scalar",
+        "cover"
+      ],
+      "LSampling.lean:75 pinned_sizes": [
+        "auxiliary"
+      ],
+      "LSampling.lean:82 pinned_mean": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 9",
+    "title": "Signed potential",
+    "statement": "1557-1576",
+    "proof": "1578-1618",
+    "review": "吻合",
+    "hypotheses": "沿引理 8 的任意节点，i 未读，k 异于 i 且未读。各步上下权重至少 1/3，m′≥n/2，零槽单独加 1。",
+    "derivation": "ReadBand.step/segment/basic 证明非负移位与系数 3、8，二者相加即 11。readIdentity、readDrift、nodeCosts 在底层应答律下给精确漂移，C(b)=22b 足够。projectionFormula、physicalPotential、skippedPotential 给其他槽的条件势不等式。",
+    "library": [
+      "PermExit1P2/Signed.lean:65 ReadBand.basic",
+      "PermExit1P2/Signed.lean:79 ReadBand.expected",
+      "PermExit1P2/Mixing.lean:111 skippedPotential",
+      "PermExit1P2/NodeCosts.lean:82 nodeCosts",
+      "PermExit1P2/Signed.lean:38 segment",
+      "PermExit1P2/Drift.lean:44 readIdentity",
+      "PermExit1P2/Drift.lean:50 readDrift",
+      "PermExit1P2/NodeCosts.lean:41 projectionFormula",
+      "PermExit1P2/Geometry.lean:151 physicalPotential"
+    ],
+    "supplement": [],
+    "proof_paths": {
+      "PermExit1P2/Signed.lean:65 ReadBand.basic": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Signed.lean:79 ReadBand.expected": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Mixing.lean:111 skippedPotential": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/NodeCosts.lean:82 nodeCosts": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Signed.lean:38 segment": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Drift.lean:44 readIdentity": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Drift.lean:50 readDrift": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/NodeCosts.lean:41 projectionFormula": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Geometry.lean:151 physicalPotential": [
+        "scalar",
+        "cover"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 10",
+    "title": "Repeated use of a single direction",
+    "statement": "1630-1642",
+    "proof": "1644-1722",
+    "review": "分步推出",
+    "hypotheses": "固定整数 L≥1、b≥max(3,L+1)，同一节点和同一个可用方向，含零槽与 c′=0。",
+    "derivation": "repeatedLift 与 sameDirPow10 用特征零保证可除以 a+1，给出 T_j 包含、代表等式与秩界。directionRank、chooseNormalize 两次扣相邻损失，DirectionData.one、telescoped、reverse 给出 15、19、1+3/L 和 60。mixFormulas、pureGrowth、nodeCosts 联合控制上下混合，总系数 80 足够。γ_L 定义为非负超额，允许所有比值均低于 1。",
+    "library": [
+      "PermExit1/F3Direction.lean:126 sameDirPow10",
+      "PermExit1P2/Mixing.lean:58 DirectionData.telescoped",
+      "PermExit1P2/Mixing.lean:79 DirectionData.reverse",
+      "PermExit1P2/NodeCosts.lean:82 nodeCosts",
+      "PermExit1/F3Direction.lean:107 repeatedLift",
+      "PermExit1P2/DirectionRank.lean:70 directionRank",
+      "PermExit1P2/DirectionRank.lean:10 chooseNormalize",
+      "PermExit1P2/NodeCosts.lean:16 mixFormulas",
+      "PermExit1P2/SameDirection.lean:125 pureGrowth"
+    ],
+    "supplement": [],
+    "proof_paths": {
+      "PermExit1/F3Direction.lean:126 sameDirPow10": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Mixing.lean:58 DirectionData.telescoped": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Mixing.lean:79 DirectionData.reverse": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/NodeCosts.lean:82 nodeCosts": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Direction.lean:107 repeatedLift": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/DirectionRank.lean:70 directionRank": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/DirectionRank.lean:10 chooseNormalize": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/NodeCosts.lean:16 mixFormulas": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/SameDirection.lean:125 pureGrowth": [
+        "scalar",
+        "cover"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 11",
+    "title": "A common prefix",
+    "statement": "1727-1750",
+    "proof": "1752-1776",
+    "review": "分步推出",
+    "hypotheses": "引理 8 的任意初始子空间，固定 b、c，均匀不放回选槽与底层应答。整数深度从 ⌈n^(19/20)⌉ 到 ⌈2n^(19/20)⌉−1。",
+    "derivation": "prices、driftStep、estimates 控制到 horizon（含端点），commonPrefix 的 Law 第一项显式写较短的严格区间。按 depthChoice 先固定深度，再由 fourAtOnce 选一个次序并 extendOrder，四项倍数为 4、24、8、16。移位 (2b+5)32/c²，零分母单独处理。",
+    "library": [
+      "PermExit1P2/CommonPrefix.lean:42 commonPrefix",
+      "PermExit1P2/CommonPrefix.lean:59 prefixApply",
+      "PermExit1P2/PrefixDrift.lean:67 estimates",
+      "PermExit1P2/PrefixFour.lean:68 fourAtOnce",
+      "PermExit1P2/GNeighbor.lean:58 slices",
+      "PermExit1P2/PrefixDrift.lean:46 driftStep",
+      "PermExit1P2/OrderSlices.lean:66 horizon",
+      "PermExit1P2/PrefixDepth.lean:40 depthChoice"
+    ],
+    "supplement": [],
+    "proof_paths": {
+      "PermExit1P2/CommonPrefix.lean:42 commonPrefix": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/CommonPrefix.lean:59 prefixApply": [
+        "auxiliary"
+      ],
+      "PermExit1P2/PrefixDrift.lean:67 estimates": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/PrefixFour.lean:68 fourAtOnce": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/GNeighbor.lean:58 slices": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/PrefixDrift.lean:46 driftStep": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/OrderSlices.lean:66 horizon": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/PrefixDepth.lean:40 depthChoice": [
+        "scalar",
+        "cover"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 12",
+    "title": "Nested sets",
+    "statement": "1788-1792",
+    "proof": "1794-1821",
+    "review": "分步推出",
+    "hypotheses": "S⊆T⊆[n]，保留 T 内与 S 相交的所有无序二元子集，允许 S=∅ 或 S=T，特征零。",
+    "derivation": "leadCard、pairBoundCount 计嵌套两套首项。mainDiagonal 和 offDiagonal 用加性格权和矩形两种方向建立两组三角读数，colorRank 分组计秩，fullCost 扣去至多 |S| 个平方。nestedQuad12 与 nestedSimple 分别给精确式与四分之一式。",
+    "library": [
+      "PermExit1/F3Nested.lean:60 nestedQuad12",
+      "PermExit1/F3Touch.lean:98 nestedSimple",
+      "PermExit1/F3Leading.lean:79 leadCard",
+      "PermExit1/F3Leading.lean:118 pairBoundCount",
+      "PermExit1/F3RectangleTest.lean:92 mainDiagonal",
+      "PermExit1/F3RectangleTest.lean:72 offDiagonal",
+      "PermExit1/F3Nested.lean:26 colorRank"
+    ],
+    "supplement": [],
+    "proof_paths": {
+      "PermExit1/F3Nested.lean:60 nestedQuad12": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Touch.lean:98 nestedSimple": [
+        "auxiliary"
+      ],
+      "PermExit1/F3Leading.lean:79 leadCard": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Leading.lean:118 pairBoundCount": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3RectangleTest.lean:92 mainDiagonal": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3RectangleTest.lean:72 offDiagonal": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Nested.lean:26 colorRank": [
+        "scalar",
+        "cover"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 13",
+    "title": "Concentration on a cross",
+    "statement": "1830-1836",
+    "proof": "1838-1881",
+    "review": "分步推出",
+    "hypotheses": "特征零，n≥2。在 Φ₁ 的普通对称代数中取任意一行 U 和一列 C，H=U+C。一般维数界没有大交叉维数前提。",
+    "derivation": "row_square 与 row_mem 把同轴和矩形关系放进 J₀。对 H 取商后用最大秩线性束选择子空间。on_cross 给出五次吸收。cross_bounds 按两轴的维数大小选取 oriented 的方向，以子空间的维数公式比较较大轴和 H，得 dim U₁+w≥max(dim U,dim C)+dim H≥3 dim H/2。同一个 U₁ 在 dim H≥999w/1000 或 ≥7w/8 时分别有维数下界 997w/2000 或 5w/16。concentration_on_a_cross 仅是第一个专门情形。",
+    "library": [
+      "PermExit1/F3Cross.lean:119 crossSpace",
+      "PermExit1/F3Rows.lean:141 onCross",
+      "PermExit1/F3PowerDim.lean:127 concentrated",
+      "PermExit1/F3LargeCross.lean:98 wideCross",
+      "PermExit1/F3Pencil.lean:15 pencilRange",
+      "PermExit1/F3Pencil.lean:62 bestRow"
+    ],
+    "supplement": [
+      "PCrossAlgebra.lean:121 on_cross",
+      "PCross.lean:174 concentration_on_a_cross",
+      "PCross.lean:115 oriented",
+      "LDiagonal.lean:57 cross_bounds"
+    ],
+    "proof_paths": {
+      "PermExit1/F3Cross.lean:119 crossSpace": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Rows.lean:141 onCross": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3PowerDim.lean:127 concentrated": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3LargeCross.lean:98 wideCross": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Pencil.lean:15 pencilRange": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Pencil.lean:62 bestRow": [
+        "scalar",
+        "cover"
+      ],
+      "PCrossAlgebra.lean:121 on_cross": [
+        "auxiliary"
+      ],
+      "PCross.lean:174 concentration_on_a_cross": [
+        "auxiliary"
+      ],
+      "PCross.lean:115 oriented": [
+        "auxiliary"
+      ],
+      "LDiagonal.lean:57 cross_bounds": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 14",
+    "title": "Absorbing an arbitrary cell",
+    "statement": "1886-1890",
+    "proof": "1892-1922",
+    "review": "分步推出",
+    "hypotheses": "特征零，x 为任意特化后的实际格，三阶子式取三行三列。五次式覆盖两种朝向且允许指标重合。",
+    "derivation": "F3.detAbsorbs 展开九个二阶子式乘积得两倍目标，消去 2。fifthForm、fifthAbsorbs 把主项拆成同轴乘积乘两个矩形差，余项按两行成对分组。detInSpace、fifthInSpace 再作实际像。",
+    "library": [
+      "PermExit1/F3AbsorbIdentities.lean:23 detAbsorbs",
+      "PermExit1/F3AbsorbIdentities.lean:56 fifthAbsorbs",
+      "PermExit1/F3AbsorbIdentities.lean:80 detInSpace",
+      "PermExit1/F3AbsorbIdentities.lean:89 fifthInSpace",
+      "PermExit1/F3AbsorbIdentities.lean:48 fifthForm"
+    ],
+    "supplement": [],
+    "proof_paths": {
+      "PermExit1/F3AbsorbIdentities.lean:23 detAbsorbs": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3AbsorbIdentities.lean:56 fifthAbsorbs": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3AbsorbIdentities.lean:80 detInSpace": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3AbsorbIdentities.lean:89 fifthInSpace": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3AbsorbIdentities.lean:48 fifthForm": [
+        "scalar",
+        "cover"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 15",
+    "title": "Odd multipliers",
+    "statement": "1924-1932",
+    "proof": "1934-1987",
+    "review": "分步推出",
+    "hypotheses": "n 充分大，w≥n/16，特征零且阈值与域无关。d_Z∈{3,5}，先取 Z，再任取整数 b≥3、k_J≥0，零次幂含单位。",
+    "derivation": "F3.denseAbsorber 用 wideCross 的 7/8 阈值，余下由 heavyBound、matchBound 在 r=⌊w/512⌋ 下选元组。countFootprints、sourceRead 先在带重复因子读数上三角检验，sourceLoss 再扣除重复槽损失。absorb13_15、absorptionPowers 得统一维数常数及 2q_J=D_*+b。",
+    "library": [
+      "PermExit1/F3Odd.lean:57 absorb13_15",
+      "PermExit1P2/GOdd.lean:29 odd",
+      "PermExit1/F3Odd.lean:33 denseAbsorber",
+      "PermExit1/F3LargeCross.lean:98 wideCross",
+      "PermExit1/F3Counts.lean:142 heavyBound",
+      "PermExit1/F3Matching.lean:57 matchBound",
+      "PermExit1/F3Footprints.lean:45 countFootprints",
+      "PermExit1/F3SourceRead.lean:31 sourceRead",
+      "PermExit1/F3SourceRead.lean:34 sourceLoss",
+      "PermExit1/F3Absorption.lean:77 absorptionPowers"
+    ],
+    "supplement": [],
+    "proof_paths": {
+      "PermExit1/F3Odd.lean:57 absorb13_15": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/GOdd.lean:29 odd": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Odd.lean:33 denseAbsorber": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3LargeCross.lean:98 wideCross": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Counts.lean:142 heavyBound": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Matching.lean:57 matchBound": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Footprints.lean:45 countFootprints": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3SourceRead.lean:31 sourceRead": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3SourceRead.lean:34 sourceLoss": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Absorption.lean:77 absorptionPowers": [
+        "scalar",
+        "cover"
+      ]
+    }
+  },
+  {
+    "item": "Example 4",
+    "title": "Why deletion must precede projection",
+    "statement": "1989-2000",
+    "proof": "1989-2000",
+    "review": "吻合",
+    "hypotheses": "四个槽为两条异行、异列的矩形对角线，按 12、13、14、23、24、34 读数。",
+    "derivation": "Rectangle.physical_image、mem_iff 把实际 J 刻画成 (t,a,b,c,d,−t)。restrict_first 令 t=a=b=0 后删除第二槽全零，project_first 取 (1,0,0,0,0,−1) 反向操作留下 −e₃e₄ 且无避开第一槽的提升。deletion 汇合两个结论。",
+    "library": [],
+    "supplement": [
+      "PRectangle.lean:131 physical_image",
+      "PRectangle.lean:144 mem_iff",
+      "PRectangle.lean:153 deletion",
+      "PExamples.lean:21 restrict_first",
+      "PExamples.lean:31 project_first"
+    ],
+    "proof_paths": {
+      "PRectangle.lean:131 physical_image": [
+        "auxiliary"
+      ],
+      "PRectangle.lean:144 mem_iff": [
+        "auxiliary"
+      ],
+      "PRectangle.lean:153 deletion": [
+        "auxiliary"
+      ],
+      "PExamples.lean:21 restrict_first": [
+        "auxiliary"
+      ],
+      "PExamples.lean:31 project_first": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 16",
+    "title": "Restriction before projection",
+    "statement": "2002-2014",
+    "proof": "2016-2038",
+    "review": "分步推出",
+    "hypotheses": "n 足够大，粗判据失败，c 和 M_s 如共同过滤引理，w₀=O(log n)，任取满足共同前缀界的 R。δ>0 固定，内部秩指投影到 T 内全部二元坐标的秩。",
+    "derivation": "trimLoss 给删除损失。lowerLinear、cutCols、fraction、selectLinear 用抽样交数、纯删除和极大化，给 |H_Φ|≤8U(R)/c 及剩余线性形式秩 ≥c|S|/8。Ready.wide、odd、quad 保持奇次和二次供给，highDegree14 的小损失分支另用 w₀≤1/n。pathLift、allParts 对每个回答提升，Quad.mass、tauSum 和 chooseStepReal 给分层、混合及单步权重。",
+    "library": [
+      "PermExit1P2/TallLinear.lean:104 selectLinear",
+      "PermExit1P2/TallReady.lean:52 Ready.odd",
+      "PermExit1P2/TallReady.lean:67 Ready.quad",
+      "PermExit1P2/TallTrim.lean:50 trimLoss",
+      "PermExit1P2/TallLift.lean:100 pathLift",
+      "PermExit1P2/HighDegree.lean:63 highDegree14",
+      "PermExit1P2/TallLinear.lean:39 lowerLinear",
+      "PermExit1P2/TallLinear.lean:71 cutCols",
+      "PermExit1P2/TallLift.lean:114 allParts",
+      "PermExit1P2/QuadMass.lean:28 tauSum",
+      "PermExit1P2/OpenForce.lean:16 chooseStepReal"
+    ],
+    "supplement": [],
+    "proof_paths": {
+      "PermExit1P2/TallLinear.lean:104 selectLinear": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/TallReady.lean:52 Ready.odd": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/TallReady.lean:67 Ready.quad": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/TallTrim.lean:50 trimLoss": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/TallLift.lean:100 pathLift": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/HighDegree.lean:63 highDegree14": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/TallLinear.lean:39 lowerLinear": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/TallLinear.lean:71 cutCols": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/TallLift.lean:114 allParts": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/QuadMass.lean:28 tauSum": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/OpenForce.lean:16 chooseStepReal": [
+        "scalar",
+        "cover"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 17",
+    "title": "Interior of the degree polytope",
+    "statement": "2087-2095",
+    "proof": "2101-2165",
+    "review": "分步推出",
+    "hypotheses": "b≥3 固定，Z′、J′、Φ′₁ 先删后投影。先取 L_cut 使 1/L_cut<min(η_Z/8,c²/4096)，再取整数 k_J>2((b+1)d_Z+1)L_cut+2。全维内点在剩余 N 个坐标的实空间内。",
+    "derivation": "Tall.key、headRank、headIndep 用同一方向的权重及字典序，single、grow 按线性形式、奇次、二次顺序延长，最多损失 D!。Ready.interior 固定正权主元集合，重端用 tailCompare 有限求和，中段用严格 >1 的计数。interiorByWeight 处理负总和及归一化，FiniteSeparation.strictInterior 用紧性和分离。",
+    "library": [
+      "PermExit1P2/TallOrder.lean:88 headIndep",
+      "PermExit1P2/TallHull.lean:57 interiorByWeight",
+      "PermExit1P2/TallInterior.lean:54 Ready.interior",
+      "PermExit1P2/HighDegree.lean:63 highDegree14",
+      "PermExit1P2/TallOrder.lean:62 headRank",
+      "PermExit1P2/QuadLevels.lean:15 tailCompare"
+    ],
+    "supplement": [],
+    "proof_paths": {
+      "PermExit1P2/TallOrder.lean:88 headIndep": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/TallHull.lean:57 interiorByWeight": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/TallInterior.lean:54 Ready.interior": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/HighDegree.lean:63 highDegree14": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/TallOrder.lean:62 headRank": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/QuadLevels.lean:15 tailCompare": [
+        "scalar",
+        "cover"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 18",
+    "title": "Change of field and equal stars",
+    "statement": "2167-2177",
+    "proof": "2179-2247",
+    "review": "分步推出",
+    "hypotheses": "任意特征零域，1≤D≤N，γ>0，目标向量在次数向量凸包全维内部。对每个输入 V 同时搬运乘子和输入，缩放共用。",
+    "derivation": "Bridge.embedFinite、rankTransport 与 Transport.descendBoth、toComplex 共用有限系数域，保乘积秩、列独立和 τ。RowBasis.lower、minimum 以实正行列式乘指数取极小。changeGram、detSlope、equalAtMin 得各星和，designResolvent 给正压缩及谱。part1_1 在空输入取缩放，Physical.equal_stars 再联合 sameProductRanks 和 scaledTau 覆盖任意输入层。",
+    "library": [
+      "PermExit1/Bridge.lean:54 rankTransport",
+      "PermExit1/BridgeScale.lean:107 scaledTau",
+      "PermExit1/BridgeScale.lean:133 scaleProduct",
+      "PermExit1P1/EqualStars.lean:52 part1_1",
+      "PermExit1/BridgeField.lean:96 embedFinite",
+      "PermExit1P2/DModel.lean:62 descendBoth",
+      "PermExit1P2/DModel.lean:80 toComplex",
+      "PermExit1P1/Minimum.lean:32 minimum",
+      "PermExit1P1/Stars.lean:67 changeGram",
+      "PermExit1P1/Stars.lean:14 detSlope",
+      "PermExit1P1/Stars.lean:80 equalAtMin",
+      "PermExit1P1/Scaling.lean:85 designResolvent",
+      "PermExit1P1/Scaling.lean:59 sameProductRanks"
+    ],
+    "supplement": [
+      "PStars.lean:25 equal_stars"
+    ],
+    "proof_paths": {
+      "PermExit1/Bridge.lean:54 rankTransport": [
+        "auxiliary"
+      ],
+      "PermExit1/BridgeScale.lean:107 scaledTau": [
+        "auxiliary"
+      ],
+      "PermExit1/BridgeScale.lean:133 scaleProduct": [
+        "auxiliary"
+      ],
+      "PermExit1P1/EqualStars.lean:52 part1_1": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/BridgeField.lean:96 embedFinite": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/DModel.lean:62 descendBoth": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/DModel.lean:80 toComplex": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Minimum.lean:32 minimum": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Stars.lean:67 changeGram": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Stars.lean:14 detSlope": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Stars.lean:80 equalAtMin": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Scaling.lean:85 designResolvent": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Scaling.lean:59 sameProductRanks": [
+        "scalar",
+        "cover"
+      ],
+      "PStars.lean:25 equal_stars": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 19",
+    "title": "Quadratic exception set",
+    "statement": "2253-2258",
+    "proof": "2260-2303",
+    "review": "分步推出",
+    "hypotheses": "任意固定实数 0<c≤1，所有槽子集 S 满足 w(S)≥c|S|。任意 t(n)=o(n)，充分大 n 后统一于域、来源和 |R|≤t(n) 的纯删除。",
+    "derivation": "Quad.VariableRate.chooseRate、retainedRanks 先固定 c₃、截点和 γ，再在删除后最大化，留 N≥n/2 及入射和内部秩。pick、heavyCounts、tailCompare、middleWeight 对比严格上层秩，interiorOfRanks 证明全维内点。Physical.quadratic_exception、quadratic_sublinear 重新编号并调用 equal_stars。单独取截点 8/c₃+1，实际查询树取 9/c₃，两者都严格大于 8/c₃。一般 c 的 retainedRanks 在 PQuad，库中 QuadFit 的同名声明对应固定速率。",
+    "library": [
+      "PermExit1/F3Touch.lean:126 quadException19",
+      "PermExit1P2/QuadFit.lean:35 retainedRanks",
+      "PermExit1P2/QuadInterior.lean:16 interiorOfRanks",
+      "PermExit1P1/EqualStars.lean:52 part1_1",
+      "PermExit1P2/EndPlan.lean:40 endUniform",
+      "PermExit1P2/QuadLevels.lean:15 tailCompare"
+    ],
+    "supplement": [
+      "PQuad.lean:247 interiorOfRanks",
+      "PStars.lean:46 quadratic_exception",
+      "PStars.lean:66 quadratic_sublinear",
+      "PQuad.lean:26 chooseRate",
+      "PStars.lean:25 equal_stars",
+      "PQuad.lean:74 retainedRanks",
+      "PQuad.lean:150 heavyCounts",
+      "PQuad.lean:191 middleWeight",
+      "PQuad.lean:223 strictWeight"
+    ],
+    "proof_paths": {
+      "PermExit1/F3Touch.lean:126 quadException19": [
+        "auxiliary"
+      ],
+      "PermExit1P2/QuadFit.lean:35 retainedRanks": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/QuadInterior.lean:16 interiorOfRanks": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/EqualStars.lean:52 part1_1": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/EndPlan.lean:40 endUniform": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/QuadLevels.lean:15 tailCompare": [
+        "scalar",
+        "cover"
+      ],
+      "PQuad.lean:247 interiorOfRanks": [
+        "auxiliary"
+      ],
+      "PStars.lean:46 quadratic_exception": [
+        "auxiliary"
+      ],
+      "PStars.lean:66 quadratic_sublinear": [
+        "auxiliary"
+      ],
+      "PQuad.lean:26 chooseRate": [
+        "auxiliary"
+      ],
+      "PStars.lean:25 equal_stars": [
+        "auxiliary"
+      ],
+      "PQuad.lean:74 retainedRanks": [
+        "auxiliary"
+      ],
+      "PQuad.lean:150 heavyCounts": [
+        "auxiliary"
+      ],
+      "PQuad.lean:191 middleWeight": [
+        "auxiliary"
+      ],
+      "PQuad.lean:223 strictWeight": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Proposition 1",
+    "title": "Relative trace estimate",
+    "statement": "2328-2337",
+    "proof": "2819-2825",
+    "review": "已核对",
+    "hypotheses": "c_Q、C_win、C_mom 正，D≥1 固定，n 充分大，N∈[n/2,2n]，j+D≤N，偏差≤C_win n^(3/4)，实数 l∈[log n,C_mom√n log n]。SpectralData 为 Q=uu*≤I、等星和、迹≥c_Q N^D，并要求 ran Q≤W。",
+    "derivation": "spectralInput 由正平方根和列重编号写成 Q=uu*。n 充分大使 log n>4。productSpace 是真实乘积张成，meanMix 是两投影秩和减原秩再除 N·C(N,j)，relativeError 与 twoScales 给式 (13) 两项最小值。整数 part1_4 之外，Paper1.trace_product_real 由 centralBand、windowOrder、uniformAnalyticCost 与 windowTransfer 取得真实交换行上的投影界和乘积维数界。",
+    "library": [
+      "PermExit1P1/TraceBounds.lean:69 part1_4",
+      "PermExit1P1/TraceBounds.lean:18 traceWindowReal",
+      "PermExit1P1/Window.lean:16 windowTransfer",
+      "PermExit1P1/UniformPrice.lean:54 uniformAnalyticCost",
+      "PermExit1P1/Interface.lean:16 spectralInput",
+      "PermExit1P1/Transfer.lean:27 productSpace",
+      "PermExit1P1/Mixing.lean:74 meanMix",
+      "PermExit1P1/Price.lean:19 relativeError",
+      "PermExit1P1/ExchangeMatrix.lean:41 twoScales",
+      "PermExit1P1/Band.lean:18 centralBand",
+      "PermExit1P1/UniformPrice.lean:21 windowOrder"
+    ],
+    "supplement": [
+      "SBTrace.lean:12 trace_product_real"
+    ],
+    "proof_paths": {
+      "PermExit1P1/TraceBounds.lean:69 part1_4": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/TraceBounds.lean:18 traceWindowReal": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Window.lean:16 windowTransfer": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/UniformPrice.lean:54 uniformAnalyticCost": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Interface.lean:16 spectralInput": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Transfer.lean:27 productSpace": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Mixing.lean:74 meanMix": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Price.lean:19 relativeError": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/ExchangeMatrix.lean:41 twoScales": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Band.lean:18 centralBand": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/UniformPrice.lean:21 windowOrder": [
+        "scalar",
+        "cover"
+      ],
+      "SBTrace.lean:12 trace_product_real": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 20",
+    "title": "Positive representation",
+    "statement": "2348-2377",
+    "proof": "2379-2403",
+    "review": "分步推出",
+    "hypotheses": "N>0，q′∈{j,j+D}，θ=q′/N，三独立等概率符号。jensenTrace 实际适用于任意复符号、l≥2。",
+    "derivation": "site 与 recover 的虚部符号和生成、湮灭方向吻合。Paper1.site_quarter 给 I/4 界，siteRecovery、recoverDistinct、frameMean 逐点恢复，frameTrace 用众数层。利用 kadison 的正平方及 jensenTrace 的 A* A 本征基，直接得到无损复矩阵界。",
+    "library": [
+      "PermExit1P1/LocalSign.lean:30 sitePositive",
+      "PermExit1P1/LocalSign.lean:62 siteRecovery",
+      "PermExit1P1/Frame.lean:41 frameMean",
+      "PermExit1P1/Frame.lean:80 frameTrace",
+      "PermExit1P1/Frame.lean:28 recoverDistinct",
+      "PermExit1P1/Jensen.lean:44 jensenTrace",
+      "PermExit1P1/Jensen.lean:16 kadison"
+    ],
+    "supplement": [
+      "PExamples.lean:49 site_quarter"
+    ],
+    "proof_paths": {
+      "PermExit1P1/LocalSign.lean:30 sitePositive": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/LocalSign.lean:62 siteRecovery": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Frame.lean:41 frameMean": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Frame.lean:80 frameTrace": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Frame.lean:28 recoverDistinct": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Jensen.lean:44 jensenTrace": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Jensen.lean:16 kadison": [
+        "scalar",
+        "cover"
+      ],
+      "PExamples.lean:49 site_quarter": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 21",
+    "title": "Two normalizations",
+    "statement": "2409-2429",
+    "proof": "2431-2481",
+    "review": "已核对",
+    "hypotheses": "两层中心分别为 j/N 和 (j+D)/N，分母 c₊、c₋ 固定。算子估计用 N≤3j、3(j+D)≤2N、u+v′≤D 和谱数据的等星和、迹下界。",
+    "derivation": "balance、expandT、expandU 和 twoCenters 区分层迹与常数词，centeredStars 消去 (0,1)。both_normalizations 对 Q 和 Qᵀ 各用一次 scaleSandwich。库内 evenGain 使用输入中心。even_at_layer 以 q′=j 或 j+D 代入 factorApprox 比较两种前因子，分别乘 yˢ 和 xˢ 后相减，用 centerPower 估计 xˢ−yˢ，再由 y≥1/3 消去 yˢ。even_both 由 δ(N,q′)≤(D+1)δ(N,j) 得到同一尺度的偶数项估计。output_four 对 (8,2,2,4) 直接算出 1、7/6 和 −1/6。该例 8>3×2，只验证精确公式。",
+    "library": [
+      "PermExit1P1/Operators.lean:68 balance",
+      "PermExit1P1/Operators.lean:78 expandT",
+      "PermExit1P1/Operators.lean:93 expandU",
+      "PermExit1P1/Centering.lean:109 centeredStars",
+      "PermExit1P1/EvenGain.lean:37 evenGain",
+      "PermExit1P1/LayerTrace.lean:94 traceT",
+      "PermExit1P1/LayerTrace.lean:107 traceU",
+      "PermExit1P1/Interface.lean:16 spectralInput",
+      "PermExit1P1/Centering.lean:124 twoCenters",
+      "PermExit1P1/Sandwich.lean:32 scaleSandwich",
+      "PermExit1P1/Expansion.lean:70 xCoef",
+      "PermExit1P1/FactorScale.lean:58 factorApprox",
+      "PermExit1P1/FactorScale.lean:26 centerPower"
+    ],
+    "supplement": [
+      "SBTrace.lean:31 both_normalizations",
+      "RProduct.lean:149 output_four",
+      "LCenter.lean:10 even_at_layer",
+      "LCenter.lean:61 even_both"
+    ],
+    "proof_paths": {
+      "PermExit1P1/Operators.lean:68 balance": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Operators.lean:78 expandT": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Operators.lean:93 expandU": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Centering.lean:109 centeredStars": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/EvenGain.lean:37 evenGain": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/LayerTrace.lean:94 traceT": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/LayerTrace.lean:107 traceU": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Interface.lean:16 spectralInput": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Centering.lean:124 twoCenters": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Sandwich.lean:32 scaleSandwich": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Expansion.lean:70 xCoef": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/FactorScale.lean:58 factorApprox": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/FactorScale.lean:26 centerPower": [
+        "scalar",
+        "cover"
+      ],
+      "SBTrace.lean:31 both_normalizations": [
+        "auxiliary"
+      ],
+      "RProduct.lean:149 output_four": [
+        "auxiliary"
+      ],
+      "LCenter.lean:10 even_at_layer": [
+        "auxiliary"
+      ],
+      "LCenter.lean:61 even_both": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 22",
+    "title": "A conditional moment bound",
+    "statement": "2483-2487",
+    "proof": "2495-2546",
+    "review": "分步推出",
+    "hypotheses": "0<u+v′≤D，Q 收缩，N>0、N≤2n、4<l、log n≤l，各层按本层密度居中。",
+    "derivation": "用 signMoment 的 cosh 界和 sliceChaos 的固定次同色筛选。cutContract、cutAverage 以二色分开 I,I′，randomLetters 随机化首色两符号和全域第三符号，parityPair 同时估两个多项式。typeBound 给精确常数的 4l 标量矩，frameWord、frameEstimate 压缩后覆盖 [l,4l]。",
+    "library": [
+      "PermExit1P1/TypeForm.lean:69 colorBound",
+      "PermExit1P1/TypeBound.lean:40 typeBound",
+      "PermExit1P1/SchattenFrame.lean:12 frameEstimate",
+      "PermExit1P1/WordRecovery.lean:66 frameWord",
+      "PermExit1P1/Khintchine.lean:77 signMoment",
+      "PermExit1P1/SliceChaos.lean:99 sliceChaos",
+      "PermExit1P1/CutMatrix.lean:26 cutContract",
+      "PermExit1P1/CutMatrix.lean:86 cutAverage",
+      "PermExit1P1/TypeForm.lean:39 randomLetters",
+      "PermExit1P1/ParityPair.lean:25 parityPair"
+    ],
+    "supplement": [],
+    "proof_paths": {
+      "PermExit1P1/TypeForm.lean:69 colorBound": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/TypeBound.lean:40 typeBound": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/SchattenFrame.lean:12 frameEstimate": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/WordRecovery.lean:66 frameWord": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Khintchine.lean:77 signMoment": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/SliceChaos.lean:99 sliceChaos": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/CutMatrix.lean:26 cutContract": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/CutMatrix.lean:86 cutAverage": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/TypeForm.lean:39 randomLetters": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/ParityPair.lean:25 parityPair": [
+        "scalar",
+        "cover"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 23",
+    "title": "Support and full trace",
+    "statement": "2552-2560",
+    "proof": "2562-2580",
+    "review": "吻合",
+    "hypotheses": "Π 为输入层正交投影，ran Q≤W，T 在输出层，S、pull 分母分别为 c_+、c_-。",
+    "derivation": "part1_2 以 rangePush 取得乘积包含。supportLower 在核外比较 g 与支撑逆，核上由 S≤T 消项，supportUpper 经逆平方根夹乘给秩界。adjointTrace、fullTrace、fourthTrace 由 balance 和多项式恒等式转移。traceReal 保证取实部与原式相等。",
+    "library": [
+      "PermExit1P1/Transfer.lean:149 part1_2",
+      "PermExit1P1/Support.lean:118 supportUpper",
+      "PermExit1P1/Support.lean:131 supportLower",
+      "PermExit1P1/Transfer.lean:49 rangePush",
+      "PermExit1P1/Transfer.lean:97 adjointTrace",
+      "PermExit1P1/Transfer.lean:109 fullTrace",
+      "PermExit1P1/Transfer.lean:128 fourthTrace",
+      "PermExit1P1/ExchangeMatrix.lean:22 traceReal"
+    ],
+    "supplement": [],
+    "proof_paths": {
+      "PermExit1P1/Transfer.lean:149 part1_2": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Support.lean:118 supportUpper": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Support.lean:131 supportLower": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Transfer.lean:49 rangePush": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Transfer.lean:97 adjointTrace": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Transfer.lean:109 fullTrace": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Transfer.lean:128 fourthTrace": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/ExchangeMatrix.lean:22 traceReal": [
+        "scalar",
+        "cover"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 24",
+    "title": "Reversal and a stacked commutator",
+    "statement": "2582-2585",
+    "proof": "2587-2669",
+    "review": "分步推出",
+    "hypotheses": "同中央带，全空间先交换，最后限制到 j。只用 Qᵀ 收缩、分母可控、D 固定。",
+    "derivation": "orderedPair 反序，reverseSchur 给 3^d，stackedCommutator 给定 d 堆叠。forwardStack 使用掩码，重数分别为 2^D 和 D。siteBound 后依次用 cubicBound、slotSplit、OperatorCap.slots、orderedCommutator，restrictCubic 和 reduceResidual 保留原分母。",
+    "library": [
+      "PermExit1P1/Reversal.lean:65 reverseSchur",
+      "PermExit1P1/Stack.lean:62 stackedCommutator",
+      "PermExit1P1/OrderedCommutator.lean:35 orderedCommutator",
+      "PermExit1P1/Reduction.lean:36 projectionReduction",
+      "PermExit1P1/Reversal.lean:84 orderedPair",
+      "PermExit1P1/ForwardStack.lean:18 forwardStack",
+      "PermExit1P1/Normalize.lean:54 siteBound",
+      "PermExit1P1/ProductComm.lean:20 cubicBound",
+      "PermExit1P1/ProductComm.lean:37 slotSplit",
+      "PermExit1P1/Compress.lean:31 restrictCubic",
+      "PermExit1P1/Reduction.lean:24 reduceResidual"
+    ],
+    "supplement": [],
+    "proof_paths": {
+      "PermExit1P1/Reversal.lean:65 reverseSchur": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Stack.lean:62 stackedCommutator": [
+        "auxiliary"
+      ],
+      "PermExit1P1/OrderedCommutator.lean:35 orderedCommutator": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Reduction.lean:36 projectionReduction": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Reversal.lean:84 orderedPair": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/ForwardStack.lean:18 forwardStack": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Normalize.lean:54 siteBound": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/ProductComm.lean:20 cubicBound": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/ProductComm.lean:37 slotSplit": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Compress.lean:31 restrictCubic": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Reduction.lean:24 reduceResidual": [
+        "scalar",
+        "cover"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 25",
+    "title": "Reduction to one exchange",
+    "statement": "2671-2674",
+    "proof": "2676-2696",
+    "review": "分步推出",
+    "hypotheses": "实 l>4，β≤1、β≤α，4l 与 2l 共用原窗口。D=1 不出现 (1,1)。",
+    "derivation": "projectionReduction 支付 O(v/N)，powerBounds 控制 g(T)-I 和平方，xFrame、highTrace、pairHolder 对投影乘积给 v^(1−1/l)。actualSymbol、noDouble 与 actualRemainder 分离真实低阶、常数和余项，tailFrame、remainderUniform 合并余项。",
+    "library": [
+      "PermExit1P1/ActualRows.lean:92 actualSymbol",
+      "PermExit1P1/HighTerms.lean:25 highTrace",
+      "PermExit1P1/Reduction.lean:36 projectionReduction",
+      "PermExit1P1/HighUniform.lean:61 remainderUniform",
+      "PermExit1P1/HighUniform.lean:38 powerBounds",
+      "PermExit1P1/SchattenFrame.lean:83 xFrame",
+      "PermExit1P1/PairHolder.lean:42 pairHolder",
+      "PermExit1P1/ActualRows.lean:110 noDouble",
+      "PermExit1P1/ActualRows.lean:123 actualRemainder",
+      "PermExit1P1/SchattenFrame.lean:110 tailFrame"
+    ],
+    "supplement": [],
+    "proof_paths": {
+      "PermExit1P1/ActualRows.lean:92 actualSymbol": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/HighTerms.lean:25 highTrace": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Reduction.lean:36 projectionReduction": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/HighUniform.lean:61 remainderUniform": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/HighUniform.lean:38 powerBounds": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/SchattenFrame.lean:83 xFrame": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/PairHolder.lean:42 pairHolder": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/ActualRows.lean:110 noDouble": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/ActualRows.lean:123 actualRemainder": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/SchattenFrame.lean:110 tailFrame": [
+        "scalar",
+        "cover"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 26",
+    "title": "Rows and their joint fourth norm",
+    "statement": "2702-2712",
+    "proof": "2714-2763",
+    "review": "分步推出",
+    "hypotheses": "交换项含 xCoef 的真实系数，D≥2 才有第二项，固定二色、恢复后与合并两项均允许。l>4、N≤2n、log n≤l。",
+    "derivation": "swapNorm 与 actualSymbol 产生 fixedMat 和 varyingMat，Paper1.exchange_row_independent 验全部三符号。opEven 经 Hermitian 扩张到标量矩。probeWitness、heightMoment、jointFourth 通过排序求和估计矩，再由 part1_3、rowUniform 获单行和联合界。",
+    "library": [
+      "PermExit1P1/RowBounds.lean:19 part1_3",
+      "PermExit1P1/JointFourth.lean:36 jointFourth",
+      "PermExit1P1/RowUniform.lean:38 rowUniform",
+      "PermExit1P1/ActualRows.lean:92 actualSymbol",
+      "PermExit1P1/ActualRows.lean:15 swapNorm",
+      "PermExit1P1/ActualRows.lean:75 fixedMat",
+      "PermExit1P1/ActualRows.lean:76 varyingMat",
+      "PermExit1P1/RandomNorm.lean:12 opEven",
+      "PermExit1P1/OrderRows.lean:67 probeWitness",
+      "PermExit1P1/RowOperator.lean:79 heightMoment"
+    ],
+    "supplement": [
+      "SBTrace.lean:60 exchange_row_independent"
+    ],
+    "proof_paths": {
+      "PermExit1P1/RowBounds.lean:19 part1_3": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/JointFourth.lean:36 jointFourth": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/RowUniform.lean:38 rowUniform": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/ActualRows.lean:92 actualSymbol": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/ActualRows.lean:15 swapNorm": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/ActualRows.lean:75 fixedMat": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/ActualRows.lean:76 varyingMat": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/RandomNorm.lean:12 opEven": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/OrderRows.lean:67 probeWitness": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/RowOperator.lean:79 heightMoment": [
+        "scalar",
+        "cover"
+      ],
+      "SBTrace.lean:60 exchange_row_independent": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 27",
+    "title": "Projected trace and complement",
+    "statement": "2765-2773",
+    "proof": "2775-2817",
+    "review": "已核对",
+    "hypotheses": "与命题 1 同窗口。补估计取 D=2、l=2⌈log n⌉，足够大的 n 使其在窗内。允许 v=0 或 1。",
+    "derivation": "mixedSpec、pureVanish、rowMixed 和 mixWeightSpec 给秩质量与支配。rowCharge、jointCharge、singleExchange 取最小值。traceWindowReal 合并余项。meanMixComplement、fullTraceLoss、densityBounds 只扣一次全迹。complement_bound 在整个整数窗口给 min(v,1−v) 版。",
+    "library": [
+      "PermExit1P1/ExchangeMatrix.lean:55 singleExchange",
+      "PermExit1P1/TraceBounds.lean:18 traceWindowReal",
+      "PermExit1P1/TraceBounds.lean:69 part1_4",
+      "PermExit1P1/TraceLoss.lean:76 densityBounds",
+      "PermExit1P1/MixedProjector.lean:29 mixedSpec",
+      "PermExit1P1/Flip.lean:67 pureVanish",
+      "PermExit1P1/ExchangeLoss.lean:22 rowMixed",
+      "PermExit1P1/ExchangeLoss.lean:41 mixWeightSpec",
+      "PermExit1P1/ExchangeRow.lean:44 rowCharge",
+      "PermExit1P1/JointCharge.lean:51 jointCharge",
+      "PermExit1P1/Mixing.lean:77 meanMixComplement",
+      "PermExit1P1/TraceLoss.lean:54 fullTraceLoss"
+    ],
+    "supplement": [
+      "PComplement.lean:21 complement_bound",
+      "PProjected.lean:85 projectedSchatten",
+      "SBTrace.lean:12 trace_product_real"
+    ],
+    "proof_paths": {
+      "PermExit1P1/ExchangeMatrix.lean:55 singleExchange": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/TraceBounds.lean:18 traceWindowReal": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/TraceBounds.lean:69 part1_4": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/TraceLoss.lean:76 densityBounds": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/MixedProjector.lean:29 mixedSpec": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Flip.lean:67 pureVanish": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/ExchangeLoss.lean:22 rowMixed": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/ExchangeLoss.lean:41 mixWeightSpec": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/ExchangeRow.lean:44 rowCharge": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/JointCharge.lean:51 jointCharge": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Mixing.lean:77 meanMixComplement": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/TraceLoss.lean:54 fullTraceLoss": [
+        "scalar",
+        "cover"
+      ],
+      "PComplement.lean:21 complement_bound": [
+        "auxiliary"
+      ],
+      "PProjected.lean:85 projectedSchatten": [
+        "auxiliary"
+      ],
+      "SBTrace.lean:12 trace_product_real": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 28",
+    "title": "Iteration through full preimages",
+    "statement": "2846-2855",
+    "proof": "2857-2875",
+    "review": "分步推出",
+    "hypotheses": "固定特征零域、同一极大化空间 Y、s 在扩大窗口。Maximizer.iterate 对齐次 k 和任意 R′ 成立。塔估计需 0≤η≤n⁻²，q_J>0 固定。",
+    "derivation": "Maximizer.increment 源于分数极大。iterate 取 Y∩f⁻¹(E) 的全原像，以 commute 和 incrementRank 控制输出增量，允许零因子。iteratedUpper、highImageDensity 保留首步 JY。highRatio、highUpper 和 z≤(1+η)y 得式 (15)。",
+    "library": [
+      "PermExit1P2/Maximizer.lean:20 Maximizer.increment",
+      "PermExit1P2/Maximizer.lean:33 Maximizer.iterate",
+      "PermExit1P2/Powers.lean:25 iteratedUpper",
+      "PermExit1P2/LayerIteration.lean:40 iterate",
+      "PermExit1P2/HighInput.lean:32 highUpper",
+      "PermExit1P2/Linear.lean:43 incrementRank",
+      "PermExit1P2/Powers.lean:36 highImageDensity",
+      "PermExit1P2/LayerIteration.lean:58 highRatio"
+    ],
+    "supplement": [],
+    "proof_paths": {
+      "PermExit1P2/Maximizer.lean:20 Maximizer.increment": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Maximizer.lean:33 Maximizer.iterate": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Powers.lean:25 iteratedUpper": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/LayerIteration.lean:40 iterate": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/HighInput.lean:32 highUpper": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Linear.lean:43 incrementRank": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Powers.lean:36 highImageDensity": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/LayerIteration.lean:58 highRatio": [
+        "scalar",
+        "cover"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 29",
+    "title": "Large entrance loss",
+    "statement": "2877-2887",
+    "proof": "2889-2973",
+    "review": "已核对",
+    "hypotheses": "非零物理因子，扩大窗口，正文另限 B≥n^(-1/8)。bigHead29 的 ¬Test2 分支对所有 B 成立。",
+    "derivation": "Link.coarseStart 取 η=0、b=3、c=1/32。路径和模式重加权，bad_cap、bad_coarse 控制偏离。Physical.paidBy、coarsePay、Link.coarseAt 按 coarseOrder=2⌈log n⌉ 吸收漂移并回到原输入。统一上界可用于两套端点。后续固定 C_b^sh=(2b+5)C(c)，在引理 11 的允许范围内。",
+    "library": [
+      "PermExit1P2/GCoarse.lean:15 bigHead29",
+      "PermExit1P2/GApplication.lean:36 application",
+      "PermExit1P2/TraceStart.lean:21 coarseStart",
+      "PermExit1P2/DMixTail.lean:74 bad_cap",
+      "PermExit1P2/DMixTail.lean:102 bad_coarse",
+      "PermExit1P2/DDeficit.lean:23 paidBy",
+      "PermExit1P2/DMixPay.lean:46 coarsePay",
+      "PermExit1P2/Moments.lean:84 coarseOrder"
+    ],
+    "supplement": [],
+    "proof_paths": {
+      "PermExit1P2/GCoarse.lean:15 bigHead29": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/GApplication.lean:36 application": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/TraceStart.lean:21 coarseStart": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/DMixTail.lean:74 bad_cap": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/DMixTail.lean:102 bad_coarse": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/DDeficit.lean:23 paidBy": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/DMixPay.lean:46 coarsePay": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Moments.lean:84 coarseOrder": [
+        "scalar",
+        "cover"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 30",
+    "title": "A common order and slice entropy",
+    "statement": "2981-2998",
+    "proof": "3000-3106",
+    "review": "分步推出",
+    "hypotheses": "0<a<1/100、am₀≥128、|s−m₀/2|≤am₀/32，平均秩亏≤w_av，Φ₁Y⊆Z_next。原板应用另用 sam 和小 B。",
+    "derivation": "room_of_window 给出窗口条件，Ground.neighbor 验证真乘积条件。reservePin、reserveAvg、On.choose、selectOrder 以剩余步数调整样本并选共用前缀。cap、commonLex15、common_order 同时控制整层三种边。layerEntropy 按位分裂，双向流为退出量的两倍。正文在原棋盘上代入 (3) 并放宽误差得到 (16)。rootEntropy 在严格极大化的应用中将相应的熵估计与首步估计、影损失界合并，给出根处的势函数不等式。",
+    "library": [
+      "PermExit1P2/CommonLex.lean:26 commonLex15",
+      "PermExit1P2/LexRoom.lean:23 Room",
+      "PermExit1P2/LexRoom.lean:29 Room.numbers",
+      "PermExit1P2/LexRoom.lean:49 Room.window",
+      "PermExit1P2/GNeighbor.lean:43 neighbor",
+      "PermExit1P2/SwapEntropy.lean:85 layerEntropy",
+      "PermExit1P2/LexReserve.lean:32 reservePin",
+      "PermExit1P2/LexReserve.lean:69 reserveAvg",
+      "PermExit1P2/LexOrder.lean:23 selectOrder",
+      "PermExit1P2/RootLog.lean:74 rootEntropy"
+    ],
+    "supplement": [
+      "PLemma30.lean:12 room_of_window",
+      "PLemma30.lean:37 common_order"
+    ],
+    "proof_paths": {
+      "PermExit1P2/CommonLex.lean:26 commonLex15": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/LexRoom.lean:23 Room": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/LexRoom.lean:29 Room.numbers": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/LexRoom.lean:49 Room.window": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/GNeighbor.lean:43 neighbor": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/SwapEntropy.lean:85 layerEntropy": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/LexReserve.lean:32 reservePin": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/LexReserve.lean:69 reserveAvg": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/LexOrder.lean:23 selectOrder": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/RootLog.lean:74 rootEntropy": [
+        "scalar",
+        "cover"
+      ],
+      "PLemma30.lean:12 room_of_window": [
+        "auxiliary"
+      ],
+      "PLemma30.lean:37 common_order": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 31",
+    "title": "A logarithmic bound",
+    "statement": "3117-3122",
+    "proof": "3124-3159",
+    "review": "分步推出",
+    "hypotheses": "StrictMax 含 ¬Test2、小 B、原 Y_in 密度≤3/4、η=n⁻²、分数>B/n²。smallSpan=⌊√n⌋+1，需 l₀+2≤n 及扩大窗口。",
+    "derivation": "tinyStart 给 y>0 和 ω≤2yn⁻⁹⁸。Board.full 在标号像上取分离泛函，物理导数秩≥(l₀+2)² 且因子化后≤n。densityLow、densityUp 给 y/2≤x≤(2n)^l₀ y。finalStep、commonLex15、Tiny.entropyBound 与 tiny16 给对数界。",
+    "library": [
+      "PermExit1P2/TinyBound.lean:22 tiny16",
+      "PermExit1P2/TinyBoard.lean:69 Board.full",
+      "PermExit1P2/RootLog.lean:74 rootEntropy",
+      "PermExit1P2/Maximizer.lean:112 tinyStart",
+      "PermExit1P2/TinyChain.lean:45 densityLow",
+      "PermExit1P2/TinyChain.lean:60 densityUp",
+      "PermExit1P2/TinyImage.lean:36 finalStep",
+      "PermExit1P2/CommonLex.lean:26 commonLex15"
+    ],
+    "supplement": [],
+    "proof_paths": {
+      "PermExit1P2/TinyBound.lean:22 tiny16": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/TinyBoard.lean:69 Board.full": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/RootLog.lean:74 rootEntropy": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Maximizer.lean:112 tinyStart": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/TinyChain.lean:45 densityLow": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/TinyChain.lean:60 densityUp": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/TinyImage.lean:36 finalStep": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/CommonLex.lean:26 commonLex15": [
+        "scalar",
+        "cover"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 32",
+    "title": "Fixed positive density",
+    "statement": "3161-3167",
+    "proof": "3169-3226",
+    "review": "分步推出",
+    "hypotheses": "每个固定 b≥3，可令 n 下限依 b 变化。sam=2⁻¹⁶⁰⁰¹，固定同一 StrictMax，密度下界只用 b=3。",
+    "derivation": "momentOrder=2⌈log(n/y)⌉。rootEntropy、largeOrder 得高矩时 y≤C n^(3/4) Δ_b。Bill.row、quarter、joint 逐片截断，分 l≤n^(1/4) 与大矩阶，净幂 −3/40 与 −1/40。bad_fine、Physical.paidBy、finePay、part2_2 付费并取三步下界。",
+    "library": [
+      "PermExit1P2/GFine.lean:26 part2_2",
+      "PermExit1P2/DMixPay.lean:12 finePay",
+      "PermExit1P2/Moments.lean:40 momentOrder",
+      "PermExit1P2/RootLog.lean:74 rootEntropy",
+      "PermExit1P2/MomentUse.lean:44 largeOrder",
+      "PermExit1P2/DModelFee.lean:37 quarter",
+      "PermExit1P2/DMixTail.lean:137 bad_fine",
+      "PermExit1P2/DDeficit.lean:23 paidBy"
+    ],
+    "supplement": [],
+    "proof_paths": {
+      "PermExit1P2/GFine.lean:26 part2_2": [
+        "auxiliary"
+      ],
+      "PermExit1P2/DMixPay.lean:12 finePay": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Moments.lean:40 momentOrder": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/RootLog.lean:74 rootEntropy": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/MomentUse.lean:44 largeOrder": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/DModelFee.lean:37 quarter": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/DMixTail.lean:137 bad_fine": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/DDeficit.lean:23 paidBy": [
+        "scalar",
+        "cover"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 33",
+    "title": "A transposition with positive influence",
+    "statement": "3239-3245",
+    "proof": "3247-3333",
+    "review": "已核对",
+    "hypotheses": "0<ξ≤1/2，C_sw≥0。存在仅依赖这两个常数的 c>0，对所有 m′≥1、1/3≤s/m′≤2/3 和满足密度及有向退出率条件的指示函数，存在不同的 i,j 使换位影响量至少 c。",
+    "derivation": "downOnHarmonic、upInclusion 给特征值及 inclusionGram。poincare、upEnergy、edgeFourth、decTotal、fourthStep 降次，johnsonFourth 得显式四矩界。lowEnergy、varianceCap 逐块求和。exitEq、influenceEq 对齐整层有向边。johnsonBounds 提供大尺寸的界和阈值 M。small_slice_influence 用 poincare、swapEnergy 排除所有换位都不改变指示函数，再由 influenceEvent 和二项式上界给 2⁻ᴹ。transposition_influence 取两界的最小值，并以 exitEq 和 influenceEq 对齐到实际层。",
+    "library": [
+      "PermExit1P1/JohnsonBounds.lean:20 johnsonBounds",
+      "PermExit1P1/JohnsonBounds.lean:73 part1_5",
+      "PermExit1P1/Fourth.lean:146 johnsonFourth",
+      "PermExit1P1/Influence.lean:88 lowEnergy",
+      "PermExit1P2/DModelJohnson.lean:95 johnson",
+      "PermExit1P1/Johnson.lean:26 downOnHarmonic",
+      "PermExit1P1/Johnson.lean:49 upInclusion",
+      "PermExit1P1/Johnson.lean:82 inclusionGram",
+      "PermExit1P1/Gap.lean:91 poincare",
+      "PermExit1P1/EdgeEnergy.lean:17 upEnergy",
+      "PermExit1P1/EdgeEnergy.lean:53 edgeFourth",
+      "PermExit1P1/Fourth.lean:96 decTotal",
+      "PermExit1P1/Fourth.lean:31 fourthStep",
+      "PermExit1P1/Truncation.lean:72 varianceCap",
+      "PermExit1P2/DModelJohnson.lean:70 exitEq",
+      "PermExit1P2/DModelJohnson.lean:27 influenceEq",
+      "PermExit1P1/Swap.lean:134 swapEnergy",
+      "PermExit1P1/Influence.lean:26 influenceEvent"
+    ],
+    "supplement": [
+      "LJohnson.lean:11 small_slice_influence",
+      "LJohnson.lean:49 transposition_influence"
+    ],
+    "proof_paths": {
+      "PermExit1P1/JohnsonBounds.lean:20 johnsonBounds": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/JohnsonBounds.lean:73 part1_5": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Fourth.lean:146 johnsonFourth": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Influence.lean:88 lowEnergy": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/DModelJohnson.lean:95 johnson": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Johnson.lean:26 downOnHarmonic": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Johnson.lean:49 upInclusion": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Johnson.lean:82 inclusionGram": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Gap.lean:91 poincare": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/EdgeEnergy.lean:17 upEnergy": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/EdgeEnergy.lean:53 edgeFourth": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Fourth.lean:96 decTotal": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Fourth.lean:31 fourthStep": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Truncation.lean:72 varianceCap": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/DModelJohnson.lean:70 exitEq": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/DModelJohnson.lean:27 influenceEq": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Swap.lean:134 swapEnergy": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/Influence.lean:26 influenceEvent": [
+        "auxiliary"
+      ],
+      "LJohnson.lean:11 small_slice_influence": [
+        "auxiliary"
+      ],
+      "LJohnson.lean:49 transposition_influence": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 34",
+    "title": "A positive present-minus-absent difference",
+    "statement": "3335-3346",
+    "proof": "3348-3403",
+    "review": "已核对",
+    "hypotheses": "四层同一乘法，n/2≤m′≤2n，固定 a,C′,ξ，Room 近半，活跃方向，ParentAndRepinLoss 含任意同侧子空间，平均秩亏≤1。其中 0<a<1/100，am′≥128，|u−m′/2|≤am′/32，0<ξ≤1/2，C′>0，D₃≤C′/n，p₀∈[ξ,1−ξ]，每步损失至多 1/n。",
+    "derivation": "Bill.johnson、Four.pricedUniform 供谱与价格。byThird 对第三点等于两个端点的情形单独取界，其余用三次换位。starLower 对所有伙伴取平均得到至少 Iᵢⱼ/3，selectSite 选择端点。mixGap 使用 b=3,L=1，一次推 5d⁺+65E，fixedMiss 用相邻维数比≤3。discrepancy 双向计数后 priceBound、gapTransfer、part2_3 导出正差。Four.window 将固定比例窗口转换为三步权重各至少 1/3、一次相邻比≤11/10 和偏移≤1/50，满足式 (8) 所用条件。",
+    "library": [
+      "PermExit1P2/FourGap.lean:36 part2_3",
+      "PermExit1P2/FourPlan.lean:37 fourUniform",
+      "PermExit1P2/OpeningWinner.lean:25 winner",
+      "PermExit1P2/DModelJohnson.lean:95 johnson",
+      "PermExit1P2/FourPricing.lean:25 pricedUniform",
+      "PermExit1P2/FourEdge.lean:35 selectSite",
+      "PermExit1P2/StarSides.lean:71 starLower",
+      "PermExit1P2/FourBand.lean:58 mixGap",
+      "PermExit1P2/FourLift.lean:46 fixedMiss",
+      "PermExit1P2/StarRank.lean:60 discrepancy",
+      "PermExit1P2/FourPricing.lean:58 priceBound",
+      "PermExit1P2/FourGap.lean:16 gapTransfer",
+      "PermExit1P2/StarSym.lean:57 byThird",
+      "PermExit1P2/FourBand.lean:24 window"
+    ],
+    "supplement": [],
+    "proof_paths": {
+      "PermExit1P2/FourGap.lean:36 part2_3": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/FourPlan.lean:37 fourUniform": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/OpeningWinner.lean:25 winner": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/DModelJohnson.lean:95 johnson": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/FourPricing.lean:25 pricedUniform": [
+        "auxiliary"
+      ],
+      "PermExit1P2/FourEdge.lean:35 selectSite": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/StarSides.lean:71 starLower": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/FourBand.lean:58 mixGap": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/FourLift.lean:46 fixedMiss": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/StarRank.lean:60 discrepancy": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/FourPricing.lean:58 priceBound": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/FourGap.lean:16 gapTransfer": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/StarSym.lean:57 byThird": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/FourBand.lean:24 window": [
+        "scalar",
+        "cover"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 35",
+    "title": "A fixed opening",
+    "statement": "3405-3415",
+    "proof": "3417-3447",
+    "review": "分步推出",
+    "hypotheses": "StrictMax 下先固定统一 c₀>0，再任意 ζ>0 选固定 T_opn≥1，n 充分大，可随 ζ 变化。",
+    "derivation": "openingFromThree 与 winner 利用均匀剩余秩亏和根三步界。Cursor.choose 取最大原始差。openingEstimate、openingMass 对 H₃ 折现后选一层，分中间且小差、大差和两端三项，由鞅和凹性传至末层。opening18、fixedOpening 保留容差量词。",
+    "library": [
+      "PermExit1P2/GOpening.lean:44 opening18",
+      "PermExit1P2/OpeningChain.lean:24 openingMass",
+      "PermExit1P2/OpeningWinner.lean:25 winner",
+      "PermExit1P2/OpeningChain.lean:50 openingFromThree",
+      "PermExit1P2/Comparison.lean:60 openingEstimate"
+    ],
+    "supplement": [
+      "POpening.lean:55 fixedOpening"
+    ],
+    "proof_paths": {
+      "PermExit1P2/GOpening.lean:44 opening18": [
+        "auxiliary"
+      ],
+      "PermExit1P2/OpeningChain.lean:24 openingMass": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/OpeningWinner.lean:25 winner": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/OpeningChain.lean:50 openingFromThree": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Comparison.lean:60 openingEstimate": [
+        "scalar",
+        "cover"
+      ],
+      "POpening.lean:55 fixedOpening": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 36",
+    "title": "Trials and stopping",
+    "statement": "3460-3474",
+    "proof": "3476-3507",
+    "review": "分步推出",
+    "hypotheses": "1/3<q<q′<1/2、ρ>0、q+(1−q)ρ<q′，固定 b≥3，T_opn+⌊n^(17/20)⌋=o(n)，底层均匀答案和独立整表。",
+    "derivation": "liveLoss 由 Bernoulli 抽样、固定大小秩亏与再钉条件得 32U/(ρ²n)≤8/(25n)，排除零方向。Cursor.liveBandOfSlices、justStoppedBound 区分首个停点仅有 D_b≥−b/n。跳过保留层，停止冻结。",
+    "library": [
+      "PermExit1P2/Live.lean:33 liveLoss",
+      "PermExit1P2/Assembly.lean:19 Cursor.liveBandOfSlices",
+      "PermExit1P2/Branch.lean:86 Cursor.justStoppedBound"
+    ],
+    "supplement": [],
+    "proof_paths": {
+      "PermExit1P2/Live.lean:33 liveLoss": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Assembly.lean:19 Cursor.liveBandOfSlices": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Branch.lean:86 Cursor.justStoppedBound": [
+        "scalar",
+        "cover"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 37",
+    "title": "A bound for every flag table",
+    "statement": "3509-3516",
+    "proof": "3518-3533",
+    "review": "吻合",
+    "hypotheses": "固定 b≥3、任意表含停点。足够大 n 可同时用于 b 和 3，不对增长的 b 统一。",
+    "derivation": "tableReserveEventually 供固定 b。每次读的归一漂移≤22bH_b/n，跳过和停点无变。part2_4、everyTableWithRoots 折现至半，allTables 同一决策，everyFlagTable 扩至任意固定 b。三步总读费用含开局。",
+    "library": [
+      "PermExit1P2/Assembly.lean:86 allTables",
+      "PermExit1P2/EveryTable.lean:45 everyTableWithRoots",
+      "PermExit1P2/TreeBound.lean:122 part2_4"
+    ],
+    "supplement": [
+      "PTableLive.lean:26 tableReserveEventually",
+      "PTable.lean:106 everyFlagTable"
+    ],
+    "proof_paths": {
+      "PermExit1P2/Assembly.lean:86 allTables": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/EveryTable.lean:45 everyTableWithRoots": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/TreeBound.lean:122 part2_4": [
+        "scalar",
+        "cover"
+      ],
+      "PTableLive.lean:26 tableReserveEventually": [
+        "auxiliary"
+      ],
+      "PTable.lean:106 everyFlagTable": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Example 5",
+    "title": "The effect of selecting a good table",
+    "statement": "3535-3544",
+    "proof": "3535-3544",
+    "review": "已核对",
+    "hypotheses": "两独立 Bernoulli(q) 旗，0<q<1，选择至多一次成功。此为独立的条件概率例子，不假设实际查询树出现这种相关性。",
+    "derivation": "two_flags 对四个状态给权。保留质量 1−q²，首成功概率 q(1−q)/(1−q²)=q/(1+q)，保留且首成功时次成功概率为零。",
+    "library": [],
+    "supplement": [
+      "PExamples.lean:72 two_flags"
+    ],
+    "proof_paths": {
+      "PExamples.lean:72 two_flags": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 38",
+    "title": "A common cutoff before selection",
+    "statement": "3561-3572",
+    "proof": "3578-3635",
+    "review": "已核对",
+    "hypotheses": "固定正整数 L、给定开局及旗率，t∈[⌈n^(4/5)⌉,⌊n^(17/20)⌋)。在联合分布选 t 后选一张对所有路径有效的表。实际查询树使用引理 42 中同一套满足 EndPlan 条件的参数。",
+    "derivation": "CylinderLaw、jointFees、totalCoupling 给联合期望。harmonicCut 得 40C/(q log n)。badMassBound 后 selectGood、scoreCap、Paper1.conditional_score 给显式误差。jointSelection、ReadTree.cutoff、Ground.selection 为同一表，形式化组装带 EndPlan.loss，标量不等式本身无需最终小量条件。",
+    "library": [
+      "PermExit1P2/Selection.lean:112 jointSelection",
+      "PermExit1P2/Cutoff.lean:85 cutoff",
+      "PermExit1P2/GApplication.lean:19 selection",
+      "PermExit1P2/TreeScale.lean:26 EndPlan",
+      "PermExit1P2/TreeScale.lean:126 selectionError",
+      "PermExit1P2/LeafMean.lean:76 siteBudget",
+      "PermExit1P2/Cutoff.lean:36 jointFees",
+      "PermExit1P2/FlagBudget.lean:91 totalCoupling",
+      "PermExit1P2/Selection.lean:12 harmonicCut",
+      "PermExit1P2/GoodFlags.lean:83 badMassBound",
+      "PermExit1P2/Selection.lean:38 selectGood",
+      "PermExit1P2/Selection.lean:70 scoreCap"
+    ],
+    "supplement": [
+      "SBReturn.lean:10 conditional_score"
+    ],
+    "proof_paths": {
+      "PermExit1P2/Selection.lean:112 jointSelection": [
+        "auxiliary"
+      ],
+      "PermExit1P2/Cutoff.lean:85 cutoff": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/GApplication.lean:19 selection": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/TreeScale.lean:26 EndPlan": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/TreeScale.lean:126 selectionError": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/LeafMean.lean:76 siteBudget": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Cutoff.lean:36 jointFees": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/FlagBudget.lean:91 totalCoupling": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Selection.lean:12 harmonicCut": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/GoodFlags.lean:83 badMassBound": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Selection.lean:38 selectGood": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Selection.lean:70 scoreCap": [
+        "scalar",
+        "cover"
+      ],
+      "SBReturn.lean:10 conditional_score": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 39",
+    "title": "Drift on skipped sites",
+    "statement": "3637-3644",
+    "proof": "3646-3673",
+    "review": "分步推出",
+    "hypotheses": "选定好表、t 与同一底层答案过程，末层集合可依赖答案，位于 Rᶜ 且大小≤常数·(T_opn+t)。实际查询树使用引理 42 中同一套满足 EndPlan 条件的参数。",
+    "derivation": "Cursor.signIdentity、bagDrift 对 4∑e 计账，bagBound 读付 4k/n 倍而跳过付一次。末端补负部后 scoreBudget 控未试集，part2_5、setsBound、avgMix_at_cutoff 给任意集合及 τ≤tauBudget/t，保留 t 而非仅 n^(-4/5)。",
+    "library": [
+      "PermExit1P2/BagBound.lean:90 bagBound",
+      "PermExit1P2/SetLimit.lean:108 part2_5",
+      "PermExit1P2/LeafMean.lean:78 scoreBudget",
+      "PermExit1P2/DOutStake.lean:72 avgMix",
+      "PermExit1P2/TreeScale.lean:26 EndPlan",
+      "PermExit1P2/SkipPotential.lean:22 signIdentity",
+      "PermExit1P2/SkipPotential.lean:75 bagDrift",
+      "PermExit1P2/SetLimit.lean:87 setsBound",
+      "PermExit1P2/DOutStake.lean:70 tauBudget"
+    ],
+    "supplement": [
+      "PDrift.lean:19 avgMix_at_cutoff"
+    ],
+    "proof_paths": {
+      "PermExit1P2/BagBound.lean:90 bagBound": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/SetLimit.lean:108 part2_5": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/LeafMean.lean:78 scoreBudget": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/DOutStake.lean:72 avgMix": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/TreeScale.lean:26 EndPlan": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/SkipPotential.lean:22 signIdentity": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/SkipPotential.lean:75 bagDrift": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/SetLimit.lean:87 setsBound": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/DOutStake.lean:70 tauBudget": [
+        "scalar",
+        "cover"
+      ],
+      "PDrift.lean:19 avgMix_at_cutoff": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 40",
+    "title": "The quadratic pattern weights",
+    "statement": "3681-3690",
+    "proof": "3692-3744",
+    "review": "分步推出",
+    "hypotheses": "固定 b=L+3、c=sam/2，每个实际叶子先过滤真实 JY，再取 H⊆Rᶜ，c₃|H|≤2|R|，h′+2≤u、h′+2+u≤m′。实际查询树使用引理 42 中同一套满足 EndPlan 条件的参数。",
+    "derivation": "finalQuad40、firstMoment、reverseAt、centeredLeaf 控制纯在场一阶矩。quadraticTangent 的支撑线应用于权比，cash、averaged 控均值。式 (23) 必用 DOutDebit 的 positiveAverage 与 byCursor 按非负上界控制正部，最后套 setsBound。",
+    "library": [
+      "PermExit1P2/LeafCentered.lean:59 centeredLeaf",
+      "PermExit1P2/Tangent.lean:62 quadraticTangent",
+      "PermExit1P2/LeafPrice.lean:34 cash",
+      "PermExit1P2/LeafPrice.lean:49 averaged",
+      "PermExit1P2/FinalQuad.lean:52 finalQuad40",
+      "PermExit1P2/TreeScale.lean:26 EndPlan",
+      "PermExit1P2/DOutDebit.lean:23 positiveAverage",
+      "PermExit1P2/DOutDebit.lean:66 byCursor",
+      "PermExit1P2/PatternWeight.lean:57 firstMoment",
+      "PermExit1P2/LeafReverse.lean:24 reverseAt",
+      "PermExit1P2/SetLimit.lean:87 setsBound"
+    ],
+    "supplement": [],
+    "proof_paths": {
+      "PermExit1P2/LeafCentered.lean:59 centeredLeaf": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Tangent.lean:62 quadraticTangent": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/LeafPrice.lean:34 cash": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/LeafPrice.lean:49 averaged": [
+        "auxiliary"
+      ],
+      "PermExit1P2/FinalQuad.lean:52 finalQuad40": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/TreeScale.lean:26 EndPlan": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/DOutDebit.lean:23 positiveAverage": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/DOutDebit.lean:66 byCursor": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/PatternWeight.lean:57 firstMoment": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/LeafReverse.lean:24 reverseAt": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/SetLimit.lean:87 setsBound": [
+        "scalar",
+        "cover"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 41",
+    "title": "Return to the original quadratic image",
+    "statement": "3746-3754",
+    "proof": "3756-3857",
+    "review": "已核对",
+    "hypotheses": "沿用同一套偏差窗口、固定开局及所选旗表与截点。0<ζ≤1，C_end 在选择 L 前固定。树级定理 returnedDensity 和 part2_6 还要求 EndPlan 的小量条件 loss，引理 42 的调用满足此条件。chosen_return 用于全局选定的方案。消去读、跳总量的标量步骤只要求选择界、返回界和下一次费用非负。",
+    "derivation": "按剩余抽样的条件尾概率逐步用 decrement、accumulated、pathUnion，处理随机终点的偏差。readReturn、outCompare、exactTrace、finishAlgebra 和 returnedDensity 控制换测度和非负损失。return_from_scores 消去 A、S，chosen_return 在实际选定的同一棵树上保留选择和返回两项误差。先选 C_end=8C_tr。paymentEventually 利用严格余量处理换权后的费用。",
+    "library": [
+      "PermExit1P2/DOutFinal.lean:34 returnedDensity",
+      "PermExit1P2/GReturn.lean:16 part2_6",
+      "PermExit1P2/GApplication.lean:19 selection",
+      "PermExit1P2/Comparison.lean:88 returnContradiction",
+      "PermExit1P2/TreeScale.lean:26 EndPlan",
+      "PermExit1P2/TreeScale.lean:126 selectionError",
+      "PermExit1P2/LeafMean.lean:76 siteBudget",
+      "PermExit1P2/EndPlan.lean:40 endUniform",
+      "PermExit1P2/ReturnScale.lean:64 residual",
+      "PermExit1P2/DOutPrice.lean:12 combined",
+      "PermExit1P2/DOutPrice.lean:16 finalPayment",
+      "PermExit1P2/DOutLimit.lean:65 strictRoom",
+      "PermExit1P2/DOutLimit.lean:50 paymentLimit",
+      "PermExit1P2/DOutGain.lean:52 readBill",
+      "PermExit1P2/LogLimit.lean:15 logProducts",
+      "PermExit1P2/ReadDrop.lean:19 decrement",
+      "PermExit1P2/ReadDrop.lean:48 accumulated",
+      "PermExit1P2/ReadUnion.lean:25 pathUnion",
+      "PermExit1P2/ReadUrn.lean:20 rest",
+      "PermExit1P2/ReturnScale.lean:44 tailCap",
+      "PermExit1P2/DOutJoint.lean:61 fromJoint",
+      "PermExit1P2/DOutLimit.lean:73 paymentEventually",
+      "PermExit1P2/DOutCharges.lean:59 lastMass",
+      "PermExit1P2/DOutGain.lean:55 readReturn",
+      "PermExit1P2/DOutWeight.lean:67 outCompare",
+      "PermExit1P2/DOutTrace.lean:44 exactTrace",
+      "PermExit1P2/DOutPrice.lean:25 finishAlgebra"
+    ],
+    "supplement": [
+      "SBReturn.lean:23 return_from_scores",
+      "SBReturn.lean:37 chosen_return"
+    ],
+    "proof_paths": {
+      "PermExit1P2/DOutFinal.lean:34 returnedDensity": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/GReturn.lean:16 part2_6": [
+        "auxiliary"
+      ],
+      "PermExit1P2/GApplication.lean:19 selection": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Comparison.lean:88 returnContradiction": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/TreeScale.lean:26 EndPlan": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/TreeScale.lean:126 selectionError": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/LeafMean.lean:76 siteBudget": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/EndPlan.lean:40 endUniform": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/ReturnScale.lean:64 residual": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/DOutPrice.lean:12 combined": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/DOutPrice.lean:16 finalPayment": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/DOutLimit.lean:65 strictRoom": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/DOutLimit.lean:50 paymentLimit": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/DOutGain.lean:52 readBill": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/LogLimit.lean:15 logProducts": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/ReadDrop.lean:19 decrement": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/ReadDrop.lean:48 accumulated": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/ReadUnion.lean:25 pathUnion": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/ReadUrn.lean:20 rest": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/ReturnScale.lean:44 tailCap": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/DOutJoint.lean:61 fromJoint": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/DOutLimit.lean:73 paymentEventually": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/DOutCharges.lean:59 lastMass": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/DOutGain.lean:55 readReturn": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/DOutWeight.lean:67 outCompare": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/DOutTrace.lean:44 exactTrace": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/DOutPrice.lean:25 finishAlgebra": [
+        "scalar",
+        "cover"
+      ],
+      "SBReturn.lean:23 return_from_scores": [
+        "auxiliary"
+      ],
+      "SBReturn.lean:37 chosen_return": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 42",
+    "title": "Local growth",
+    "statement": "3859-3872",
+    "proof": "3874-3940",
+    "review": "已核对",
+    "hypotheses": "非零槽，未通过小像分支检验。两入口按标号计费，B<n^(−1/8)。扩展窗口先限输入密度≤3/4。反射到另一层时只对真实带内源使用同一损失 B。",
+    "derivation": "先用三步估计固定偏差和读费用，再由 endUniform、spanUniform 选择 L、旗率与 ζ，最后选长期参数、共同阈值、截点和表。application 取极大化空间，selection 和 returnContradiction 在误差预算内排除严格失败。halfInside 取半维子空间。highDensity 与 reflected 用互补配对只反射一次，scalar_growth 和 growth 分别实现标量臂与覆盖臂。",
+    "library": [
+      "PermExit1P2/GApplication.lean:36 application",
+      "PermExit1/MergeGrowth.lean:92 compare",
+      "PermExit1/MergeGrowth.lean:103 highDensity",
+      "PermExit1/MergeGrowth.lean:121 growth",
+      "PermExit1/MergeStep.lean:24 step",
+      "PermExit1P2/TreeScale.lean:26 EndPlan",
+      "PermExit1P2/EndPlan.lean:12 spanUniform",
+      "PermExit1P2/EndPlan.lean:40 endUniform",
+      "PermExit1P2/ReservePlan.lean:17 raisedChoice",
+      "PermExit1/MergeDual.lean:82 reflected",
+      "PermExit1P2/GOpening.lean:32 validChoice",
+      "PermExit1P3/Adapters.lean:33 halfInside",
+      "PermExit1P2/GApplication.lean:19 selection",
+      "PermExit1P2/Comparison.lean:88 returnContradiction"
+    ],
+    "supplement": [
+      "PPassageGrowth.lean:58 scalar_compare",
+      "PPassageGrowth.lean:70 scalar_growth",
+      "PPassageGrowth.lean:107 physical_step"
+    ],
+    "proof_paths": {
+      "PermExit1P2/GApplication.lean:36 application": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/MergeGrowth.lean:92 compare": [
+        "cover"
+      ],
+      "PermExit1/MergeGrowth.lean:103 highDensity": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/MergeGrowth.lean:121 growth": [
+        "cover"
+      ],
+      "PermExit1/MergeStep.lean:24 step": [
+        "cover"
+      ],
+      "PermExit1P2/TreeScale.lean:26 EndPlan": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/EndPlan.lean:12 spanUniform": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/EndPlan.lean:40 endUniform": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/ReservePlan.lean:17 raisedChoice": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/MergeDual.lean:82 reflected": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/GOpening.lean:32 validChoice": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P3/Adapters.lean:33 halfInside": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/GApplication.lean:19 selection": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P2/Comparison.lean:88 returnContradiction": [
+        "scalar",
+        "cover"
+      ],
+      "PPassageGrowth.lean:58 scalar_compare": [
+        "scalar"
+      ],
+      "PPassageGrowth.lean:70 scalar_growth": [
+        "scalar"
+      ],
+      "PPassageGrowth.lean:107 physical_step": [
+        "scalar"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 43",
+    "title": "Comparison of radicals below the middle",
+    "statement": "3956-3965",
+    "proof": "3967-3994",
+    "review": "分步推出",
+    "hypotheses": "特征零域，单项各槽非零，允许线性相关。2j≤n，整数 v≤Htrue。",
+    "derivation": "regularLetter 和 scaleSq 将乘子归一。onesValue 给出补集坐标，avoidLower 以非零二项式系数下推避交和，avoidInvert 容斥反演。由 complementInjective、lowImage、outer_rank、Htrue_add_inner 和 lowPrice 依次得两像维数比较、l≤d′、v+2l≤C 及 μ 不等式。整个推导在原域内进行。",
+    "library": [
+      "PermExit1/MergeLow.lean:103 lowImage",
+      "PermExit1/MergeSlots.lean:81 lowPrice",
+      "PermExit1/Roots.lean:38 Htrue_add_inner",
+      "PermExit1/F1.lean:16 outer_rank",
+      "PermExit1/MergeLow.lean:43 regularLetter",
+      "PermExit1/MergeLow.lean:18 scaleSq",
+      "PermExit1/F3Ones.lean:108 onesValue",
+      "PermExit1/F3Ones.lean:15 avoidLower",
+      "PermExit1/F3Ones.lean:56 avoidInvert",
+      "PermExit1/F3Ones.lean:138 complementInjective"
+    ],
+    "supplement": [],
+    "proof_paths": {
+      "PermExit1/MergeLow.lean:103 lowImage": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/MergeSlots.lean:81 lowPrice": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/Roots.lean:38 Htrue_add_inner": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F1.lean:16 outer_rank": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/MergeLow.lean:43 regularLetter": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/MergeLow.lean:18 scaleSq": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Ones.lean:108 onesValue": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Ones.lean:15 avoidLower": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Ones.lean:56 avoidInvert": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Ones.lean:138 complementInjective": [
+        "scalar",
+        "cover"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 44",
+    "title": "Passage through both quotients",
+    "statement": "3996-3998",
+    "proof": "4002-4070",
+    "review": "分步推出",
+    "hypotheses": "n≥Passage.start，任意非零乘积族与任意顺序，无需目标展开等式。两条带和两种商共用同一前驱集。单点版仅要求当前槽非零。",
+    "derivation": "accounting 和 physical_step 保留两个逆像，再在端点平均。这里用到 Γ≤5。小像分支中，每个 g≥−n⁻¹² 最多计 2n 次。其余由粗分支排除坏情况，大 B 时损失至多 B/2，小 B 时 lastArrows 得 Γ≤(36n²+11)P≤100n²P。passage_at 和 passage_in_every_order 给出逐项界。末两箭头第一步的输入是 V_{i,p−2} 的内逆像，输出是 N_{ip} 的内逆像，再对端点距离用 Lipschitz 界。",
+    "library": [
+      "PermExit1P3/Position.lean:67 lastArrows"
+    ],
+    "supplement": [
+      "PPassagePosition.lean:74 accounting",
+      "PPassage.lean:70 passage_at",
+      "PPassage.lean:105 passage_in_every_order",
+      "PSumPassage.lean:75 cumulative_insert",
+      "PSumPassage.lean:117 sum_passage",
+      "PPassageGrowth.lean:107 physical_step"
+    ],
+    "proof_paths": {
+      "PermExit1P3/Position.lean:67 lastArrows": [
+        "scalar"
+      ],
+      "PPassagePosition.lean:74 accounting": [
+        "scalar"
+      ],
+      "PPassage.lean:70 passage_at": [
+        "scalar"
+      ],
+      "PPassage.lean:105 passage_in_every_order": [
+        "auxiliary"
+      ],
+      "PSumPassage.lean:75 cumulative_insert": [
+        "scalar"
+      ],
+      "PSumPassage.lean:117 sum_passage": [
+        "scalar"
+      ],
+      "PPassageGrowth.lean:107 physical_step": [
+        "scalar"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 45",
+    "title": "Exhaustive partition",
+    "statement": "4076-4081",
+    "proof": "4083-4099",
+    "review": "吻合",
+    "hypotheses": "n≥3，按真实宽度划分 w≤r 与 r<w≤⌊.562n⌋。FullAt 同时要求单项内部槽线性独立和完整二次像。其余按加宽窗口内全部层含端点的小像测试分类。",
+    "derivation": "MergeBook 中 reads 的 shrink 字段以读数核的包含关系保证前驱增多时增量不升。greedy、partition44、Split44.ordered 与 Arrange.index、part、high_test、high_first 给出同一枚举与同一前驱，严格 2v>C 者在先，等号归低位。",
+    "library": [
+      "PermExit1P3/Order.lean:146 partition44",
+      "PermExit1P3/Transition.lean:53 classify",
+      "PermExit1/MergeBook.lean:88 reads",
+      "PermExit1P3/Order.lean:58 greedy",
+      "PermExit1P3/Order.lean:135 Split44.ordered"
+    ],
+    "supplement": [
+      "PArrange.lean:13 index",
+      "PArrange.lean:61 part",
+      "PArrange.lean:78 high_first",
+      "PTransport.lean:56 high_test",
+      "PTransport.lean:70 split",
+      "PArrange.lean:40 before"
+    ],
+    "proof_paths": {
+      "PermExit1P3/Order.lean:146 partition44": [
+        "scalar"
+      ],
+      "PermExit1P3/Transition.lean:53 classify": [
+        "scalar"
+      ],
+      "PermExit1/MergeBook.lean:88 reads": [
+        "scalar"
+      ],
+      "PermExit1P3/Order.lean:58 greedy": [
+        "scalar"
+      ],
+      "PermExit1P3/Order.lean:135 Split44.ordered": [
+        "scalar"
+      ],
+      "PArrange.lean:13 index": [
+        "scalar"
+      ],
+      "PArrange.lean:61 part": [
+        "scalar"
+      ],
+      "PArrange.lean:78 high_first": [
+        "scalar"
+      ],
+      "PTransport.lean:56 high_test": [
+        "scalar"
+      ],
+      "PTransport.lean:70 split": [
+        "scalar"
+      ],
+      "PArrange.lean:40 before": [
+        "scalar"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 46",
+    "title": "Extension on the full input",
+    "statement": "4126-4150",
+    "proof": "4152-4195",
+    "review": "分步推出",
+    "hypotheses": "同一标量表与高位在先的顺序，p+2=h<n。E 在 L_pre 上联合读出，U 是全部高位 Φ 的直和。模对任意父项定义，提升结论仅用于高父项。νₚ 和 νₕ 是高位上各个内商映射的直和，允许高位为空。",
+    "derivation": "projection 保证 EH₀=νₚΠ。error_le 给出 J*θ*+低位 b_h 之和+q_h。liftedHigh、tensorError、extend 先在整个 U 上构造映射，markDescend 使三次关系下降，再由 extension_all 与 scalar_extension 限制至满足消灭条件的子空间。",
+    "library": [
+      "PermExit1/F3Extend.lean:53 liftedHigh",
+      "PermExit1/F3Extend.lean:76 tensorError",
+      "PermExit1/F3Extend.lean:115 extend",
+      "PermExit1/F3Mark.lean:94 markDescend",
+      "PermExit1/MergeHigh.lean:106 data",
+      "PermExit1/MergeHigh.lean:160 error_le"
+    ],
+    "supplement": [
+      "PHigh.lean:87 projection",
+      "PExtension.lean:56 scalar_extension",
+      "PExtension.lean:25 extension_all"
+    ],
+    "proof_paths": {
+      "PermExit1/F3Extend.lean:53 liftedHigh": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Extend.lean:76 tensorError": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Extend.lean:115 extend": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Mark.lean:94 markDescend": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/MergeHigh.lean:106 data": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/MergeHigh.lean:160 error_le": [
+        "scalar",
+        "cover"
+      ],
+      "PHigh.lean:87 projection": [
+        "scalar"
+      ],
+      "PExtension.lean:56 scalar_extension": [
+        "auxiliary"
+      ],
+      "PExtension.lean:25 extension_all": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 47",
+    "title": "Axis and determinant relations",
+    "statement": "4201-4208",
+    "proof": "4210-4238",
+    "review": "吻合",
+    "hypotheses": "标记模中 x_f=0，a,b 共行或共列且允许 a=b，g 为任意格点，三阶行列式任取。",
+    "derivation": "sameAxisSkew、parallelSkew、W1 证明轴向三次式。wedgeRel、wedgeShift、wedgeDet、detTranspose 将两种方向合并并除以 2，W2 得行列式乘任意一格。W1_all、W2_all 覆盖超出层数时的零值。",
+    "library": [
+      "PermExit1/F3Axis.lean:76 W1",
+      "PermExit1/F3Wedge.lean:88 W2",
+      "PermExit1/F3Vanish.lean:32 W1_all",
+      "PermExit1/F3Vanish.lean:38 W2_all",
+      "PermExit1/F3Axis.lean:33 sameAxisSkew",
+      "PermExit1/F3Axis.lean:47 parallelSkew",
+      "PermExit1/F3Wedge.lean:24 wedgeRel",
+      "PermExit1/F3Wedge.lean:48 wedgeShift",
+      "PermExit1/F3Wedge.lean:73 wedgeDet",
+      "PermExit1/F3Wedge.lean:84 detTranspose",
+      "PermExit1/F3Supports.lean:12 sameAxis"
+    ],
+    "supplement": [],
+    "proof_paths": {
+      "PermExit1/F3Axis.lean:76 W1": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Wedge.lean:88 W2": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Vanish.lean:32 W1_all": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Vanish.lean:38 W2_all": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Axis.lean:33 sameAxisSkew": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Axis.lean:47 parallelSkew": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Wedge.lean:24 wedgeRel": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Wedge.lean:48 wedgeShift": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Wedge.lean:73 wedgeDet": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Wedge.lean:84 detTranspose": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Supports.lean:12 sameAxis": [
+        "scalar",
+        "cover"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 48",
+    "title": "Squared rectangles",
+    "statement": "4243-4248",
+    "proof": "4250-4273",
+    "review": "吻合",
+    "hypotheses": "任意两行 i,j 与列 a,c,b，x_f′=0。允许交换行及整体转置。",
+    "derivation": "parallelSkew、rectParallel 和 rectSkew 在标记模中交换同轴因子，W3 导出 Δ_ac²u_b h_f′=0。W3_all 以方向参数覆盖转置，换行由 i,j 的任意性给出。",
+    "library": [
+      "PermExit1/F3Rect.lean:72 W3",
+      "PermExit1/F3Vanish.lean:44 W3_all",
+      "PermExit1/F3Axis.lean:47 parallelSkew",
+      "PermExit1/F3Rect.lean:42 rectParallel",
+      "PermExit1/F3Rect.lean:58 rectSkew"
+    ],
+    "supplement": [],
+    "proof_paths": {
+      "PermExit1/F3Rect.lean:72 W3": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Vanish.lean:44 W3_all": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Axis.lean:47 parallelSkew": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Rect.lean:42 rectParallel": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Rect.lean:58 rectSkew": [
+        "scalar",
+        "cover"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 49",
+    "title": "Exhaustion of high positions",
+    "statement": "4275-4282",
+    "proof": "4289-4377",
+    "review": "分步推出",
+    "hypotheses": "单项非 Full，100 dim Φ_ip>99C_p，|2p−n|≤6。Paper1.witness_window 在 n≥1000 覆盖整个窗口，自动满足 p≥5 与 p+5≤n，无高位前驱或额外非零假设。",
+    "derivation": "witness_window 直接处理整个窗口。deletion_window 给出逐次保留 .48，.48³/2>.01 排除短关系，nonzeroWitness 经轴向、threeEdges 或 rectOrThird 得三次或五次字。wordLower、restrictWord、inflateBound 和 witnessDim 用 .48⁵>.02 推出 C_p≤100n⁵ dim U，killsSpace 同时覆盖所有核方向和二次算子。sameAxis 允许重合，故否定所有非零轴向字时取 b=a 得 xₐ³=0。",
+    "library": [
+      "PermExit1/F3Witness.lean:12 nonzeroWitness",
+      "PermExit1/F3Witness.lean:50 witness",
+      "PermExit1/F3WitnessDim.lean:100 witnessDim",
+      "PermExit1P3/Sizes.lean:107 Tall.boards",
+      "PermExit1/F3Tree.lean:52 threeEdges",
+      "PermExit1/F3Fifth.lean:121 rectOrThird",
+      "PermExit1/F3WitnessDim.lean:17 wordLower",
+      "PermExit1/F3WitnessDim.lean:45 restrictWord",
+      "PermExit1/F3WitnessDim.lean:70 inflateBound",
+      "PermExit1/F3Propagation.lean:75 killsSpace",
+      "PermExit1/F3Supports.lean:12 sameAxis"
+    ],
+    "supplement": [
+      "SCWitness.lean:31 witness_window"
+    ],
+    "proof_paths": {
+      "PermExit1/F3Witness.lean:12 nonzeroWitness": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Witness.lean:50 witness": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3WitnessDim.lean:100 witnessDim": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P3/Sizes.lean:107 Tall.boards": [
+        "scalar"
+      ],
+      "PermExit1/F3Tree.lean:52 threeEdges": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Fifth.lean:121 rectOrThird": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3WitnessDim.lean:17 wordLower": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3WitnessDim.lean:45 restrictWord": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3WitnessDim.lean:70 inflateBound": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Propagation.lean:75 killsSpace": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Supports.lean:12 sameAxis": [
+        "scalar",
+        "cover"
+      ],
+      "SCWitness.lean:31 witness_window": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 50",
+    "title": "One subboard",
+    "statement": "4379-4387",
+    "proof": "4389-4429",
+    "review": "分步推出",
+    "hypotheses": "同一误差空间，b=⌊√n⌋+1，n<b²，b≤n−p，n<(n−p−1)²。可取引理 49 全部见证，亦可取任意满足相同消灭条件的子空间。",
+    "derivation": "derivedSpace 是真实元组中全部二阶读数落在 Op₁𝓔 的子空间。derivedBound、kernelDir、cutBoard、oneBoard、daggerPolar 控制单板。boardAverage、hitChoose、boardBound 对一块公共板平均，用 J*≤n⁴ 得 b²n⁶9ᵇ dim 𝓔。先将真实元组用标量权求和得到 Y′，再在同一子板上测试。",
+    "library": [
+      "PermExit1/F3OneBoard.lean:110 oneBoard",
+      "PermExit1/F3OneBoard.lean:124 daggerPolar",
+      "PermExit1/MergeJoint.lean:133 boardBound",
+      "PermExit1P3C/Core.lean:1201 Jstar_le_pow4",
+      "PermExit1/F3Pivots.lean:145 boardAverage",
+      "PermExit1/F3Pivots.lean:85 boardPivots",
+      "PermExit1/F3Pivots.lean:112 boardDetect",
+      "PermExit1/F3Derived.lean:66 derivedSpace",
+      "PermExit1/F3Derived.lean:85 derivedBound",
+      "PermExit1/F3OneBoard.lean:18 kernelDir",
+      "PermExit1/F3OneBoard.lean:50 cutBoard",
+      "PermExit1/MergeJoint.lean:123 hitChoose"
+    ],
+    "supplement": [],
+    "proof_paths": {
+      "PermExit1/F3OneBoard.lean:110 oneBoard": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3OneBoard.lean:124 daggerPolar": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/MergeJoint.lean:133 boardBound": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P3C/Core.lean:1201 Jstar_le_pow4": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Pivots.lean:145 boardAverage": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Pivots.lean:85 boardPivots": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Pivots.lean:112 boardDetect": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Derived.lean:66 derivedSpace": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Derived.lean:85 derivedBound": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3OneBoard.lean:18 kernelDir": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3OneBoard.lean:50 cutBoard": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/MergeJoint.lean:123 hitChoose": [
+        "scalar",
+        "cover"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 51",
+    "title": "The cost of the partition",
+    "statement": "4431-4444",
+    "proof": "4446-4497",
+    "review": "分步推出",
+    "hypotheses": "同一标量表、划分和前驱，低位含 2v=C。MergeMark.witnesses 在 100v>99C 时取见证，否则允许取零。保留按 dim Φ 选见证的较强版本。",
+    "derivation": "由 v≤H≤dim Φ 保证见证存在。sameResponse、rankDiscard、priorSave、witnessSave 在同一核中令前驱依次为零，两项节省只取最大值。eliminateHigh、markGap、jointBound、partition_gaps 分别控两缺口，fee_eq、paid、marked 用同一 q_h 与 θ*,ψ* 给出 (25) 两费用界及 L=n³²·9^(b_*)。",
+    "library": [
+      "PermExit1P3/Mark.lean:71 markGap",
+      "PermExit1/MergeMark.lean:52 mark",
+      "PermExit1/MergeTri.lean:81 sameResponse",
+      "PermExit1/MergeTri.lean:95 rankDiscard",
+      "PermExit1/MergeTri.lean:143 priorSave",
+      "PermExit1/MergeTri.lean:122 witnessSave",
+      "PermExit1P3/Mark.lean:41 eliminateHigh",
+      "PermExit1/MergeJoint.lean:63 jointBound",
+      "PermExit1/MergeMark.lean:27 witnesses"
+    ],
+    "supplement": [
+      "PGap.lean:18 partition_gaps",
+      "PCompare.lean:40 sums",
+      "PCompare.lean:58 low_sum",
+      "PPaid.lean:25 fee_eq",
+      "PPaid.lean:78 paid",
+      "PMark.lean:17 marked"
+    ],
+    "proof_paths": {
+      "PermExit1P3/Mark.lean:71 markGap": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/MergeMark.lean:52 mark": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/MergeTri.lean:81 sameResponse": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/MergeTri.lean:95 rankDiscard": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/MergeTri.lean:143 priorSave": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/MergeTri.lean:122 witnessSave": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P3/Mark.lean:41 eliminateHigh": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/MergeJoint.lean:63 jointBound": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/MergeMark.lean:27 witnesses": [
+        "scalar",
+        "cover"
+      ],
+      "PGap.lean:18 partition_gaps": [
+        "scalar"
+      ],
+      "PCompare.lean:40 sums": [
+        "scalar"
+      ],
+      "PCompare.lean:58 low_sum": [
+        "scalar"
+      ],
+      "PPaid.lean:25 fee_eq": [
+        "scalar"
+      ],
+      "PPaid.lean:78 paid": [
+        "scalar"
+      ],
+      "PMark.lean:17 marked": [
+        "scalar"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 52",
+    "title": "Binomial tail and binary entropy bounds",
+    "statement": "4518-4533",
+    "proof": "4535-4580",
+    "review": "分步推出",
+    "hypotheses": "n≥2，整数 0≤u≤⌊n/2⌋ 含空积。截点取 ⌊.39n⌋，宽度取 ⌊.562n⌋。",
+    "derivation": "central_product、gaussian 证明精确乘积及尾界。binomial_entropy_bounds 和 E_rat_1000_lt_970、Q_rat_952_bounds、Q_rat_890_bounds 给出有理数比较。按 padded、blockLog 和 Entropy.bounds 用相邻千位整块处理取整，三指数分别为 −.03、−.0001、−.0494，余项均可取 4000 ln n。",
+    "library": [
+      "PermExit1P3C/NumericBase.lean:482 binomial_tail_exp",
+      "PermExit1P3C/NumericBase.lean:700 binomial_entropy_bounds",
+      "PermExit1P3C/NumericBase.lean:852 E_rat_1000_lt_970",
+      "PermExit1P3C/NumericBase.lean:931 Q_rat_890_bounds",
+      "PermExit1P3C/NumericT.lean:1111 mid_ratio_bound",
+      "PermExit1P3C/NumericT.lean:1171 tailCoeff_lt_quarter",
+      "PermExit1P3/Gauss.lean:32 gaussian",
+      "PermExit1P3/Pad.lean:12 padded",
+      "PermExit1P3/Rate.lean:51 blockLog",
+      "PermExit1P3C/NumericBase.lean:864 Q_rat_952_bounds"
+    ],
+    "supplement": [
+      "PEntropy.lean:11 central_product",
+      "PEntropy.lean:43 bounds",
+      "PTailRate.lean:27 tail_rate"
+    ],
+    "proof_paths": {
+      "PermExit1P3C/NumericBase.lean:482 binomial_tail_exp": [
+        "cover"
+      ],
+      "PermExit1P3C/NumericBase.lean:700 binomial_entropy_bounds": [
+        "cover"
+      ],
+      "PermExit1P3C/NumericBase.lean:852 E_rat_1000_lt_970": [
+        "cover"
+      ],
+      "PermExit1P3C/NumericBase.lean:931 Q_rat_890_bounds": [
+        "cover"
+      ],
+      "PermExit1P3C/NumericT.lean:1111 mid_ratio_bound": [
+        "cover"
+      ],
+      "PermExit1P3C/NumericT.lean:1171 tailCoeff_lt_quarter": [
+        "cover"
+      ],
+      "PermExit1P3/Gauss.lean:32 gaussian": [
+        "scalar"
+      ],
+      "PermExit1P3/Pad.lean:12 padded": [
+        "scalar"
+      ],
+      "PermExit1P3/Rate.lean:51 blockLog": [
+        "scalar"
+      ],
+      "PermExit1P3C/NumericBase.lean:864 Q_rat_952_bounds": [
+        "cover"
+      ],
+      "PEntropy.lean:11 central_product": [
+        "auxiliary"
+      ],
+      "PEntropy.lean:43 bounds": [
+        "auxiliary"
+      ],
+      "PTailRate.lean:27 tail_rate": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 53",
+    "title": "A single central pairing",
+    "statement": "4582-4595",
+    "proof": "4597-4635",
+    "review": "分步推出",
+    "hypotheses": "非零权重的实际标量展开。只计一个中央松弛量，r=h 时仍有两份标号端点。批次在同一顺序中连续。",
+    "derivation": "pairBound 在空子集时用 I_h^P 的真实读像与左像正交，得 z_r+k_h≤∑H。fill、pairing、account51 给出 σ≥0 与 (26)。insert_bill、sum_walk 和 armTelescope 逐项相消得 (27)，boardContact、delete 给出归一接触量单调性。直接标量路线用 Tail.pairing 取得配对所需的整族接触与中间秩界。",
+    "library": [
+      "PermExit1P3/Account.lean:76 account51",
+      "PermExit1P3/Account.lean:19 armTelescope",
+      "PermExit1/MergePair.lean:53 complement",
+      "PermExit1/MergeContact.lean:48 delete",
+      "PermExit1/MergeBook.lean:78 boardContact",
+      "PermExit1/F3Delete.lean:87 deleteStep",
+      "PermExit1/F3Delete.lean:64 deleteBoards",
+      "PermExit1/F3Delete.lean:40 upperDelete",
+      "PermExit1/F3Delete.lean:136 contactImage"
+    ],
+    "supplement": [
+      "PScalarBandPair.lean:104 pairBound",
+      "PScalarMin.lean:34 pairing",
+      "PSumPassage.lean:56 insert_bill",
+      "PSumPassage.lean:93 sum_walk",
+      "PTail.lean:20 pairing",
+      "PScalarMin.lean:19 fill"
+    ],
+    "proof_paths": {
+      "PermExit1P3/Account.lean:76 account51": [
+        "scalar"
+      ],
+      "PermExit1P3/Account.lean:19 armTelescope": [
+        "scalar"
+      ],
+      "PermExit1/MergePair.lean:53 complement": [
+        "scalar"
+      ],
+      "PermExit1/MergeContact.lean:48 delete": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/MergeBook.lean:78 boardContact": [
+        "scalar"
+      ],
+      "PermExit1/F3Delete.lean:87 deleteStep": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Delete.lean:64 deleteBoards": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Delete.lean:40 upperDelete": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Delete.lean:136 contactImage": [
+        "scalar",
+        "cover"
+      ],
+      "PScalarBandPair.lean:104 pairBound": [
+        "scalar"
+      ],
+      "PScalarMin.lean:34 pairing": [
+        "auxiliary"
+      ],
+      "PSumPassage.lean:56 insert_bill": [
+        "scalar"
+      ],
+      "PSumPassage.lean:93 sum_walk": [
+        "scalar"
+      ],
+      "PTail.lean:20 pairing": [
+        "scalar"
+      ],
+      "PScalarMin.lean:19 fill": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 54",
+    "title": "Early and late sources",
+    "statement": "4641-4661",
+    "proof": "4663-4697",
+    "review": "吻合",
+    "hypotheses": "同一顺序先 X 后 D，D 逐项 Full。截点在 ⌊.39n⌋ 和其后继中依臂的奇偶性选取。",
+    "derivation": "PScalarBandFull 中的 fullInput、earlyLate27 和 equation28 在早段单看 D、晚段看 X 后 D。sum_passage 与 chargeBand 对 H 计费，两误差均乘同一 R_p(D₁)/d。equations28_30 得 η₀=(2^(−.02n)+8n exp(−16√n))L≤exp(−12√n) 与 η₀A*≤总增益/2。",
+    "library": [
+      "PermExit1P3/Full.lean:47 earlyLate27",
+      "PermExit1P3/Batch.lean:40 chargeBand",
+      "PermExit1P3/Early.lean:40 early53",
+      "PermExit1P3/Eventual.lean:50 Tall.transferBound"
+    ],
+    "supplement": [
+      "PScalarBandFull.lean:75 fullInput",
+      "PScalarBandFull.lean:122 equation28",
+      "PScalarBandPair.lean:172 batch",
+      "PScalarBandBounds.lean:21 equations28_30",
+      "PSumPassage.lean:117 sum_passage"
+    ],
+    "proof_paths": {
+      "PermExit1P3/Full.lean:47 earlyLate27": [
+        "scalar"
+      ],
+      "PermExit1P3/Batch.lean:40 chargeBand": [
+        "scalar"
+      ],
+      "PermExit1P3/Early.lean:40 early53": [
+        "scalar"
+      ],
+      "PermExit1P3/Eventual.lean:50 Tall.transferBound": [
+        "scalar"
+      ],
+      "PScalarBandFull.lean:75 fullInput": [
+        "scalar"
+      ],
+      "PScalarBandFull.lean:122 equation28": [
+        "auxiliary"
+      ],
+      "PScalarBandPair.lean:172 batch": [
+        "scalar"
+      ],
+      "PScalarBandBounds.lean:21 equations28_30": [
+        "auxiliary"
+      ],
+      "PSumPassage.lean:117 sum_passage": [
+        "scalar"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 55",
+    "title": "The stronger of two bounds",
+    "statement": "4699-4711",
+    "proof": "4713-4750",
+    "review": "分步推出",
+    "hypotheses": "固定同一个 σ 和 X，宽度至多 ⌊.562n⌋。两端接触非负，即使 r=h 也按标号分别求和。",
+    "derivation": "restrictPair、restrictPairOther 和 centralMin 给出两个上界的最小值。width_both、equation29 与 equations28_30 控制 (G+d) 项及两端接触，得 2^(−n/20000) 衰减和 (30)。centralBatch、early53 只用 r 端亦足够，不叠加两个松弛量。",
+    "library": [
+      "PermExit1P3/Batch.lean:14 centralBatch",
+      "PermExit1P3/Width.lean:20 width28",
+      "PermExit1P3/Mid.lean:54 Tall.middle",
+      "PermExit1P3/Early.lean:40 early53"
+    ],
+    "supplement": [
+      "PWidth.lean:12 width_both",
+      "PScalarBand.lean:105 equation29",
+      "PScalarMin.lean:77 centralMin",
+      "PScalarBandBounds.lean:21 equations28_30",
+      "PScalarMin.lean:52 restrictPairOther",
+      "PScalarBandPair.lean:144 restrictPair",
+      "PScalarBand.lean:100 widthInput",
+      "PScalarBandPair.lean:172 batch",
+      "PScalarBand.lean:70 narrowWidth"
+    ],
+    "proof_paths": {
+      "PermExit1P3/Batch.lean:14 centralBatch": [
+        "scalar"
+      ],
+      "PermExit1P3/Width.lean:20 width28": [
+        "scalar"
+      ],
+      "PermExit1P3/Mid.lean:54 Tall.middle": [
+        "scalar"
+      ],
+      "PermExit1P3/Early.lean:40 early53": [
+        "scalar"
+      ],
+      "PWidth.lean:12 width_both": [
+        "auxiliary"
+      ],
+      "PScalarBand.lean:105 equation29": [
+        "auxiliary"
+      ],
+      "PScalarMin.lean:77 centralMin": [
+        "auxiliary"
+      ],
+      "PScalarBandBounds.lean:21 equations28_30": [
+        "auxiliary"
+      ],
+      "PScalarMin.lean:52 restrictPairOther": [
+        "auxiliary"
+      ],
+      "PScalarBandPair.lean:144 restrictPair": [
+        "scalar"
+      ],
+      "PScalarBand.lean:100 widthInput": [
+        "scalar"
+      ],
+      "PScalarBandPair.lean:172 batch": [
+        "scalar"
+      ],
+      "PScalarBand.lean:70 narrowWidth": [
+        "scalar"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 56",
+    "title": "Before relaxing the height cost",
+    "statement": "4761-4783",
+    "proof": "4785-4806",
+    "review": "分步推出",
+    "hypotheses": "同一小像子族 S₀ 与尾部 V，q_h=k_h(M)−k_h(A₁)。端点费用按标号区分，中央高度仍只收一次。",
+    "derivation": "small_ranks、small_height 和 rawHeight54 保留 D₀|S₀| 与两个端点增量。由 D₀>3n⁻⁴、8n⁻¹⁹J*≤n⁻⁵ 分拆 q_h，relaxHeight54 丢弃负项后只损失 2n⁻⁴κ̂₊。Book.splitXi 和 Direct.of_marked 得 (31)。",
+    "library": [
+      "PermExit1P3/Early.lean:77 rawHeight54",
+      "PermExit1P3/Early.lean:99 relaxHeight54",
+      "PermExit1P3/Account.lean:105 splitXi"
+    ],
+    "supplement": [
+      "PSmall.lean:22 rank_union",
+      "PSmall.lean:42 small_ranks",
+      "PSmall.lean:70 small_height",
+      "PDirect.lean:45 of_marked",
+      "PDirect.lean:139 physical"
+    ],
+    "proof_paths": {
+      "PermExit1P3/Early.lean:77 rawHeight54": [
+        "scalar"
+      ],
+      "PermExit1P3/Early.lean:99 relaxHeight54": [
+        "scalar"
+      ],
+      "PermExit1P3/Account.lean:105 splitXi": [
+        "scalar"
+      ],
+      "PSmall.lean:22 rank_union": [
+        "scalar"
+      ],
+      "PSmall.lean:42 small_ranks": [
+        "scalar"
+      ],
+      "PSmall.lean:70 small_height": [
+        "auxiliary"
+      ],
+      "PDirect.lean:45 of_marked": [
+        "scalar"
+      ],
+      "PDirect.lean:139 physical": [
+        "scalar"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 57",
+    "title": "Strict tail bound",
+    "statement": "4808-4820",
+    "proof": "4822-4837",
+    "review": "吻合",
+    "hypotheses": "同一预算中的两臂总和与宽度≤r 的 V，允许空尾部。严格系数界在充分大 n 下使用。",
+    "derivation": "normalizedGap、switchOnce 仅一次从 I_p^F(C) 作用于 P 转到 Z_{r+2}(V)。strictTail55、strict_tail 和 strict_tail_large 给 (32)。tail_rate、tail_rate_strict 控制严格小于 1/2 的系数，结合 T(V)≥d|V|/2 得预算非正。空尾部两边为零。",
+    "library": [
+      "PermExit1P3/Strict.lean:76 strictTail55",
+      "PermExit1P3/Switch.lean:34 switchOnce",
+      "PermExit1P3/Switch.lean:43 strictTail55Physical",
+      "PermExit1P3/Tail.lean:69 strictC11",
+      "PermExit1P3/Strict.lean:25 normalizedGap"
+    ],
+    "supplement": [
+      "PTail.lean:126 strict_tail",
+      "PTail.lean:136 strict_tail_large",
+      "PTailRate.lean:71 tail_rate_strict",
+      "PDirect.lean:45 of_marked",
+      "PTailRate.lean:27 tail_rate",
+      "PTailMaps.lean:127 input",
+      "PDirect.lean:139 physical"
+    ],
+    "proof_paths": {
+      "PermExit1P3/Strict.lean:76 strictTail55": [
+        "scalar"
+      ],
+      "PermExit1P3/Switch.lean:34 switchOnce": [
+        "scalar"
+      ],
+      "PermExit1P3/Switch.lean:43 strictTail55Physical": [
+        "auxiliary"
+      ],
+      "PermExit1P3/Tail.lean:69 strictC11": [
+        "scalar"
+      ],
+      "PermExit1P3/Strict.lean:25 normalizedGap": [
+        "scalar"
+      ],
+      "PTail.lean:126 strict_tail": [
+        "auxiliary"
+      ],
+      "PTail.lean:136 strict_tail_large": [
+        "auxiliary"
+      ],
+      "PTailRate.lean:71 tail_rate_strict": [
+        "auxiliary"
+      ],
+      "PDirect.lean:45 of_marked": [
+        "scalar"
+      ],
+      "PTailRate.lean:27 tail_rate": [
+        "auxiliary"
+      ],
+      "PTailMaps.lean:127 input": [
+        "scalar"
+      ],
+      "PDirect.lean:139 physical": [
+        "scalar"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 58",
+    "title": "The signed expansion over the original field",
+    "statement": "4843-4851",
+    "proof": "4853-4865",
+    "review": "分步推出",
+    "hypotheses": "特征零域任意 n≥2，任意共同行单位及任一方向。Paper1.signed_expansion 直接覆盖 n=2。",
+    "derivation": "先由 glynn_word、glynn_sum 验证初始列字，再用 twist_base、twist_target 作统一行缩放与转置，除以非零 G 和行单位之积。absorb 将权重并入一槽。主定理下界依 trim、run、scalar_lower 先删零项，r=h 时保留两个标号端点和一次高度。",
+    "library": [
+      "PermExit1/Products.lean:294 glynn",
+      "PermExit1/Products.lean:308 glynn_upper",
+      "PermExit1/F4Transform.lean:43 twist_base",
+      "PermExit1/F4Transform.lean:49 twist_target",
+      "PermExit1/F4Weight.lean:14 weight",
+      "PermExit1/Products.lean:267 glynn_word",
+      "PermExit1/Products.lean:274 glynn_sum"
+    ],
+    "supplement": [
+      "SCFrame.lean:13 signed_expansion",
+      "PConclusions.lean:18 absorb",
+      "PScalarLower.lean:27 scalar_lower",
+      "PShort.lean:16 trim",
+      "PScalarLower.lean:15 run"
+    ],
+    "proof_paths": {
+      "PermExit1/Products.lean:294 glynn": [
+        "scalar"
+      ],
+      "PermExit1/Products.lean:308 glynn_upper": [
+        "scalar"
+      ],
+      "PermExit1/F4Transform.lean:43 twist_base": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F4Transform.lean:49 twist_target": [
+        "scalar"
+      ],
+      "PermExit1/F4Weight.lean:14 weight": [
+        "scalar"
+      ],
+      "PermExit1/Products.lean:267 glynn_word": [
+        "scalar",
+        "cover",
+        "four"
+      ],
+      "PermExit1/Products.lean:274 glynn_sum": [
+        "scalar",
+        "cover",
+        "four"
+      ],
+      "SCFrame.lean:13 signed_expansion": [
+        "auxiliary"
+      ],
+      "PConclusions.lean:18 absorb": [
+        "scalar"
+      ],
+      "PScalarLower.lean:27 scalar_lower": [
+        "scalar"
+      ],
+      "PShort.lean:16 trim": [
+        "scalar"
+      ],
+      "PScalarLower.lean:15 run": [
+        "scalar"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 59",
+    "title": "A common row basis",
+    "statement": "4980-4991",
+    "proof": "4993-5051",
+    "review": "已核对",
+    "hypotheses": "n≥3，Full、Same 和 Z₁(E)=V 仅限 E。Same 比较 QF_i 的真核，Paper1.same_iff 只在 Full 下等同于比较 φ 的核。",
+    "derivation": "local_alignment 避免对子族外槽位附加非零假设。active_exists、row_iso、row_match 和 compare_read 依次取得活动行、同构、双基平方匹配与二次读数一致。Paper1.common_row 由 Alignment.vary 和平移参数证明任意参照项均有非零比较并得到单项式基。各行按列系数与 Kⁿ 识别。对齐后相等的是带槽标号的二次读数，不要求不同父项的物理输出相等。",
+    "library": [
+      "PermExit1/F4Frame.lean:75 row_basis",
+      "PermExit1/F4Frame.lean:95 row_match",
+      "PermExit1/F4Dual.lean:126 rowDual",
+      "PermExit1/F4Compare.lean:115 vary",
+      "PermExit1/F4Axis.lean:55 active_exists",
+      "PermExit1/F4Frame.lean:56 row_iso",
+      "PermExit1/F4Dual.lean:28 compare_read"
+    ],
+    "supplement": [
+      "SCFrame.lean:33 same_iff",
+      "SCFrame.lean:74 common_row"
+    ],
+    "proof_paths": {
+      "PermExit1/F4Frame.lean:75 row_basis": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F4Frame.lean:95 row_match": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F4Dual.lean:126 rowDual": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F4Compare.lean:115 vary": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F4Axis.lean:55 active_exists": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F4Frame.lean:56 row_iso": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F4Dual.lean:28 compare_read": [
+        "scalar",
+        "cover"
+      ],
+      "SCFrame.lean:33 same_iff": [
+        "auxiliary"
+      ],
+      "SCFrame.lean:74 common_row": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 60",
+    "title": "Reference parent on the current row",
+    "statement": "5053-5055",
+    "proof": "5057-5084",
+    "review": "已核对",
+    "hypotheses": "沿用引理 59 的局部假设，参考项固定，当前行异于活动行，存在非零比较参数。原库的 linesD 和 uniqueSlots 另有全局非零前提 nz。补充包的 line_local 与 recover_slots 不要求子族外非零。",
+    "derivation": "reference 以第三坐标消去非对角项，由 γ_b+γ_c=−t 得 2γ_b=−t，再得 t′(t′−t)=0。Alignment.row_sign 与 Alignment.lines 统一首行符号，全部槽的符号乘积 εⁿ 计入整项单位。Paper1.line_local 无须子族外非零条件。line_iff 对任意子族 E 恢复纯乘积形式。",
+    "library": [
+      "PermExit1/F4Matrix.lean:103 reference",
+      "PermExit1/F4Lines.lean:15 Alignment.row_sign",
+      "PermExit1/F4Lines.lean:72 linesD",
+      "PermExit1/F4Core.lean:133 uniqueSlots"
+    ],
+    "supplement": [
+      "SCFrame.lean:104 line_local",
+      "RProduct.lean:61 line_iff",
+      "RProduct.lean:29 recover_slots"
+    ],
+    "proof_paths": {
+      "PermExit1/F4Matrix.lean:103 reference": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F4Lines.lean:15 Alignment.row_sign": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F4Lines.lean:72 linesD": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F4Core.lean:133 uniqueSlots": [
+        "auxiliary"
+      ],
+      "SCFrame.lean:104 line_local": [
+        "auxiliary"
+      ],
+      "RProduct.lean:61 line_iff": [
+        "auxiliary"
+      ],
+      "RProduct.lean:29 recover_slots": [
+        "joint"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 61",
+    "title": "Vanishing increments",
+    "statement": "5184-5190",
+    "proof": "5191-5239",
+    "review": "分步推出",
+    "hypotheses": "标量等号展开 m=G，达到标量下界和相应划分的共同规模条件。初始允许所有类别，权重与各槽非零、各产品独立由最短性推出。",
+    "derivation": "shortest、support、run_of_equality 和 of_marked 依严格尾界先排除 V，继而 P₀=0 排除 X 并使总增益与 A* 消失。放松式给 q_h=0，回到未放松高度排除 S₀。Vanishes、afterVanishing 给出 R_p(D)=0、高位 v=C 及低位 v=b_h=0。中央配对使用引理 53。",
+    "library": [],
+    "supplement": [
+      "PDirect.lean:19 Vanishes",
+      "PDirect.lean:45 of_marked",
+      "PScalarLower.lean:42 run_of_equality",
+      "PDirectOrder.lean:90 afterVanishing",
+      "PScalarLower.lean:36 shortest",
+      "PScalarOrder.lean:73 support",
+      "PScalarOrder.lean:56 irredundant_of_shortest"
+    ],
+    "proof_paths": {
+      "PDirect.lean:19 Vanishes": [
+        "scalar"
+      ],
+      "PDirect.lean:45 of_marked": [
+        "scalar"
+      ],
+      "PScalarLower.lean:42 run_of_equality": [
+        "scalar"
+      ],
+      "PDirectOrder.lean:90 afterVanishing": [
+        "scalar"
+      ],
+      "PScalarLower.lean:36 shortest": [
+        "scalar"
+      ],
+      "PScalarOrder.lean:73 support": [
+        "scalar"
+      ],
+      "PScalarOrder.lean:56 irredundant_of_shortest": [
+        "scalar"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 62",
+    "title": "Simultaneous isolation",
+    "statement": "5248-5255",
+    "proof": "5256-5289",
+    "review": "分步推出",
+    "hypotheses": "沿用等号顺序。对每个高位 i 和低位 k，存在同一 t_ik 适用于所有 l=n−p 元集合及所有满足隔离要求的提升，允许 t_ik=0。",
+    "derivation": "max_read、assign_high 和 W.isolate 由 v=C、内根为零依次校正高位读数，取 A 的补集坐标。low_h、low_pass 先处理 h 再降至 h−1。scale_slice、compare_slices、exchange、W.transport 和 isolation 经同一次删除同时处理更换提升和相邻集合。",
+    "library": [
+      "PermExit1/F4Isolate.lean:118 W.isolate",
+      "PermExit1/F4Transport.lean:110 W.transport",
+      "PermExit1/F4Isolate.lean:40 max_read",
+      "PermExit1/F4Isolate.lean:65 assign_high",
+      "PermExit1/F4Low.lean:56 low_h",
+      "PermExit1/F4Low.lean:77 low_pass",
+      "PermExit1/F4Transport.lean:25 scale_slice",
+      "PermExit1/F4Transport.lean:57 compare_slices",
+      "PermExit1/F4Transport.lean:84 exchange"
+    ],
+    "supplement": [
+      "PScalarLower.lean:36 shortest",
+      "PScalarOrder.lean:73 support",
+      "PScalarOrder.lean:236 isolation"
+    ],
+    "proof_paths": {
+      "PermExit1/F4Isolate.lean:118 W.isolate": [
+        "scalar"
+      ],
+      "PermExit1/F4Transport.lean:110 W.transport": [
+        "scalar"
+      ],
+      "PermExit1/F4Isolate.lean:40 max_read": [
+        "scalar"
+      ],
+      "PermExit1/F4Isolate.lean:65 assign_high": [
+        "scalar"
+      ],
+      "PermExit1/F4Low.lean:56 low_h": [
+        "scalar"
+      ],
+      "PermExit1/F4Low.lean:77 low_pass": [
+        "scalar"
+      ],
+      "PermExit1/F4Transport.lean:25 scale_slice": [
+        "scalar"
+      ],
+      "PermExit1/F4Transport.lean:57 compare_slices": [
+        "scalar"
+      ],
+      "PermExit1/F4Transport.lean:84 exchange": [
+        "scalar"
+      ],
+      "PScalarLower.lean:36 shortest": [
+        "scalar"
+      ],
+      "PScalarOrder.lean:73 support": [
+        "scalar"
+      ],
+      "PScalarOrder.lean:236 isolation": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 63",
+    "title": "Incidence of slot lines",
+    "statement": "5298-5303",
+    "proof": "5304-5344",
+    "review": "分步推出",
+    "hypotheses": "沿用最短性、隔离及 l+1 个以内槽独立。仅在 t_ik 非零的反设下比较高低两项的 l 重乘积空间。",
+    "derivation": "equal_slice 得两空间相同。bottom_hits 取代数投影，unique_gain 和 descent 由 (n−d)(d+1−m)≤n−m 排除 m<d，W.hit 降至单点得到槽线置换。low_zero、noHigh 和 incidence 先迫使全部隔离比例 tᵢₖ=0，原展开系数 λₖ 仍然非零，再由原等式排除高位，将湮灭子等式下降至所有 j≤p。",
+    "library": [
+      "PermExit1/F4Hit.lean:136 W.hit",
+      "PermExit1/F4Exclude.lean:113 noHigh",
+      "PermExit1/F4Exclude.lean:39 equal_slice",
+      "PermExit1/F4Hit.lean:42 bottom_hits",
+      "PermExit1/F4Hit.lean:76 unique_gain",
+      "PermExit1/F4Hit.lean:92 descent",
+      "PermExit1/F4Exclude.lean:92 low_zero"
+    ],
+    "supplement": [
+      "PScalarOrder.lean:255 incidence",
+      "PDirectEquality.lean:22 complete_after"
+    ],
+    "proof_paths": {
+      "PermExit1/F4Hit.lean:136 W.hit": [
+        "scalar"
+      ],
+      "PermExit1/F4Exclude.lean:113 noHigh": [
+        "scalar"
+      ],
+      "PermExit1/F4Exclude.lean:39 equal_slice": [
+        "scalar"
+      ],
+      "PermExit1/F4Hit.lean:42 bottom_hits": [
+        "scalar"
+      ],
+      "PermExit1/F4Hit.lean:76 unique_gain": [
+        "scalar"
+      ],
+      "PermExit1/F4Hit.lean:92 descent": [
+        "scalar"
+      ],
+      "PermExit1/F4Exclude.lean:92 low_zero": [
+        "scalar"
+      ],
+      "PScalarOrder.lean:255 incidence": [
+        "scalar"
+      ],
+      "PDirectEquality.lean:22 complete_after": [
+        "scalar"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 64",
+    "title": "Equality in every order",
+    "statement": "5352-5357",
+    "proof": "5358-5373",
+    "review": "已核对",
+    "hypotheses": "沿用本节 n≥N_W、m=G 的标量恒等式、Ξ(M)=σ≥0 及引理 63 的张成结论。D 全部 Full，Z_j(D)=Z_j(M) 包含目标空间至 p。对 D 的每种顺序、每个位置、每条有标号源箭头逐项断言。",
+    "derivation": "W.everyArrow、arm_bound 与 strictArrow 用 0≤Ξ(M)≤Ξ(D)≤0 排除任何一处严格不等。doubleShadow、zeroSource 和 evenSource 在有 0→2 源时给 k₂=C₂，结合 full_read 得二次真核相同。依引理 59，在 Full 下，Same 对真核的比较等价于对标号核的比较。",
+    "library": [
+      "PermExit1/F4Order.lean:86 everyArrow",
+      "PermExit1/F4Order.lean:132 evenSource",
+      "PermExit1/F3Shadow.lean:77 doubleShadow",
+      "PermExit1/F4Budget.lean:81 arm_bound",
+      "PermExit1/F4Shadow.lean:104 strictArrow",
+      "PermExit1/F4Full.lean:81 full_read",
+      "PermExit1/F4Order.lean:56 WOrder",
+      "PermExit1/F4First.lean:89 zeroSource"
+    ],
+    "supplement": [
+      "PDirectEquality.lean:22 complete_after",
+      "PScalarOrder.lean:149 account",
+      "PScalarOrder.lean:193 assemble"
+    ],
+    "proof_paths": {
+      "PermExit1/F4Order.lean:86 everyArrow": [
+        "scalar"
+      ],
+      "PermExit1/F4Order.lean:132 evenSource": [
+        "scalar"
+      ],
+      "PermExit1/F3Shadow.lean:77 doubleShadow": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F4Budget.lean:81 arm_bound": [
+        "scalar"
+      ],
+      "PermExit1/F4Shadow.lean:104 strictArrow": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F4Full.lean:81 full_read": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F4Order.lean:56 WOrder": [
+        "scalar"
+      ],
+      "PermExit1/F4First.lean:89 zeroSource": [
+        "scalar",
+        "cover"
+      ],
+      "PDirectEquality.lean:22 complete_after": [
+        "scalar"
+      ],
+      "PScalarOrder.lean:149 account": [
+        "scalar"
+      ],
+      "PScalarOrder.lean:193 assemble": [
+        "scalar"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 65",
+    "title": "Connectivity for two odd arms",
+    "statement": "5383-5386",
+    "proof": "5387-5432",
+    "review": "已核对",
+    "hypotheses": "沿用本节 n≥N_W、m=G 的标量恒等式、Ξ(M)=σ≥0 及引理 63 的张成结论。n≡2 mod 4，D 全部 Full，一阶读数张满且二阶包含目标。两条奇臂只取一份 1→3。",
+    "derivation": "由引理 64 在任意顺序的 1→3 箭头取得 First(D,1)。extract_blocks、oneSource 取最大直和子族 B，得 |B|=n 与 k₃(B)=k₃(D)=nC₃。invertible_edges、edge_same 和 detect_cubic 沿边传递真核。no_split、cell_center、propagate 和 oddBlocks 以二值着色、矩形对角检测证明所有颜色相同。",
+    "library": [
+      "PermExit1/F4_W.lean:18 oddBlocks",
+      "PermExit1/F4Connect.lean:59 no_split",
+      "PermExit1/F4Connect.lean:98 propagate",
+      "PermExit1/F4Subset.lean:110 extract_blocks",
+      "PermExit1/F4_T.lean:17 oneSource",
+      "PermExit1/F4Edge.lean:66 invertible_edges",
+      "PermExit1/F4Edge.lean:105 edge_same",
+      "PermExit1/F4Edge.lean:95 detect_cubic",
+      "PermExit1/F4Test.lean:70 cell_center",
+      "PermExit1/F4Order.lean:56 WOrder",
+      "PermExit1/F4Order.lean:86 everyArrow"
+    ],
+    "supplement": [
+      "PDirectEquality.lean:22 complete_after",
+      "PScalarOrder.lean:149 account",
+      "PScalarOrder.lean:193 assemble"
+    ],
+    "proof_paths": {
+      "PermExit1/F4_W.lean:18 oddBlocks": [
+        "scalar"
+      ],
+      "PermExit1/F4Connect.lean:59 no_split": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F4Connect.lean:98 propagate": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F4Subset.lean:110 extract_blocks": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F4_T.lean:17 oneSource": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F4Edge.lean:66 invertible_edges": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F4Edge.lean:105 edge_same": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F4Edge.lean:95 detect_cubic": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F4Test.lean:70 cell_center": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F4Order.lean:56 WOrder": [
+        "scalar"
+      ],
+      "PermExit1/F4Order.lean:86 everyArrow": [
+        "scalar"
+      ],
+      "PDirectEquality.lean:22 complete_after": [
+        "scalar"
+      ],
+      "PScalarOrder.lean:149 account": [
+        "scalar"
+      ],
+      "PScalarOrder.lean:193 assemble": [
+        "scalar"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 66",
+    "title": "Exhaustion and coefficients",
+    "statement": "5443-5448",
+    "proof": "5449-5511",
+    "review": "分步推出",
+    "hypotheses": "已知 Line(D)、Z₂(D)=Z₂(M)、G 个有标号项独立及 Full 的精确成员测试。权重公式适用于任意允许的规范化表示，固定原产品时系数唯一。",
+    "derivation": "legal_transfer 和 line_propagation 传递同列、矩形及带 d² 的行差算子。single_support、column_slots、read_pairs、sign_vector 恢复逐槽单位和符号，line_full 与 axis 得 D=M。complete_after、select_base、weight 和 coordinates 用隔离点评值确定权重，equality、independent_weights 给出完整性和唯一性。",
+    "library": [
+      "PermExit1/F4_W.lean:29 axis",
+      "PermExit1/F4All.lean:18 legal_transfer",
+      "PermExit1/F4All.lean:67 line_propagation",
+      "PermExit1/F4Column.lean:75 single_support",
+      "PermExit1/F4Column.lean:104 column_slots",
+      "PermExit1/F4Recover.lean:70 read_pairs",
+      "PermExit1/F4Recover.lean:86 sign_vector",
+      "PermExit1/F4Exhaust.lean:34 line_full",
+      "PermExit1/F4Transform.lean:71 select_base",
+      "PermExit1/F4Weight.lean:14 weight",
+      "PermExit1/F4_W.lean:47 lines"
+    ],
+    "supplement": [
+      "PDirectEquality.lean:22 complete_after",
+      "PDirectEquality.lean:63 coordinates",
+      "PDirectEquality.lean:90 equality",
+      "PAligned.lean:23 independent_weights",
+      "RProduct.lean:80 weighted_iff"
+    ],
+    "proof_paths": {
+      "PermExit1/F4_W.lean:29 axis": [
+        "scalar"
+      ],
+      "PermExit1/F4All.lean:18 legal_transfer": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F4All.lean:67 line_propagation": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F4Column.lean:75 single_support": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F4Column.lean:104 column_slots": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F4Recover.lean:70 read_pairs": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F4Recover.lean:86 sign_vector": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F4Exhaust.lean:34 line_full": [
+        "scalar"
+      ],
+      "PermExit1/F4Transform.lean:71 select_base": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F4Weight.lean:14 weight": [
+        "scalar"
+      ],
+      "PermExit1/F4_W.lean:47 lines": [
+        "scalar"
+      ],
+      "PDirectEquality.lean:22 complete_after": [
+        "scalar"
+      ],
+      "PDirectEquality.lean:63 coordinates": [
+        "scalar"
+      ],
+      "PDirectEquality.lean:90 equality": [
+        "scalar"
+      ],
+      "PAligned.lean:23 independent_weights": [
+        "scalar"
+      ],
+      "RProduct.lean:80 weighted_iff": [
+        "joint"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 67",
+    "title": "Recovery",
+    "statement": "5552-5576",
+    "proof": "5577-5598",
+    "review": "分步推出",
+    "hypotheses": "固定一套提升，n≥3。普通域 0≤j≤n，Euler 恢复须 j<n。标记输入只用 1≤j≤n。度零非空判据在已删零的族上成立。",
+    "derivation": "chooseLift、deleteZeroT 保持原有方向。recoverOrd21 和 recoverTag21 分别给梯度恢复与求和恢复，并验证总族剩余秩为零。zeroContactT 及两个一次核引理处理边界。Adjoin.invisible 检验额外 X₁₁ⁿ 的反差。",
+    "library": [
+      "PermExit1P3C/EvalBase.lean:328 chooseLift",
+      "PermExit1P3C/EvalBase.lean:1102 recoverOrd21",
+      "PermExit1P3C/EvalBase.lean:1143 recoverTag21",
+      "PermExit1P3C/EvalBase.lean:368 deleteZeroT",
+      "PermExit1P3C/EvalBase.lean:854 kRank_ord_deg0_eq_zero",
+      "PermExit1P3C/EvalBase.lean:1031 kRank_ord_deg1_eq_zero",
+      "PermExit1P3C/EvalBase.lean:1042 kRank_marked_deg1_eq_zero",
+      "PermExit1P3C/EvalBase.lean:870 zeroContactT"
+    ],
+    "supplement": [
+      "SDAdjoin.lean:26 invisible"
+    ],
+    "proof_paths": {
+      "PermExit1P3C/EvalBase.lean:328 chooseLift": [
+        "cover"
+      ],
+      "PermExit1P3C/EvalBase.lean:1102 recoverOrd21": [
+        "cover"
+      ],
+      "PermExit1P3C/EvalBase.lean:1143 recoverTag21": [
+        "cover"
+      ],
+      "PermExit1P3C/EvalBase.lean:368 deleteZeroT": [
+        "cover"
+      ],
+      "PermExit1P3C/EvalBase.lean:854 kRank_ord_deg0_eq_zero": [
+        "cover"
+      ],
+      "PermExit1P3C/EvalBase.lean:1031 kRank_ord_deg1_eq_zero": [
+        "cover"
+      ],
+      "PermExit1P3C/EvalBase.lean:1042 kRank_marked_deg1_eq_zero": [
+        "cover"
+      ],
+      "PermExit1P3C/EvalBase.lean:870 zeroContactT": [
+        "cover"
+      ],
+      "SDAdjoin.lean:26 invisible": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 68",
+    "title": "Descent and exchange of types",
+    "statement": "5604-5611",
+    "proof": "5612-5665",
+    "review": "已核对",
+    "hypotheses": "按 §16 开头的约定删去零乘积，zeroSplitT 使用剩余各项非零的前提。固定同一子集和连续有效层。两类互换对 1≤j<n 有效，另有普通 j=0，普通顶层没有恢复断言。",
+    "derivation": "contactImage 拉回交，deleteBoards 用上下层主坐标双计数，得 j²cⱼ≤(n−j+1)²cⱼ₋₁。普通输入可下到 0，标记输入只下到 1。cRank_descent 与 RRank_ascent 归一化，cross22 和 zeroSplitT 分开正次数与零次。ordinary_top 给重复格真实覆盖与顶层零接触。",
+    "library": [
+      "PermExit1P3C/UpstreamHooks.lean:590 cRank_descent",
+      "PermExit1P3C/UpstreamHooks.lean:639 RRank_ascent",
+      "PermExit1P3C/EvalBase.lean:1253 cross22",
+      "PermExit1P3C/EvalBase.lean:1415 zeroSplitT",
+      "PermExit1P3C/RunAndGrowth.lean:1924 marked_contact",
+      "PermExit1/F3Delete.lean:87 deleteStep",
+      "PermExit1/F3Delete.lean:64 deleteBoards",
+      "PermExit1/F3Delete.lean:40 upperDelete",
+      "PermExit1/F3Delete.lean:136 contactImage"
+    ],
+    "supplement": [
+      "PRepeated.lean:108 grid",
+      "PRepeatedTop.lean:91 ordinary_top"
+    ],
+    "proof_paths": {
+      "PermExit1P3C/UpstreamHooks.lean:590 cRank_descent": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P3C/UpstreamHooks.lean:639 RRank_ascent": [
+        "cover"
+      ],
+      "PermExit1P3C/EvalBase.lean:1253 cross22": [
+        "cover"
+      ],
+      "PermExit1P3C/EvalBase.lean:1415 zeroSplitT": [
+        "cover"
+      ],
+      "PermExit1P3C/RunAndGrowth.lean:1924 marked_contact": [
+        "cover"
+      ],
+      "PermExit1/F3Delete.lean:87 deleteStep": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Delete.lean:64 deleteBoards": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Delete.lean:40 upperDelete": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Delete.lean:136 contactImage": [
+        "scalar",
+        "cover"
+      ],
+      "PRepeated.lean:108 grid": [
+        "auxiliary"
+      ],
+      "PRepeatedTop.lean:91 ordinary_top": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Example 6",
+    "title": "Why the endpoints move when \\(4\\mid n\\)",
+    "statement": "5673-5679",
+    "proof": "5673-5679",
+    "review": "吻合",
+    "hypotheses": "n=8 的算术示例不使用大阶下界。普遍的中点障碍假设 n≥4 且 4∣n。",
+    "derivation": "endpoints_eight 检查两张源表 {1}、{1,3} 和共同端点维数 56，得到 128。even_midpoint_invalid 验偶中点会引入零层，实际标记臂排除了该层。",
+    "library": [],
+    "supplement": [
+      "PExamples.lean:88 endpoints_eight",
+      "PExamples.lean:96 even_midpoint_invalid"
+    ],
+    "proof_paths": {
+      "PExamples.lean:88 endpoints_eight": [
+        "auxiliary"
+      ],
+      "PExamples.lean:96 even_midpoint_invalid": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 69",
+    "title": "One height",
+    "statement": "5719-5733",
+    "proof": "5734-5756",
+    "review": "分步推出",
+    "hypotheses": "给定非零族及同一提升，两端互补。任取子集 X，不要求宽度或排序条件，重合端点只计一次高度。",
+    "derivation": "unweightedPairOn_eval 与 cross23_24 算配对、非负性和全族恒等式。central 以补集限制配对推出任意 X 的局部不等式，central_of_cover 将该命题接到真实覆盖。",
+    "library": [
+      "PermExit1P3C/RunAndGrowth.lean:853 unweightedPairOn_eval",
+      "PermExit1P3C/RunAndGrowth.lean:882 cross23_24"
+    ],
+    "supplement": [
+      "PCentral.lean:205 central_of_cover"
+    ],
+    "proof_paths": {
+      "PermExit1P3C/RunAndGrowth.lean:853 unweightedPairOn_eval": [
+        "cover"
+      ],
+      "PermExit1P3C/RunAndGrowth.lean:882 cross23_24": [
+        "cover"
+      ],
+      "PCentral.lean:205 central_of_cover": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 70",
+    "title": "Two complete inverse images",
+    "statement": "5811-5813",
+    "proof": "5818-5926",
+    "review": "分步推出",
+    "hypotheses": "同一分组及前驱，父项在 H 内。入口按两臂分别对齐，同阶也保留两项。B≥n^(−1/8) 进入粗分支，其余含 B=0 进入细分支。",
+    "derivation": "step 分别用内外根完整逆像，positionT 望远镜化得入口损失和两根平均，逐臂每项 ≤100n²P。gaps25 加总得 200n² 和 exp(−8√n) 界。",
+    "library": [
+      "PermExit1P3C/RunAndGrowth.lean:1257 positionT",
+      "PermExit1P3C/RunAndGrowth.lean:2727 gaps25",
+      "PermExit1/MergeStep.lean:24 step",
+      "PermExit1/MergeMark.lean:105 hooks"
+    ],
+    "supplement": [],
+    "proof_paths": {
+      "PermExit1P3C/RunAndGrowth.lean:1257 positionT": [
+        "cover"
+      ],
+      "PermExit1P3C/RunAndGrowth.lean:2727 gaps25": [
+        "cover"
+      ],
+      "PermExit1/MergeStep.lean:24 step": [
+        "cover"
+      ],
+      "PermExit1/MergeMark.lean:105 hooks": [
+        "cover"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 71",
+    "title": "Ordered projection",
+    "statement": "5939-5955",
+    "proof": "5956-5976",
+    "review": "分步推出",
+    "hypotheses": "固定臂，严格 v>C_p/2 才为高位，E 的定义域先消掉 D₁。ν 取真实商，投影的像是实际可读像的全原像。",
+    "derivation": "highProjectionT 在原排序构造投影和提升，算高坐标联合秩、投影核及误差。先投影到所有高位，再按原序消低位，最后为 q。放宽还用 Jstar_le_pow4 和 C_p≤d。",
+    "library": [
+      "PermExit1P3C/RunAndGrowth.lean:2232 highProjectionT",
+      "PermExit1P3C/RunAndGrowth.lean:2727 gaps25",
+      "PermExit1P3C/Core.lean:1201 Jstar_le_pow4",
+      "PermExit1/MergeHigh.lean:160 error_le"
+    ],
+    "supplement": [],
+    "proof_paths": {
+      "PermExit1P3C/RunAndGrowth.lean:2232 highProjectionT": [
+        "cover"
+      ],
+      "PermExit1P3C/RunAndGrowth.lean:2727 gaps25": [
+        "cover"
+      ],
+      "PermExit1P3C/Core.lean:1201 Jstar_le_pow4": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/MergeHigh.lean:160 error_le": [
+        "scalar",
+        "cover"
+      ]
+    }
+  },
+  {
+    "item": "Example 7",
+    "title": "Interleaved high and low positions",
+    "statement": "5978-6009",
+    "proof": "5978-6009",
+    "review": "分步推出",
+    "hypotheses": "n=10 的实物前六项，按零起行优先编号，三阶输入。高低分类和核维数针对这一前缀的指定投影。",
+    "derivation": "cancel 与 extension 允许接重复格覆盖。measured 验两列增量及先看高位时的 120、116、120。joint_rank 得 356，kernel_four 与 exists_projection 给 360−356=4。前缀逐项的 10 不能代替核维数。",
+    "library": [],
+    "supplement": [
+      "PTen.lean:55 product",
+      "PTen.lean:66 zero_iff",
+      "PTenRead.lean:71 tuple_rank",
+      "PSix.lean:42 marked_tuple",
+      "PSix.lean:61 cancel",
+      "PSix.lean:66 extension",
+      "PSix.lean:70 measured",
+      "PInterleave.lean:68 order_loss",
+      "PTripleRank.lean:108 joint_rank",
+      "PTripleRank.lean:114 kernel_four",
+      "PTripleRank.lean:124 exists_projection"
+    ],
+    "proof_paths": {
+      "PTen.lean:55 product": [
+        "auxiliary"
+      ],
+      "PTen.lean:66 zero_iff": [
+        "auxiliary"
+      ],
+      "PTenRead.lean:71 tuple_rank": [
+        "auxiliary"
+      ],
+      "PSix.lean:42 marked_tuple": [
+        "auxiliary"
+      ],
+      "PSix.lean:61 cancel": [
+        "auxiliary"
+      ],
+      "PSix.lean:66 extension": [
+        "auxiliary"
+      ],
+      "PSix.lean:70 measured": [
+        "auxiliary"
+      ],
+      "PInterleave.lean:68 order_loss": [
+        "auxiliary"
+      ],
+      "PTripleRank.lean:108 joint_rank": [
+        "auxiliary"
+      ],
+      "PTripleRank.lean:114 kernel_four": [
+        "auxiliary"
+      ],
+      "PTripleRank.lean:124 exists_projection": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 72",
+    "title": "Physical labels",
+    "statement": "6016-6026",
+    "proof": "6033-6067",
+    "review": "分步推出",
+    "hypotheses": "高位的非满父项、槽非零、p≥5、p+5≤n。强见证判据是 dim Φ_ip>.99C_p，适用于所有核方向及物理二次式。",
+    "derivation": "先从二次像下降并延拓，再统一验证所有三次关系。markDescend 给导数误差包含。physical_labels 与 labels_for_run 保留整像判据，后续合并可在增量不足时丢弃见证。",
+    "library": [
+      "PermExit1/F3Witness.lean:50 witness",
+      "PermExit1/F3Mark.lean:94 markDescend",
+      "PermExit1/MergeMark.lean:27 witnesses",
+      "PermExit1/MergeHigh.lean:160 error_le"
+    ],
+    "supplement": [
+      "PLabels.lean:36 physical_labels",
+      "PLabels.lean:83 projected_labels",
+      "PLabels.lean:112 labels_for_run"
+    ],
+    "proof_paths": {
+      "PermExit1/F3Witness.lean:50 witness": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Mark.lean:94 markDescend": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/MergeMark.lean:27 witnesses": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/MergeHigh.lean:160 error_le": [
+        "scalar",
+        "cover"
+      ],
+      "PLabels.lean:36 physical_labels": [
+        "auxiliary"
+      ],
+      "PLabels.lean:83 projected_labels": [
+        "auxiliary"
+      ],
+      "PLabels.lean:112 labels_for_run": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 73",
+    "title": "One board and successive quotients",
+    "statement": "6069-6071",
+    "proof": "6079-6166",
+    "review": "分步推出",
+    "hypotheses": "同一投影、同一前驱和同一块子板。按 v>.99C_p 使用见证，因 v≤H≤dim Φ 可以调用引理 72。",
+    "derivation": "boardBound 与 jointBound 在实际商中计算。target_split、kernel_identity 和 exact_quotient 验 S†、核与余维等式。witnessSave 及 priorSave 在同一核中取较大节省，再由 rankKept、mark 和 gaps25 推出两道剩余秩界。先恢复 Y′，再选单板测试。各高位的 v−b 是非负接触增量，交错时仅对高位求和仍不超过整个前缀后的剩余秩。",
+    "library": [
+      "PermExit1/MergeTri.lean:122 witnessSave",
+      "PermExit1/MergeTri.lean:143 priorSave",
+      "PermExit1/MergeTri.lean:180 rankKept",
+      "PermExit1/MergeJoint.lean:133 boardBound",
+      "PermExit1/MergeJoint.lean:63 jointBound",
+      "PermExit1/MergeMark.lean:52 mark",
+      "PermExit1P3C/RunAndGrowth.lean:2727 gaps25",
+      "PermExit1/F3Pivots.lean:145 boardAverage",
+      "PermExit1/F3Pivots.lean:85 boardPivots",
+      "PermExit1/F3Pivots.lean:112 boardDetect"
+    ],
+    "supplement": [
+      "SDQuotient.lean:23 target_split",
+      "SDQuotient.lean:39 kernel_identity",
+      "SDQuotient.lean:70 exact_quotient"
+    ],
+    "proof_paths": {
+      "PermExit1/MergeTri.lean:122 witnessSave": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/MergeTri.lean:143 priorSave": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/MergeTri.lean:180 rankKept": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/MergeJoint.lean:133 boardBound": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/MergeJoint.lean:63 jointBound": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/MergeMark.lean:52 mark": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P3C/RunAndGrowth.lean:2727 gaps25": [
+        "cover"
+      ],
+      "PermExit1/F3Pivots.lean:145 boardAverage": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Pivots.lean:85 boardPivots": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F3Pivots.lean:112 boardDetect": [
+        "scalar",
+        "cover"
+      ],
+      "SDQuotient.lean:23 target_split": [
+        "auxiliary"
+      ],
+      "SDQuotient.lean:39 kernel_identity": [
+        "auxiliary"
+      ],
+      "SDQuotient.lean:70 exact_quotient": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 74",
+    "title": "The early and late ranges",
+    "statement": "6199-6205",
+    "proof": "6206-6227",
+    "review": "吻合",
+    "hypotheses": "两条臂用各自对齐的切点。D_early 只对 D 的诱导次序求和，D_start 在全序读 H 的入口差。",
+    "derivation": "telescope26 先在孤立 D 上求早段，再在 X 之后求晚段。Xi_D1_bound 保留 X 的端点扣除、βR/d 和负的 D_early。early27 之后才合并 H。",
+    "library": [
+      "PermExit1P3C/Assembly.lean:610 Xi_D1_bound",
+      "PermExit1P3C/Assembly.lean:1222 early27",
+      "PermExit1P3C/Assembly.lean:457 telescope26"
+    ],
+    "supplement": [],
+    "proof_paths": {
+      "PermExit1P3C/Assembly.lean:610 Xi_D1_bound": [
+        "cover"
+      ],
+      "PermExit1P3C/Assembly.lean:1222 early27": [
+        "cover"
+      ],
+      "PermExit1P3C/Assembly.lean:457 telescope26": [
+        "cover"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 75",
+    "title": "Length inequality",
+    "statement": "6229-6238",
+    "proof": "6245-6331",
+    "review": "分步推出",
+    "hypotheses": "固定同一次覆盖和顺序，充分大 n。五类为 X、D、H、S₀、V。κ 是 V 的末端核增量。",
+    "derivation": "CrossEntropy 与 early27 控制 β 和 η。窄带收 S₀，尾部按互换后固定集合下降。budget28 中 D_early、D_start、E_tr/2、|S₀|/2、|V|/4 及两臂 κ 只计一次。再用 lowerT 排除等号时删项。",
+    "library": [
+      "PermExit1P3C/Assembly.lean:1824 budget28",
+      "PermExit1P3C/Assembly.lean:3003 lowerT",
+      "PermExit1/MergeMark.lean:105 hooks",
+      "PermExit1P3C/NumericT.lean:680 CrossEntropy",
+      "PermExit1P3C/NumericT.lean:1275 mkCrossEntropy",
+      "PermExit1P3C/NumericT.lean:1729 eventually_CrossEntropy",
+      "PermExit1P3C/Assembly.lean:1222 early27"
+    ],
+    "supplement": [],
+    "proof_paths": {
+      "PermExit1P3C/Assembly.lean:1824 budget28": [
+        "cover"
+      ],
+      "PermExit1P3C/Assembly.lean:3003 lowerT": [
+        "cover"
+      ],
+      "PermExit1/MergeMark.lean:105 hooks": [
+        "cover"
+      ],
+      "PermExit1P3C/NumericT.lean:680 CrossEntropy": [
+        "cover"
+      ],
+      "PermExit1P3C/NumericT.lean:1275 mkCrossEntropy": [
+        "cover"
+      ],
+      "PermExit1P3C/NumericT.lean:1729 eventually_CrossEntropy": [
+        "cover"
+      ],
+      "PermExit1P3C/Assembly.lean:1222 early27": [
+        "cover"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 76",
+    "title": "Equality data",
+    "statement": "6347-6353",
+    "proof": "6354-6369",
+    "review": "分步推出",
+    "hypotheses": "m=G，在任意实际运行的同一 D、H 上。First 涵盖 D 的每个排列，不能只对某一个排序取等。",
+    "derivation": "equality_data 显式给出 D 恰为 Full 类、D 与 H 不交且并为全族、三个空类和三项消失。用 gaps25、重排 D 的独立运行和 D_start 归零，分别得普通剩余为零、First 和入口秩相等。",
+    "library": [
+      "PermExit1P3C/Assembly.lean:1824 budget28",
+      "PermExit1P3C/Assembly.lean:3076 handoffT",
+      "PermExit1/MergeUnweighted.lean:40 covered",
+      "PermExit1P3C/RunAndGrowth.lean:2727 gaps25"
+    ],
+    "supplement": [
+      "SDEquality.lean:16 equality_data"
+    ],
+    "proof_paths": {
+      "PermExit1P3C/Assembly.lean:1824 budget28": [
+        "cover"
+      ],
+      "PermExit1P3C/Assembly.lean:3076 handoffT": [
+        "cover"
+      ],
+      "PermExit1/MergeUnweighted.lean:40 covered": [
+        "cover"
+      ],
+      "PermExit1P3C/RunAndGrowth.lean:2727 gaps25": [
+        "cover"
+      ],
+      "SDEquality.lean:16 equality_data": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 77",
+    "title": "Transfer of blocks",
+    "statement": "6371-6382",
+    "proof": "6389-6415",
+    "review": "分步推出",
+    "hypotheses": "Full(E) 与所有顺序的 First(E,j)，1≤j≤n−2。任意极大直和子族，两个输入域分别是全部算子与目标湮灭子。",
+    "derivation": "readings_both 验两域各自的满读数与核，transfer_of_blocks 给非零边双射、真实二次核相同及连通分量直和。反向包含由满性给等余维，component_same 沿边传播。",
+    "library": [
+      "PermExit1/F4Subset.lean:110 extract_blocks",
+      "PermExit1/F4Edge.lean:66 invertible_edges",
+      "PermExit1/F4Edge.lean:105 edge_same",
+      "PermExit1/F4_T.lean:17 oneSource",
+      "PermExit1/F4Connect.lean:22 block_decomp"
+    ],
+    "supplement": [
+      "PBlocksRead.lean:95 readings_both",
+      "PBlocks.lean:130 transfer_of_blocks",
+      "PBlocks.lean:147 component_same"
+    ],
+    "proof_paths": {
+      "PermExit1/F4Subset.lean:110 extract_blocks": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F4Edge.lean:66 invertible_edges": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F4Edge.lean:105 edge_same": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F4_T.lean:17 oneSource": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F4Connect.lean:22 block_decomp": [
+        "scalar",
+        "cover"
+      ],
+      "PBlocksRead.lean:95 readings_both": [
+        "auxiliary"
+      ],
+      "PBlocks.lean:130 transfer_of_blocks": [
+        "auxiliary"
+      ],
+      "PBlocks.lean:147 component_same": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 78",
+    "title": "Integrability of component projections",
+    "statement": "6417-6425",
+    "proof": "6431-6471",
+    "review": "分步推出",
+    "hypotheses": "有限分组，1≤j≤n−2，j 层组间直和，j 与 j+1 层都含目标。只有最后推广到第一导数时才要求原族有覆盖。",
+    "derivation": "project_scalar 通过伴随与上层包含给闭合性。prolong_d 与 quad_lift 用欧拉公式维持闭合和二次消灭，integrate 降至输入度零。integrable_cover 和 active_covers 在同一唯一组上给出覆盖。",
+    "library": [
+      "PermExit1/F4Integral.lean:82 integrate",
+      "PermExit1/F4Project.lean:114 project_sum",
+      "PermExit1/F4Project.lean:149 integrable",
+      "PermExit1/F4Project.lean:66 project_scalar",
+      "PermExit1/F4Integral.lean:21 prolong_d",
+      "PermExit1/F4Integral.lean:44 quad_lift"
+    ],
+    "supplement": [
+      "PIntegrable.lean:70 active_covers",
+      "PIntegrable.lean:120 integrable_cover"
+    ],
+    "proof_paths": {
+      "PermExit1/F4Integral.lean:82 integrate": [
+        "auxiliary"
+      ],
+      "PermExit1/F4Project.lean:114 project_sum": [
+        "auxiliary"
+      ],
+      "PermExit1/F4Project.lean:149 integrable": [
+        "auxiliary"
+      ],
+      "PermExit1/F4Project.lean:66 project_scalar": [
+        "auxiliary"
+      ],
+      "PermExit1/F4Integral.lean:21 prolong_d": [
+        "auxiliary"
+      ],
+      "PermExit1/F4Integral.lean:44 quad_lift": [
+        "auxiliary"
+      ],
+      "PIntegrable.lean:70 active_covers": [
+        "auxiliary"
+      ],
+      "PIntegrable.lean:120 integrable_cover": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 79",
+    "title": "Parity alternatives",
+    "statement": "6473-6477",
+    "proof": "6478-6503",
+    "review": "分步推出",
+    "hypotheses": "删零族、Full(D)、2≤p₀=ℓ₀−2≤n−2，普通满接触和首步等号，不使用入口等号。",
+    "derivation": "commonKernel 在偶端点调用 zeroSource。奇端点由 oneSource 构造 n 个块，用 no_split 和 cell_center 在二着色中逐格测试，propagate 传递核相等。",
+    "library": [
+      "PermExit1/F4_T.lean:32 commonKernel",
+      "PermExit1/F3Shadow.lean:77 doubleShadow",
+      "PermExit1/F4Ranks.lean:106 contact",
+      "PermExit1/F4Connect.lean:59 no_split",
+      "PermExit1/F4Connect.lean:98 propagate",
+      "PermExit1/F4Test.lean:70 cell_center",
+      "PermExit1/F4_T.lean:17 oneSource"
+    ],
+    "supplement": [],
+    "proof_paths": {
+      "PermExit1/F4_T.lean:32 commonKernel": [
+        "cover"
+      ],
+      "PermExit1/F3Shadow.lean:77 doubleShadow": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F4Ranks.lean:106 contact": [
+        "cover"
+      ],
+      "PermExit1/F4Connect.lean:59 no_split": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F4Connect.lean:98 propagate": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F4Test.lean:70 cell_center": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F4_T.lean:17 oneSource": [
+        "scalar",
+        "cover"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 80",
+    "title": "Propagation to the whole family",
+    "statement": "6512-6514",
+    "proof": "6515-6565",
+    "review": "分步推出",
+    "hypotheses": "给定大阶的等长一阶覆盖，普通入口 2≤s₀≤p₀<n。要传递全部二次湮灭关系，包括 J 之外者。",
+    "derivation": "allLines 先下降再用入口秩相等。legal_transfer 以同一 d 传递三组方程。single_support 排除同列占用，sign_vector 保留行单位恢复符号。complete 用同一 n 的短覆盖不可能性排除重复符号。",
+    "library": [
+      "PermExit1/F4All.lean:94 allLines",
+      "PermExit1/F4Complete.lean:45 complete",
+      "PermExit1/MergeUnweighted.lean:40 covered",
+      "PermExit1/F4All.lean:18 legal_transfer",
+      "PermExit1/F4Recover.lean:86 sign_vector",
+      "PermExit1/F4Column.lean:75 single_support"
+    ],
+    "supplement": [],
+    "proof_paths": {
+      "PermExit1/F4All.lean:94 allLines": [
+        "cover"
+      ],
+      "PermExit1/F4Complete.lean:45 complete": [
+        "cover"
+      ],
+      "PermExit1/MergeUnweighted.lean:40 covered": [
+        "cover"
+      ],
+      "PermExit1/F4All.lean:18 legal_transfer": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F4Recover.lean:86 sign_vector": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1/F4Column.lean:75 single_support": [
+        "scalar",
+        "cover"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 81",
+    "title": "Diagonal actions",
+    "statement": "6577-6583",
+    "proof": "6584-6598",
+    "review": "分步推出",
+    "hypotheses": "n≥3，特征零，符号族完整。行恒等式在归一化坐标下对所有行势 u 成立。构造关系才限制 ∑u=0。外直和取实际对角作用像，原族各项可独立乘单位。",
+    "derivation": "rowAct_at、row_inj、param 识别每个 Y 的零和行参数。row_relation 将行作用用于 Glynn 公式。witness_inj 和 embed_inj 依次给下界及核包含。diagonal_lower 由 normalFrame 传回原族，得各项维数 n−1 和 n−1≤δ≤Δ。依赖图排除了 upper、dimensions、torus 和 tangent。",
+    "library": [
+      "PermExit1/F4Images.lean:105 ker_sumY",
+      "PermExit1/F4_Chi.lean:46 witness_inj",
+      "PermExit1/F4_Chi.lean:32 embed_inj",
+      "PermExit1/F4Row.lean:96 param",
+      "PermExit1/F4Row.lean:107 row_relation",
+      "PermExit1/F4Normalize.lean:42 normalFrame",
+      "PermExit1/F4_Chi.lean:16 dim_zeroSum",
+      "PermExit1/F4Row.lean:70 rowAct_at",
+      "PermExit1/F4Row.lean:81 row_inj"
+    ],
+    "supplement": [
+      "LDiagonal.lean:16 diagonal_lower"
+    ],
+    "proof_paths": {
+      "PermExit1/F4Images.lean:105 ker_sumY": [
+        "auxiliary"
+      ],
+      "PermExit1/F4_Chi.lean:46 witness_inj": [
+        "cover"
+      ],
+      "PermExit1/F4_Chi.lean:32 embed_inj": [
+        "cover"
+      ],
+      "PermExit1/F4Row.lean:96 param": [
+        "cover"
+      ],
+      "PermExit1/F4Row.lean:107 row_relation": [
+        "cover"
+      ],
+      "PermExit1/F4Normalize.lean:42 normalFrame": [
+        "cover"
+      ],
+      "PermExit1/F4_Chi.lean:16 dim_zeroSum": [
+        "cover"
+      ],
+      "PermExit1/F4Row.lean:70 rowAct_at": [
+        "cover"
+      ],
+      "PermExit1/F4Row.lean:81 row_inj": [
+        "cover"
+      ],
+      "LDiagonal.lean:16 diagonal_lower": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 82",
+    "title": "Tangent relations",
+    "statement": "6600-6604",
+    "proof": "6610-6675",
+    "review": "已核对",
+    "hypotheses": "n≥3 的完整族。规范式的替换允许使用全部单元，第一行限制只作用于各自列。权 γ_s 只用于换坐标。",
+    "derivation": "normalized_exists、normalized_unique 给出式 (49)。pair_constant、off_zero、gap_const 和 gap_column 作双列读数。rigidity 确定共同行势，probe 与 upper 给切核上界，结合对角关系下界及 normalFrame 回到原族。all_relations 给出两类实际关系之间的自然双射。tangent_dimensions 依次使用 diagonal_lower、独立的 upper、all_relations 与 joint 的秩零化度等式，给出 Δ=δ=n−1、包含双射和联合像维数 (G−1)(n−1)。",
+    "library": [
+      "PermExit1/F4_Chi.lean:142 tangent",
+      "PermExit1/F4Images.lean:99 ker_sumT",
+      "PermExit1/F4Images.lean:105 ker_sumY",
+      "PermExit1/F4_Chi.lean:46 witness_inj",
+      "PermExit1/F4_Chi.lean:32 embed_inj",
+      "PermExit1/F4_Chi.lean:97 dimensions",
+      "PermExit1/F4_Chi.lean:68 upper",
+      "PermExit1/F4_Chi.lean:52 probe",
+      "PermExit1/F4Normalize.lean:42 normalFrame",
+      "PermExit1/F4Common.lean:60 gap_column",
+      "PermExit1/F4Common.lean:37 gap_const",
+      "PermExit1/F4Pair.lean:80 pair_constant",
+      "PermExit1/F4Off.lean:41 off_zero",
+      "PermExit1/F4Coords.lean:51 rigidity",
+      "PermExit1/F4_Chi.lean:123 torus",
+      "PermExit1/F4_Chi.lean:109 joint"
+    ],
+    "supplement": [
+      "SDTangent.lean:71 normalized_exists",
+      "SDTangent.lean:32 normalized_unique",
+      "RProduct.lean:104 all_relations",
+      "LDiagonal.lean:16 diagonal_lower",
+      "LDiagonal.lean:29 tangent_dimensions"
+    ],
+    "proof_paths": {
+      "PermExit1/F4_Chi.lean:142 tangent": [
+        "cover"
+      ],
+      "PermExit1/F4Images.lean:99 ker_sumT": [
+        "cover"
+      ],
+      "PermExit1/F4Images.lean:105 ker_sumY": [
+        "auxiliary"
+      ],
+      "PermExit1/F4_Chi.lean:46 witness_inj": [
+        "cover"
+      ],
+      "PermExit1/F4_Chi.lean:32 embed_inj": [
+        "cover"
+      ],
+      "PermExit1/F4_Chi.lean:97 dimensions": [
+        "cover"
+      ],
+      "PermExit1/F4_Chi.lean:68 upper": [
+        "cover"
+      ],
+      "PermExit1/F4_Chi.lean:52 probe": [
+        "cover"
+      ],
+      "PermExit1/F4Normalize.lean:42 normalFrame": [
+        "cover"
+      ],
+      "PermExit1/F4Common.lean:60 gap_column": [
+        "cover"
+      ],
+      "PermExit1/F4Common.lean:37 gap_const": [
+        "cover"
+      ],
+      "PermExit1/F4Pair.lean:80 pair_constant": [
+        "cover"
+      ],
+      "PermExit1/F4Off.lean:41 off_zero": [
+        "cover"
+      ],
+      "PermExit1/F4Coords.lean:51 rigidity": [
+        "cover"
+      ],
+      "PermExit1/F4_Chi.lean:123 torus": [
+        "cover"
+      ],
+      "PermExit1/F4_Chi.lean:109 joint": [
+        "cover"
+      ],
+      "SDTangent.lean:71 normalized_exists": [
+        "auxiliary"
+      ],
+      "SDTangent.lean:32 normalized_unique": [
+        "auxiliary"
+      ],
+      "RProduct.lean:104 all_relations": [
+        "joint"
+      ],
+      "LDiagonal.lean:16 diagonal_lower": [
+        "auxiliary"
+      ],
+      "LDiagonal.lean:29 tangent_dimensions": [
+        "auxiliary"
+      ]
+    }
+  },
+  {
+    "item": "17(4)",
+    "title": "Minimum size of a second-derivative cover at order four",
+    "statement": "6789-6818",
+    "proof": "6789-6818",
+    "review": "已核对",
+    "hypotheses": "任意特征零域，n=4，m 个任意四槽乘积，可混合、重复、相关或含零槽。所有有序坐标对包括重复坐标。目标是二阶导空间包含。",
+    "derivation": "second_eq 先把有序坐标对写为二次符号，再对符号 q 用 2q=∑ξ_g∂q/∂ξ_g。这里求导对象是算子符号，作用对象才是四次多项式。upper_by_deletion 删一个符号。perm_four_dim=36，单项至多六维。saturation_each 强迫每项导数像等于二槽子积空间，saturation 取非零子积，其一阶秩≤2 与 perm_four_rank≥4 矛盾。exact_seven_raw 以 IsLeast 合并上下界。",
+    "library": [],
+    "supplement": [
+      "PBoard.lean:30 second_eq",
+      "PBoard.lean:60 perm_four_dim",
+      "PBoard.lean:79 perm_four_rank",
+      "PProducts.lean:33 term_second_le",
+      "PProducts.lean:46 pairSpan_bound",
+      "PProducts.lean:70 saturation_each",
+      "PProducts.lean:97 saturation",
+      "PExact.lean:14 lower",
+      "PDeletion.lean:163 upper_by_deletion",
+      "PExact.lean:22 exact_seven",
+      "PExact.lean:31 exact_seven_raw",
+      "PUpper.lean:80 upper",
+      "PCore.lean:13 D2",
+      "PCore.lean:16 Cover",
+      "PBoard.lean:65 polar_rank",
+      "PDeletion.lean:146 deletion_cover"
+    ],
+    "proof_paths": {
+      "PBoard.lean:30 second_eq": [
+        "four"
+      ],
+      "PBoard.lean:60 perm_four_dim": [
+        "four"
+      ],
+      "PBoard.lean:79 perm_four_rank": [
+        "four"
+      ],
+      "PProducts.lean:33 term_second_le": [
+        "four"
+      ],
+      "PProducts.lean:46 pairSpan_bound": [
+        "four"
+      ],
+      "PProducts.lean:70 saturation_each": [
+        "four"
+      ],
+      "PProducts.lean:97 saturation": [
+        "four"
+      ],
+      "PExact.lean:14 lower": [
+        "four"
+      ],
+      "PDeletion.lean:163 upper_by_deletion": [
+        "four"
+      ],
+      "PExact.lean:22 exact_seven": [
+        "four"
+      ],
+      "PExact.lean:31 exact_seven_raw": [
+        "four"
+      ],
+      "PUpper.lean:80 upper": [
+        "auxiliary"
+      ],
+      "PCore.lean:13 D2": [
+        "four"
+      ],
+      "PCore.lean:16 Cover": [
+        "four"
+      ],
+      "PBoard.lean:65 polar_rank": [
+        "four"
+      ],
+      "PDeletion.lean:146 deletion_cover": [
+        "four"
+      ]
+    }
+  },
+  {
+    "item": "Lemma 83",
+    "title": "Schatten Hölder and triangle inequalities",
+    "statement": "7082-7102",
+    "proof": "7104-7165",
+    "review": "分步推出",
+    "hypotheses": "d≥1 的复方阵，矩阶 r>0。范数指数在 [1,∞]，投影自伴幂等。零投影与 l=1 单独说明。",
+    "derivation": "horn 用限制体积，powers 对正值前缀分部求和。matrix_holder、matrix_mixed 接有限和无穷端点。diagonal_lp 用左右读数和 Bessel，bounds 用实际总质量 W 作加权幂估计，zeroProjection 验零投影。",
+    "library": [
+      "PermExit1P1/PairHolder.lean:42 pairHolder",
+      "PermExit1P1/FourthMass.lean:34 oneHolder",
+      "PermExit1P1/ProjectionOp.lean:29 projectedOperator",
+      "PermExit1P1/SchattenFrame.lean:23 schattenDown"
+    ],
+    "supplement": [
+      "PHorn.lean:45 horn",
+      "PLogMajor.lean:32 powers",
+      "PSchatten.lean:28 matrix_moment",
+      "PSchatten.lean:37 matrix_holder",
+      "PSchatten.lean:44 matrix_mixed",
+      "PTriangle.lean:41 diagonal_lp",
+      "PSchatten.lean:55 matrix_triangle",
+      "PProjected.lean:40 bounds",
+      "PProjected.lean:78 zeroProjection"
+    ],
+    "proof_paths": {
+      "PermExit1P1/PairHolder.lean:42 pairHolder": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/FourthMass.lean:34 oneHolder": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/ProjectionOp.lean:29 projectedOperator": [
+        "scalar",
+        "cover"
+      ],
+      "PermExit1P1/SchattenFrame.lean:23 schattenDown": [
+        "scalar",
+        "cover"
+      ],
+      "PHorn.lean:45 horn": [
+        "auxiliary"
+      ],
+      "PLogMajor.lean:32 powers": [
+        "auxiliary"
+      ],
+      "PSchatten.lean:28 matrix_moment": [
+        "auxiliary"
+      ],
+      "PSchatten.lean:37 matrix_holder": [
+        "auxiliary"
+      ],
+      "PSchatten.lean:44 matrix_mixed": [
+        "auxiliary"
+      ],
+      "PTriangle.lean:41 diagonal_lp": [
+        "auxiliary"
+      ],
+      "PSchatten.lean:55 matrix_triangle": [
+        "auxiliary"
+      ],
+      "PProjected.lean:40 bounds": [
+        "auxiliary"
+      ],
+      "PProjected.lean:78 zeroProjection": [
+        "auxiliary"
+      ]
+    }
+  }
+]

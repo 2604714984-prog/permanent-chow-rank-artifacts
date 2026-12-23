@@ -12,7 +12,7 @@ Every Lean 4 repository in `lean4/` compiles with `0` `sorry`, `0` custom axioms
 |---|---|---|---|---|
 | **Prior** | *The ordinary Chow rank of the permanent in orders three through ten* | [`hexagon:2611.01338v2`](https://hexagonmath.org/2611.01338) | None (self-contained proofs) | `scripts/paper_prior_p3_p10/verify_prior_p3_p10.py` |
 | **Paper 0** | *The Chow Rank of the Permanent: Barriers, Border Ranks, and Asymptotic Rigidity* (Expository Overview) | [`hexagon:2612.03766`](https://hexagonmath.org/2612.03766) (`v2` indexes all 10 companion works) | — (roadmap & verification ledger for the series) | — |
-| **Paper 1** | *The Chow Rank of the Permanent and Rigidity of First-Derivative Covers in Large Orders* | [`hexagon:2612.02828`](https://hexagonmath.org/2612.02828) (`v6`, 78 pp; revised 22 Dec 2026) | [`lean4/paper1_large_n_flagship/`](lean4/paper1_large_n_flagship/README.md) (`664` frozen files; **end-to-end for all three main theorems: Theorems 1–3 = `Main_M` / `Main_W` / `Main_T`**, `15,345/15,345` replay) | — |
+| **Paper 1** | *The Chow Rank of the Permanent and Rigidity of First-Derivative Covers in Large Orders* | [`hexagon:2612.02828`](https://hexagonmath.org/2612.02828) (`84–85` pp; revised 23 Dec 2026) | [`lean4/paper1_large_n_flagship/`](lean4/paper1_large_n_flagship/README.md) (`660` frozen modules + `100` supplement modules = `760` modules; **end-to-end Theorems 1–3 in both cover-first and scalar-first orders + $n=4$ 2nd-deriv minimum 7**, `17,094` replayed declarations) | `scripts/paper1_order_four/order_four.py` |
 | **Paper 2** | *Local multipliers and sums of products: Signed cancellation on every open set* | [`hexagon:2612.03551v1`](https://hexagonmath.org/2612.03551) | `lean4/paper2_local_multipliers/` (`43` files; core theorems, `257` handwritten theorems) | `scripts/paper2_local_multipliers/verify_paper2_tables.py` |
 | **Paper 3** | *The Border Chow and Tensor Ranks of the 4×4 and 5×5 Permanents* | [`hexagon:2612.03549v1`](https://hexagonmath.org/2612.03549) | `lean4/paper3_border_p4/` (`29` files, `420/420` replay) & `lean4/paper3_border_p5/` (`54` files, `2,924/2,924` replay) — **100% unconditional end-to-end ($n=3,4,5$)** | `scripts/paper3_border_p4_p5/verify_border_p4_p5.py` |
 | **Paper 4** | *Limits of Coupled Flattenings and Polynomial Certificates for the Permanent* | [`hexagon:2612.03550v1`](https://hexagonmath.org/2612.03550) | `lean4/paper4_global_barriers/` (`59` files, `616` theorems, `1,894/1,894` replay) | `scripts/paper4_global_barriers/verify_paper4_matrices.py` |
@@ -49,6 +49,7 @@ python -I -B -S scripts/paper6_determinant_v3/verify_det_chow_rank.py
 python -I -B -S scripts/t1_1_ju_det_complexity/verify_ju_det_complexity.py
 python -I -B -S scripts/t1_2_quantum_qperm/verify_quantum_qperm.py
 python -I -B -S scripts/t1_3_joint_cll/verify_joint_cll.py
+python -I -B -S scripts/paper1_order_four/order_four.py
 ```
 
 Expected raw LF stdout checksums (matching each directory's `CERTIFICATE_OUTPUT.txt` byte-for-byte on both Windows and Unix):
@@ -65,6 +66,7 @@ Expected raw LF stdout checksums (matching each directory's `CERTIFICATE_OUTPUT.
 | `scripts/t1_1_ju_det_complexity/verify_ju_det_complexity.py` | `1f1862318ccdd145b6bddaebb0e7e443a78f10f27009e948df898bcea01a8072` | `1,485` B · `d5cc1c30c8878c41ba478c31637e11143ac7f12aad3c2216a12c87108681cc47` |
 | `scripts/t1_2_quantum_qperm/verify_quantum_qperm.py` | `073fa9cab9aad59ccf14dee6e104681772bd7f509a4fc1ee3373873f07f3a093` | `558` B · `eaf795d11a1aa89f237c931c96d9d06bc36957efd291742b340fda10da8295d8` |
 | `scripts/t1_3_joint_cll/verify_joint_cll.py` | `d7808258e7ee6da8d9dc4de0084080946fbbb6c82b811f80635b9b3fd98de057` | `523` B · `b20a3506cd2f8d9ceb398a47e752a2ed3b1f009a62919664e004a776d2496f9e` |
+| `scripts/paper1_order_four/order_four.py` | `0d416093f7e960e442759387980710d5ce71542b08fb06fef61766c7be29068f` | `1,240` B (`order_four.json`) · `bf9b9a4786944d707a6db043252e513d0bbf5df5c4fcb8d321d707208f88b724` |
 
 ---
 
@@ -78,7 +80,7 @@ lake exe cache get
 lake build
 ```
 
-For Paper 1 (large-$n$ flagship), see [`lean4/paper1_large_n_flagship/README.md`](lean4/paper1_large_n_flagship/README.md) for a quick theorem index, [`lean4/paper1_large_n_flagship/Paper1Theorems.lean`](lean4/paper1_large_n_flagship/Paper1Theorems.lean) for read-only named entry points (`Theorem1_ExactChowRank`, `Theorem2_MinimalUniqueness`, `Theorem3_FirstDerivativeCover`; run `lake env lean ../Paper1Theorems.lean` from `lean4_exit1/`), [`lean4/paper1_large_n_flagship/STATEMENT_AUDIT.md`](lean4/paper1_large_n_flagship/STATEMENT_AUDIT.md) for a line-by-line referee audit of the trusted polynomial definitions, and [`lean4/paper1_large_n_flagship/Lemma30Check.lean`](lean4/paper1_large_n_flagship/Lemma30Check.lean) for the optional v6 Lemma 30 small-sample window check (`lake env lean ../Lemma30Check.lean`).
+For Paper 1 (large-$n$ flagship), see [`lean4/paper1_large_n_flagship/README.md`](lean4/paper1_large_n_flagship/README.md) for a quick theorem index, [`lean4/paper1_large_n_flagship/Paper1Theorems.lean`](lean4/paper1_large_n_flagship/Paper1Theorems.lean) for read-only named entry points (`Theorem1_ExactChowRank`, `Theorem2_MinimalUniqueness`, `Theorem3_FirstDerivativeCover`; run `lake env lean ../Paper1Theorems.lean` from `lean4_exit1/`), [`lean4/paper1_large_n_flagship/STATEMENT_AUDIT.md`](lean4/paper1_large_n_flagship/STATEMENT_AUDIT.md) for a line-by-line referee audit of the trusted polynomial definitions, and [`lean4/paper1_large_n_flagship/Lemma30Check.lean`](lean4/paper1_large_n_flagship/Lemma30Check.lean) for the optional Lemma 30 small-sample window check (`lake env lean ../Lemma30Check.lean`), and [`lean4/paper1_large_n_flagship/paper1_supplement/`](lean4/paper1_large_n_flagship/paper1_supplement/README.md) for the 100-module supplement (`760`-module joint replay `REPLAY|760|17134|40`, independent scalar-first proof order, exact $n=4$ second-derivative cover minimum 7, and 97-item proof map).
 
 Where an `AxiomAudit.lean` file is provided (e.g., `PermExit1/AxiomAudit.lean`, `PermP4Grassmann/AxiomAudit.lean`, `PermR90P5Border/AxiomAudit.lean`, `PermPaper4Barriers/AxiomAudit.lean`, `PermR107Core/AxiomAudit.lean`), run `lake env lean <Module>/AxiomAudit.lean` to verify `0 sorry` and standard axioms `{propext, Classical.choice, Quot.sound}` via `Lean.Kernel.Environment.replay`.
 
@@ -87,4 +89,4 @@ Where an `AxiomAudit.lean` file is provided (e.g., `PermExit1/AxiomAudit.lean`, 
 ## 4. License & Disclosure
 
 - **License**: Creative Commons Attribution 4.0 International (**CC BY 4.0**). See [`LICENSE`](LICENSE).
-- **Provenance Statement**: This artifact repository was conceived, directed, and organized by the author, with OpenAI Codex and Google Gemini serving as research assistants for technical exploration, Lean 4 formalization, verification scripting, and copy-editing. All mathematical claims, proofs, and computational certificates were independently verified by the author, who takes full responsibility for the repository and its disclosures.
+- **Provenance Statement**: The author conceived and formulated this research program, established the mathematical objectives and verification protocol, directed the formalization and archival structure throughout, reviewed the theorem statements, raw formal definitions, and standalone verification outputs, and holds sole authorship and full scientific responsibility for the repository and its disclosures. Commercial generative AI tools (OpenAI Codex and Google Gemini) were used under the author's direction as subordinate assistants for exploratory computations, Lean 4 formalization support, verification scripting, and exposition editing; all proofs and scripts are self-contained and require no AI invocation to verify.
