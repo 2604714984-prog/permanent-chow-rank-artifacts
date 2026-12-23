@@ -1,0 +1,178 @@
+invalid-branch rejected 1/1000 old failure factor > 1.034286113 safe-truncation-2 OK
+invalid-branch rejected 1/100 old failure factor > 1.259245137 safe-truncation-2 OK
+invalid-branch rejected 1/20 old failure factor > 1.567865927 safe-truncation-2 OK
+Jacobi (Prop. 4): 3-atom equality 6/625 =0.0096; b=0 optimum OK
+six slots complex False Tmin=-5/4 < -5/8 | positive^2, eta^2, nu^2 169/720 1/5 1/24
+matrix_round complex False arrows/kernel/noncommuting/Y11+YX2/skew/identities 72 64 18 8 18 1080
+matrix_round signed complex False 4D2 16 mixed -20127184/1935282375 <= bound < -0.002857490
+six slots complex True Tmin=-5/4 < -5/8 | positive^2, eta^2, nu^2 169/720 1/5 1/24
+matrix_round complex True arrows/kernel/noncommuting/Y11+YX2/skew/identities 90 78 36 11 18 1350
+matrix_round signed complex True 4D2 16 mixed -20127184/1935282375 <= bound < -0.002857490
+Lemma 4 k>=135 | maximum flows (k, phases) [(135, 2), (135, 2), (135, 2), (136, 2), (144, 2), (167, 2), (135, 2), (135, 2)]
+SLICE n>=676 | capacity>17/50 | k=floor(n/2-83*sqrt(n)/100) | V1/d<=21/50 | degree<=d/k (arbitrarily small slack)
+TABLE rate 1025 1281 x 38 zeta 24 cells / skew- / c10- paid / coupled 912 608 0 0
+UNIFORM 1025 1281 sqrt(n)*deficit <= 7.557845704
+TABLE rate 1282 1602 x 38 zeta 24 cells / skew- / c10- paid / coupled 912 608 0 0
+UNIFORM 1282 1602 sqrt(n)*deficit <= 7.383831566
+TABLE rate 1603 2003 x 38 zeta 24 cells / skew- / c10- paid / coupled 912 646 0 0
+UNIFORM 1603 2003 sqrt(n)*deficit <= 7.267612504
+TABLE rate 2004 2505 x 38 zeta 24 cells / skew- / c10- paid / coupled 912 646 0 0
+UNIFORM 2004 2505 sqrt(n)*deficit <= 7.193771759
+TABLE rate 2506 3132 x 38 zeta 24 cells / skew- / c10- paid / coupled 912 646 0 0
+UNIFORM 2506 3132 sqrt(n)*deficit <= 7.158534784
+TABLE rate 3133 3916 x 38 zeta 24 cells / skew- / c10- paid / coupled 912 646 0 0
+UNIFORM 3133 3916 sqrt(n)*deficit <= 7.140819756
+TABLE rate 3917 4896 x 38 zeta 24 cells / skew- / c10- paid / coupled 912 646 0 0
+UNIFORM 3917 4896 sqrt(n)*deficit <= 7.143472867
+TABLE rate 4897 6121 x 38 zeta 24 cells / skew- / c10- paid / coupled 912 646 0 0
+UNIFORM 4897 6121 sqrt(n)*deficit <= 7.168891150
+TABLE rate 6122 7652 x 38 zeta 24 cells / skew- / c10- paid / coupled 912 646 0 0
+UNIFORM 6122 7652 sqrt(n)*deficit <= 7.216957339
+TABLE rate 7653 9566 x 38 zeta 24 cells / skew- / c10- paid / coupled 912 646 0 0
+UNIFORM 7653 9566 sqrt(n)*deficit <= 7.148978652
+TABLE rate 9567 11958 x 38 zeta 24 cells / skew- / c10- paid / coupled 912 646 0 0
+UNIFORM 9567 11958 sqrt(n)*deficit <= 7.198253786
+TABLE rate 11959 14948 x 38 zeta 24 cells / skew- / c10- paid / coupled 912 646 0 0
+UNIFORM 11959 14948 sqrt(n)*deficit <= 7.272113436
+TABLE rate 14949 18686 x 38 zeta 24 cells / skew- / c10- paid / coupled 912 646 0 0
+UNIFORM 14949 18686 sqrt(n)*deficit <= 7.367194436
+TABLE rate 18687 23358 x 38 zeta 24 cells / skew- / c10- paid / coupled 912 646 0 0
+UNIFORM 18687 23358 sqrt(n)*deficit <= 7.480929798
+TABLE rate 23359 29198 x 38 zeta 24 cells / skew- / c10- paid / coupled 912 646 0 0
+UNIFORM 23359 29198 sqrt(n)*deficit <= 7.617279276
+TABLE rate 29199 32767 x 38 zeta 24 cells / skew- / c10- paid / coupled 912 646 0 0
+UNIFORM 29199 32767 sqrt(n)*deficit <= 7.678864408
+UNIFORM finite 31743 max <= 7.678864407893 at 32766
+outer n^2 eta^2 <= 5578.774024851 2D_true >= 0.328404965
+TABLE infty 32768 None x 64 zeta 32 cells / skew- / c10- paid / coupled 2049 0 0 0
+UNIFORM infinite | inner 3.687584049 outer 0.181690579 weight drop 3.545922491 total <= 7.677697118
+smooth_tail via uniform 4096 strictly above .88
+smooth_tail via uniform 8192 strictly above .915147
+smooth_tail via uniform 16384 strictly above .94
+smooth_tail via uniform 32768 strictly above .95757359
+PROFILE n=386..399 | endpoints 10906 max <= 0.359286135 at (n,a,r,q) (386, 29, 13, 192) centered variance <= 0.139532784
+PROFILE n=400..776 | endpoints 441090 max <= 0.344347252 at (n,a,r,q) (400, 54, 25, 199) centered variance <= 0.149634754
+TABLE profile 386 399 x 71 zeta 96 cells / skew- / c10- paid / coupled 6816 4473 0 0
+ARMS 386 profile worst cell 84 mass >= 0.836510267 good <= 1.112846498 low <= 1.088376140 ratio >= 0.751685223009
+ARMS 387 profile worst cell 85 mass >= 0.833284899 good <= 1.109573716 low <= 1.101087696 ratio >= 0.750995529316
+CERT 386 399 min >= 0.750995529316 n 387
+TABLE profile 400 413 x 71 zeta 96 cells / skew- / c10- paid / coupled 6816 4473 0 0
+CERT 400 413 min >= 0.752556076635 n 401
+TABLE profile 414 435 x 71 zeta 48 cells / skew- / c10- paid / coupled 3408 2201 0 0
+CERT 414 435 min >= 0.754694948028 n 415
+TABLE profile 436 465 x 71 zeta 32 cells / skew- / c10- paid / coupled 2272 1491 0 0
+CERT 436 465 min >= 0.759042658397 n 437
+TABLE profile 466 496 x 71 zeta 24 cells / skew- / c10- paid / coupled 1704 1136 0 0
+CERT 466 496 min >= 0.763641002145 n 466
+TABLE profile 497 569 x 71 zeta 32 cells / skew- / c10- paid / coupled 2272 1491 0 0
+CERT 497 569 min >= 0.768140609416 n 498
+TABLE profile 570 776 x 71 zeta 24 cells / skew- / c10- paid / coupled 1704 1136 0 0
+CERT 570 776 min >= 0.776319787430 n 621
+TABLE wide 777 1024 x 71 zeta 24 cells / skew- / c10- paid / coupled 1704 1136 0 0
+ARMS 777 profile worst cell 23 mass >= 0.831366145 good <= 1.077660233 low <= 1.030471521 ratio >= 0.771454787677
+ARMS 1024 profile worst cell 23 mass >= 0.835771278 good <= 1.070270427 low <= 1.055784693 ratio >= 0.780897292350
+CERT 777 1024 min >= 0.771454787677 n 777
+profile 639 min >= 0.75099552931681 n 387
+PROFILE n=320..385 | endpoints 46134 max <= 0.360060736 at (n,a,r,q) (320, 29, 13, 159) centered variance <= 0.138963178
+Lemma 2 320 385 drop 0 tests 23133 avg >= 0.040532687549 n,a,r 384 195 97
+TABLE balanced 326 331 x 69 zeta 128 cells / skew- / c10- paid / coupled 8832 5796 0 0
+ARMS 326 balanced worst cell 104 mass >= 0.835317335 good <= 1.109734694 low <= 1.090632986 ratio >= 0.752718050802
+ARMS 327 balanced worst cell 104 mass >= 0.823655646 good <= 1.097655644 low <= 1.053947133 ratio >= 0.750377088958
+CERT 326 331 min >= 0.750377088958 n 327
+TABLE balanced 332 339 x 69 zeta 80 cells / skew- / c10- paid / coupled 5520 3588 0 0
+CERT 332 339 min >= 0.751567397847 n 333
+TABLE balanced 340 359 x 69 zeta 48 cells / skew- / c10- paid / coupled 3312 2139 0 0
+CERT 340 359 min >= 0.753203531973 n 341
+TABLE balanced 360 385 x 69 zeta 32 cells / skew- / c10- paid / coupled 2208 1449 0 0
+CERT 360 385 min >= 0.756927738002 n 366
+balanced 60 min >= 0.75037708895889 n 327
+TABLE profile 326 331 x 69 zeta 128 cells / skew- / c10- paid / coupled 8832 5796 0 0
+ARMS 326 profile worst cell 109 mass >= 0.835317335 good <= 1.097747998 low <= 1.090632986 ratio >= 0.760937243151
+ARMS 327 profile worst cell 109 mass >= 0.823655646 good <= 1.082472899 low <= 1.053947133 ratio >= 0.760901863863
+CERT 326 331 min >= 0.760901863863 n 327
+TABLE profile 332 339 x 69 zeta 80 cells / skew- / c10- paid / coupled 5520 3588 0 0
+CERT 332 339 min >= 0.759650203948 n 339
+TABLE profile 340 359 x 69 zeta 48 cells / skew- / c10- paid / coupled 3312 2139 0 0
+CERT 340 359 min >= 0.760287806876 n 341
+TABLE profile 360 385 x 69 zeta 32 cells / skew- / c10- paid / coupled 2208 1449 0 0
+CERT 360 385 min >= 0.756927738002 n 366
+profile 60 min >= 0.75692773800226 n 366
+D_n n=2..12 [2, 4, 8, 13, 31, 50, 115, 193, 440, 764, 1707] | low-order rate bridge n<=1024 C <= 7.315200000
+I,II CLOSED C_all <= 7.678864407893 386 (75099552931681, 387) 326 (75037708895889, 327)
+PROFILE n=298..325 | endpoints 17276 max <= 0.360395173 at (n,a,r,q) (298, 29, 13, 148) centered variance <= 0.135966175
+Lemma 2 298 325 drop 0 tests 8666 avg >= 0.044089589993 n,a,r 324 165 82
+Lemma 2 298 325 drop 5 tests 8666 avg >= 0.056064987648 n,a,r 325 63 31
+TABLE second 298 305 x 69 zeta 64 cells / skew- / c10- paid / coupled 4416 2898 0 0
+ARMS 298 second worst cell 52 mass >= 0.830269538 good <= 1.085709381 low <= 1.059530978 ratio >= 0.764725398607
+ARMS 299 second worst cell 52 mass >= 0.838727350 good <= 1.100030050 low <= 1.091753598 ratio >= 0.762458580719
+ARMS 300 second worst cell 52 mass >= 0.830143118 good <= 1.085053609 low <= 1.058192249 ratio >= 0.765071063427
+CERT 298 305 min >= 0.762458580719 n 299
+TABLE second 306 313 x 69 zeta 48 cells / skew- / c10- paid / coupled 3312 2139 0 0
+CERT 306 313 min >= 0.762957463131 n 312
+TABLE second 314 325 x 69 zeta 40 cells / skew- / c10- paid / coupled 2760 1794 0 0
+CERT 314 325 min >= 0.764247148394 n 314
+second 28 min >= 0.76245858071903 n 299
+TABLE profile 298 305 x 69 zeta 64 cells / skew- / c10- paid / coupled 4416 2898 0 0
+ARMS 298 profile worst cell 54 mass >= 0.830269538 good <= 1.093673347 low <= 1.059530978 ratio >= 0.759156782283
+ARMS 299 profile worst cell 54 mass >= 0.838727350 good <= 1.110752619 low <= 1.091753598 ratio >= 0.755098242634
+ARMS 300 profile worst cell 54 mass >= 0.830143118 good <= 1.092934862 low <= 1.058192249 ratio >= 0.759554065845
+CERT 298 305 min >= 0.755098242634 n 299
+TABLE profile 306 313 x 69 zeta 48 cells / skew- / c10- paid / coupled 3312 2139 0 0
+CERT 306 313 min >= 0.758516453355 n 307
+TABLE profile 314 325 x 69 zeta 40 cells / skew- / c10- paid / coupled 2760 1794 0 0
+CERT 314 325 min >= 0.761630284050 n 315
+profile 28 min >= 0.75509824263468 n 299
+TABLE strong 298 300 x 69 zeta 224 cells / skew- / c10- paid / coupled 15456 10143 15387 12329
+ARMS 298 strong worst cell 188 mass >= 0.830269538 good <= 1.105550315 low <= 1.059530978 ratio >= 0.751001133185
+ARMS 299 strong worst cell 187 mass >= 0.838727350 good <= 1.117607093 low <= 1.091753598 ratio >= 0.750467096940
+ARMS 300 strong worst cell 188 mass >= 0.830143118 good <= 1.104990408 low <= 1.058192249 ratio >= 0.751267262027
+CERT 298 300 min >= 0.750467096940 n 299
+TABLE strong 301 305 x 69 zeta 160 cells / skew- / c10- paid / coupled 11040 7245 10971 8797
+CERT 301 305 min >= 0.751077422933 n 301
+TABLE strong 306 313 x 69 zeta 96 cells / skew- / c10- paid / coupled 6624 4347 6555 5268
+CERT 306 313 min >= 0.752146963001 n 307
+TABLE strong 314 325 x 69 zeta 64 cells / skew- / c10- paid / coupled 4416 2898 4347 3503
+CERT 314 325 min >= 0.752464326445 n 317
+strong 28 min >= 0.75046709694045 n 299
+DIRECT 298 strong 32 shift 0 arrows 9 signed 279 mass 0.830269555 prices 1.104490066 1.059530978 min 0.751722068041
+DIRECT 299 strong 32 shift 0 arrows 10 signed 310 mass 0.838727362 prices 1.117533687 1.091753598 min 0.750516402793
+DIRECT 300 strong 32 shift 0 arrows 9 signed 279 mass 0.830143137 prices 1.103464103 1.058192249 min 0.752306427752
+III CLOSED 298 (75046709694045, 299)
+PROFILE n=216..297 | endpoints 41574 max <= 0.362240842 at (n,a,r,q) (216, 29, 13, 107) centered variance <= 0.134153173
+Lemma 2 216 241 drop 0 tests 5889 avg >= 0.051132083204 n,a,r 240 123 61
+Lemma 2 216 241 drop 5 tests 5889 avg >= 0.064989828722 n,a,r 241 47 23
+Lemma 2 242 297 drop 0 tests 14980 avg >= 0.046104530966 n,a,r 296 151 75
+Lemma 2 242 297 drop 5 tests 14980 avg >= 0.058108366294 n,a,r 297 59 29
+DIRECT 216 strong 192 shift 1 arrows 8 signed 1340 mass 0.828019095 prices 1.100388901 1.076381073 min 0.752478596818
+DIRECT 216 second 16 shift 1 arrows 8 signed 108 mass 0.828019095 prices 1.072584984 1.076381073 min 0.769262035892
+DIRECT 216 profile 28 shift 1 arrows 8 signed 151 mass 0.828019095 prices 1.087163108 1.076381073 min 0.761632812480
+DIRECT 217 strong 192 shift 1 arrows 9 signed 1458 mass 0.837800088 prices 1.116343479 1.114630708 min 0.750485943572
+DIRECT 217 second 16 shift 1 arrows 9 signed 118 mass 0.837800088 prices 1.087008299 1.114630708 min 0.751639159959
+DIRECT 217 profile 28 shift 1 arrows 9 signed 169 mass 0.837800088 prices 1.104723584 1.114630708 min 0.751639159959
+DIRECT 218 strong 192 shift 1 arrows 8 signed 1349 mass 0.827624538 prices 1.098639449 1.073959502 min 0.753317696220
+DIRECT 218 second 16 shift 1 arrows 8 signed 109 mass 0.827624538 prices 1.070363311 1.073959502 min 0.770629187214
+DIRECT 218 profile 28 shift 1 arrows 8 signed 154 mass 0.827624538 prices 1.084495215 1.073959502 min 0.763142637308
+DIRECT 219 strong 192 shift 1 arrows 9 signed 1454 mass 0.837751833 prices 1.114789118 1.113093837 min 0.751489067016
+DIRECT 219 second 16 shift 1 arrows 9 signed 118 mass 0.837751833 prices 1.085057546 1.113093837 min 0.752633610775
+DIRECT 219 profile 28 shift 1 arrows 9 signed 172 mass 0.837751833 prices 1.102393739 1.113093837 min 0.752633610775
+DIRECT 216..297 strong 82 min 0.75048594357286 at 217
+DIRECT 216..297 second 82 min 0.75158860016478 at 236
+DIRECT 216..297 profile 82 min 0.75158860016478 at 236
+EXTENDED 216..297 worst 0.75048594357286 (217, 'strong')
+PROFILE n=200..215 | endpoints 6544 max <= 0.362776801 at (n,a,r,q) (200, 29, 13, 99) centered variance <= 0.126127177
+Lemma 2 200 215 drop 0 tests 3288 avg >= 0.054099812826 n,a,r 214 109 54
+Lemma 2 200 215 drop 5 tests 3288 avg >= 0.069426027412 n,a,r 215 41 20
+DIRECT 200 strong 192 shift 1 arrows 9 signed 1910 mass 0.842621089 prices 1.121033885 1.109097571 min 0.751646405457
+DIRECT 200 second 24 shift 1 arrows 9 signed 230 mass 0.842621089 prices 1.089178904 1.109097571 min 0.759735763803
+DIRECT 200 profile 48 shift 1 arrows 9 signed 205 mass 0.842621089 prices 1.119879933 1.109097571 min 0.752420920791
+DIRECT 201 strong 192 shift 1 arrows 8 signed 1968 mass 0.830479079 prices 1.106575438 1.072119839 min 0.750494771192
+DIRECT 201 second 24 shift 1 arrows 8 signed 238 mass 0.830479079 prices 1.067565187 1.072119839 min 0.774614040140
+DIRECT 201 profile 48 shift 1 arrows 8 signed 220 mass 0.830479079 prices 1.091716239 1.072119839 min 0.760709651853
+DIRECT 209 strong 84 shift 1 arrows 9 signed 734 mass 0.836049792 prices 1.107559673 1.112785337 min 0.751312733060
+DIRECT 209 second 24 shift 1 arrows 9 signed 204 mass 0.836049792 prices 1.067218032 1.112785337 min 0.751312733060
+DIRECT 209 profile 48 shift 1 arrows 9 signed 198 mass 0.836049792 prices 1.091325565 1.112785337 min 0.751312733060
+CENTERED 200..215 strong 16 min 0.75049477119212 at 201
+CENTERED 200..215 second 16 min 0.75131273306030 at 209
+CENTERED 200..215 profile 16 min 0.75131273306030 at 209
+THRESHOLD VERIFIED: n>=200 => m/G_n > 0.75019 > 3/4
+ALL EXACT RATIONAL CERTIFICATES PASSED (Theorems 1 & 2, zero floats)

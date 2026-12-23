@@ -5,7 +5,7 @@ This archive contains the standalone manuscript (`amsart`, 15 pages, 19 referenc
 ## Contents
 
 - `PAPER_T1_2_QUANTUM_QPERM_SUPEREXP.tex` — Complete LaTeX source (`amsart`, 15 pages, 0 errors, 0 pdflatex warnings).
-- `HEXAGON_PAPER_T1_2_QUANTUM_QPERM_SUPEREXP.pdf` — Compiled PDF (pdfLaTeX, 3 passes).
+- `PAPER_T1_2_QUANTUM_QPERM_SUPEREXP.pdf` — Compiled PDF (pdfLaTeX, 3 passes).
 - `anc/verify_quantum_qperm.py` — Standalone pure-Python exact algebraic verifier (zero third-party packages, zero floating-point arithmetic, zero `assert` statements; identical execution under `-I -B -S` and `-O -I -B -S`).
 - `CERTIFICATE_OUTPUT.txt` — Exact stdout transcript (`558` bytes, SHA-256 `eaf795d11a1aa89f237c931c96d9d06bc36957efd291742b340fda10da8295d8`).
 - `HEXAGON_PROVENANCE.md` — Provenance, authorship, and AI-assistance disclosure.
@@ -31,9 +31,9 @@ pdflatex -interaction=nonstopmode PAPER_T1_2_QUANTUM_QPERM_SUPEREXP.tex
 pdflatex -interaction=nonstopmode PAPER_T1_2_QUANTUM_QPERM_SUPEREXP.tex
 ```
 
-## File Digests (SHA-256)
+## File Digests (SHA-256 · v2 · 2026-12-23)
 
-- `PAPER_T1_2_QUANTUM_QPERM_SUPEREXP.tex`: `fb5db9d4e6cda34c24bf70a23e7db07678338fc7203b761a7c7d9643a95851be` (`71,248` bytes)
-- `HEXAGON_PAPER_T1_2_QUANTUM_QPERM_SUPEREXP.pdf`: `ab72b41825a7022c880a907022dc17e197ac5f22df98124fbf04a6ce204457e4` (`527,300` bytes, 15 pages)
+- `PAPER_T1_2_QUANTUM_QPERM_SUPEREXP.tex`: `e3787f2f9cf343e386565ff42252cdc1a1139ce1ecec16ed8d9085dbbab7e0ff` (`71,878` bytes)
+- `PAPER_T1_2_QUANTUM_QPERM_SUPEREXP.pdf` (`15` pp): `75dd0fd78d52113984c72828c7377be5673df694e1937e2217bd806c77ed837c` (`528,457` bytes)
 - `anc/verify_quantum_qperm.py`: `073fa9cab9aad59ccf14dee6e104681772bd7f509a4fc1ee3373873f07f3a093` (`35,380` bytes)
 - `CERTIFICATE_OUTPUT.txt`: `eaf795d11a1aa89f237c931c96d9d06bc36957efd291742b340fda10da8295d8` (`558` bytes)
